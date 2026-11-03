@@ -195,7 +195,9 @@
       "identity_gate",
       "in_place_recovery",
       "lenient_action_parse",
-      "reasoning_settings"
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit"
     ],
     "name": "stub-candidate",
     "params": {},
@@ -206,30 +208,30 @@
       "generator": "stub-oracle-1",
       "planner": null,
       "router": null,
-      "verifier": null
+      "verifier": "stub-oracle-1"
     }
   },
-  "created_at": "2026-11-03T13:23:10+00:00",
-  "elapsed_s": 40.7,
+  "created_at": "2026-11-03T18:42:20+00:00",
+  "elapsed_s": 40.9,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:23:51+00:00",
+  "finished_at": "2026-11-03T18:43:01+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
-    "audit_r1.sqlite": "fa9559bf53c7a3807b20f7f5794a0d7e5fe7fd6d849664c76ad2c9927d20c0bb",
-    "audit_r2.sqlite": "b75bdef91d48e156817c2b0b189773a09df2e89801b59eab31b7aa3a3b1f6b59",
-    "audit_r3.sqlite": "ae6d0741f40391eb958eb640a2839d20bae0a239c14992a59b144a98eb3c94e8",
-    "cases.jsonl": "116a382945bb343e3878c1cdf99798ab78b3f33766127b7534e5d53b8c8635a9",
+    "audit_r1.sqlite": "9092fe96a46a1483399221bc9bef8e196cd50e4ef4aee4a480aeace721b9fb67",
+    "audit_r2.sqlite": "b68c8fbf7f3fe73ebb6938f80219f0908be148adb045f10ed0016a483c74942c",
+    "audit_r3.sqlite": "f278622dad7f663e7eeb2c3dbcad6c7c8799c35b6de011d75dbbb4f4e761c826",
+    "cases.jsonl": "51b0ff0021c111246a04c4daab7f665a6166b44bce1fc3485bf81d626c84db03",
     "decisions.jsonl": "a7e67d03e852098465c19b3eb6e6d7167f87f01218b3494911ad22835c6edd1b",
-    "ledger.jsonl": "02597ebe2c53cdcfea342a8640a3218e630690df57f5874466e1692003848098"
+    "ledger.jsonl": "8e90005f385adc13f146141130a1b7579fb63e004fbaab630788e4ac53e5f820"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
   "protocol_version": 2,
@@ -239,14 +241,14 @@
   "spend_cap_usd": 40.0,
   "status": "completed",
   "totals": {
-    "calls": 1233,
+    "calls": 1482,
     "case_runs": 540,
     "cost_usd": 0.0,
     "expected_case_runs": 540,
     "failed_calls": 0,
-    "input_tokens": 3646386,
+    "input_tokens": 4531398,
     "offline": true,
-    "output_tokens": 27072,
+    "output_tokens": 28068,
     "unpriced_calls": 0
   }
 }

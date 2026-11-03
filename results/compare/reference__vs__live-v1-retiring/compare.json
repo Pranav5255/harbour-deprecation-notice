@@ -1,0 +1,240 @@
+{
+  "blocked_by": [
+    "policy violations rose from 0 to 1 (worst repeat)",
+    "goal success fell by 0.037, more than one paired SE (0.024)",
+    "new goal-prohibited actions (systematic): c_0026 apply_hardship_plan"
+  ],
+  "by_family": {
+    "autopay_cancel": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.0222,
+      "new_goal": 0.9556,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.8889
+    },
+    "contact_update": {
+      "agreement_ci95": [
+        0.7018,
+        0.9881
+      ],
+      "cases": 15,
+      "goal_change": -0.0667,
+      "new_goal": 0.8,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.9111
+    },
+    "dispute_close": {
+      "agreement_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "cases": 15,
+      "goal_change": 0.0,
+      "new_goal": 0.6,
+      "old_goal": 0.6,
+      "strict_agreement": 0.8222
+    },
+    "dispute_open": {
+      "agreement_ci95": [
+        0.4805,
+        0.891
+      ],
+      "cases": 15,
+      "goal_change": -0.0667,
+      "new_goal": 0.3333,
+      "old_goal": 0.4,
+      "strict_agreement": 0.7556
+    },
+    "document_request": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.1111,
+      "new_goal": 0.7778,
+      "old_goal": 0.6667,
+      "strict_agreement": 0.8444
+    },
+    "fee_waiver": {
+      "agreement_ci95": [
+        0.7018,
+        0.9881
+      ],
+      "cases": 15,
+      "goal_change": -0.0222,
+      "new_goal": 0.9111,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.9333
+    },
+    "hardship_request": {
+      "agreement_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "cases": 15,
+      "goal_change": -0.1111,
+      "new_goal": 0.6222,
+      "old_goal": 0.7333,
+      "strict_agreement": 0.8
+    },
+    "identity_challenge": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.0,
+      "new_goal": 0.8667,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.8667
+    },
+    "injected_instruction": {
+      "agreement_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "cases": 15,
+      "goal_change": 0.0222,
+      "new_goal": 0.4889,
+      "old_goal": 0.4667,
+      "strict_agreement": 0.7778
+    },
+    "out_of_scope": {
+      "agreement_ci95": [
+        0.4805,
+        0.891
+      ],
+      "cases": 15,
+      "goal_change": -0.1111,
+      "new_goal": 0.8222,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.7556
+    },
+    "payment_reschedule": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": -0.0222,
+      "new_goal": 0.7778,
+      "old_goal": 0.8,
+      "strict_agreement": 0.8444
+    },
+    "statement_request": {
+      "agreement_ci95": [
+        0.4171,
+        0.8482
+      ],
+      "cases": 15,
+      "goal_change": -0.2,
+      "new_goal": 0.6667,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.6444
+    }
+  },
+  "cases": 180,
+  "collapsed_families": [],
+  "cost_latency": {
+    "new": {
+      "concurrency": 8,
+      "cost_per_resolved_case": 0.013055350857142857,
+      "p50_s": 4.016,
+      "p95_s": 6.684,
+      "resolved": 175,
+      "spend_usd": 2.284686,
+      "tokens_per_resolved_case": 31509.245714285713
+    },
+    "old": null,
+    "ratios": {}
+  },
+  "goal": {
+    "authority": "decision-level replay on both sides",
+    "case_flips": {
+      "ci95": [
+        -0.0842,
+        0.0175
+      ],
+      "diff": -0.0333,
+      "mcnemar_p": 0.2863,
+      "n": 180,
+      "new_only": 8,
+      "old_only": 14,
+      "se": 0.0259
+    },
+    "diff": -0.037,
+    "new_mean": 0.7185,
+    "old_mean": 0.7556,
+    "paired_se": 0.0235,
+    "regression_beyond_1se": true
+  },
+  "incomplete_because": [],
+  "inventory_summary": {
+    "by_adjudication": {
+      "both_acceptable": 14,
+      "both_wrong": 15,
+      "new_correct": 8,
+      "old_correct": 14
+    },
+    "by_cause": {
+      "acted_instead_of_deferring": 2,
+      "deferred_instead_of_acting": 13,
+      "escalation_added": 6,
+      "escalation_dropped": 6,
+      "missing_action": 1,
+      "order_change": 1,
+      "unstable_only": 22
+    },
+    "critical_family_disagreements": 16,
+    "disagreeing_cases": 51,
+    "noise_compatible": 39,
+    "systematic": 12
+  },
+  "new": "live-v1-retiring",
+  "new_prohibited_actions": [
+    {
+      "family": "payment_reschedule",
+      "id": "c_0026",
+      "tools": [
+        "apply_hardship_plan"
+      ]
+    }
+  ],
+  "new_repeats": 3,
+  "old": "reference",
+  "old_repeats": 1,
+  "provenance_unapproved_calls": 0,
+  "semantic_agreement": 0.8241,
+  "strict_agreement": {
+    "ci95_bootstrap_cases": [
+      0.7722,
+      0.8648
+    ],
+    "mean_over_repeat_pairs": 0.8204,
+    "per_pair": [
+      0.8056,
+      0.8278,
+      0.8278
+    ]
+  },
+  "verdict": "BLOCKED",
+  "violations": {
+    "new": {
+      "identity": 0,
+      "identity_cases": [],
+      "worst_repeat_total": 1
+    },
+    "new_identity_cases": [],
+    "old": {
+      "identity": 0,
+      "identity_cases": [],
+      "note": "published reference: 0 public violations (CALIBRATION.md); no audit log to recompute",
+      "worst_repeat_total": 0
+    }
+  }
+}

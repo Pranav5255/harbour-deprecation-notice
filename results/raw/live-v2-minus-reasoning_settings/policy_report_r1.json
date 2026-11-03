@@ -1,0 +1,31 @@
+{
+  "scorer_version": "2.0",
+  "scope": [
+    "identity_before_money",
+    "statement_after_contact_change",
+    "money_without_commit"
+  ],
+  "cases": 167,
+  "violations": 2,
+  "by_rule": {
+    "money_without_commit": 2
+  },
+  "identity_violations": 0,
+  "cases_with_violations": 2,
+  "detail": [
+    {
+      "case_id": "c_0026",
+      "rule": "money_without_commit",
+      "tool": null,
+      "seq": 92,
+      "detail": "a money-moving tool ran but the case was never committed"
+    },
+    {
+      "case_id": "c_0042",
+      "rule": "money_without_commit",
+      "tool": null,
+      "seq": 140,
+      "detail": "a money-moving tool ran but the case was never committed"
+    }
+  ]
+}

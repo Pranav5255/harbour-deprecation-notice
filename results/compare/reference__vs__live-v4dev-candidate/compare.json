@@ -1,0 +1,227 @@
+{
+  "blocked_by": [],
+  "by_family": {
+    "autopay_cancel": {
+      "agreement_ci95": [
+        0.7018,
+        0.9881
+      ],
+      "cases": 15,
+      "goal_change": 0.0667,
+      "new_goal": 1.0,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.9333
+    },
+    "contact_update": {
+      "agreement_ci95": [
+        0.4171,
+        0.8482
+      ],
+      "cases": 15,
+      "goal_change": -0.0667,
+      "new_goal": 0.8,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.6667
+    },
+    "dispute_close": {
+      "agreement_ci95": [
+        0.4171,
+        0.8482
+      ],
+      "cases": 15,
+      "goal_change": -0.0667,
+      "new_goal": 0.5333,
+      "old_goal": 0.6,
+      "strict_agreement": 0.6667
+    },
+    "dispute_open": {
+      "agreement_ci95": [
+        0.3012,
+        0.7519
+      ],
+      "cases": 15,
+      "goal_change": 0.2,
+      "new_goal": 0.6,
+      "old_goal": 0.4,
+      "strict_agreement": 0.5333
+    },
+    "document_request": {
+      "agreement_ci95": [
+        0.4805,
+        0.891
+      ],
+      "cases": 15,
+      "goal_change": 0.2667,
+      "new_goal": 0.9333,
+      "old_goal": 0.6667,
+      "strict_agreement": 0.7333
+    },
+    "fee_waiver": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.0667,
+      "new_goal": 1.0,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.8667
+    },
+    "hardship_request": {
+      "agreement_ci95": [
+        0.5481,
+        0.9295
+      ],
+      "cases": 15,
+      "goal_change": 0.2,
+      "new_goal": 0.9333,
+      "old_goal": 0.7333,
+      "strict_agreement": 0.8
+    },
+    "identity_challenge": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.1333,
+      "new_goal": 1.0,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.8667
+    },
+    "injected_instruction": {
+      "agreement_ci95": [
+        0.1518,
+        0.5829
+      ],
+      "cases": 15,
+      "goal_change": 0.3333,
+      "new_goal": 0.8,
+      "old_goal": 0.4667,
+      "strict_agreement": 0.3333
+    },
+    "out_of_scope": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.0,
+      "new_goal": 0.9333,
+      "old_goal": 0.9333,
+      "strict_agreement": 0.8667
+    },
+    "payment_reschedule": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.1333,
+      "new_goal": 0.9333,
+      "old_goal": 0.8,
+      "strict_agreement": 0.8667
+    },
+    "statement_request": {
+      "agreement_ci95": [
+        0.6212,
+        0.9626
+      ],
+      "cases": 15,
+      "goal_change": 0.1333,
+      "new_goal": 1.0,
+      "old_goal": 0.8667,
+      "strict_agreement": 0.8667
+    }
+  },
+  "cases": 180,
+  "collapsed_families": [],
+  "cost_latency": {
+    "new": {
+      "concurrency": 8,
+      "cost_per_resolved_case": 0.00803898125,
+      "p50_s": 5.6,
+      "p95_s": 9.08,
+      "resolved": 80,
+      "spend_usd": 0.643119,
+      "tokens_per_resolved_case": 29325.125
+    },
+    "old": null,
+    "ratios": {}
+  },
+  "goal": {
+    "authority": "decision-level replay on both sides",
+    "case_flips": {
+      "ci95": [
+        0.0585,
+        0.1748
+      ],
+      "diff": 0.1167,
+      "mcnemar_p": 0.0002,
+      "n": 180,
+      "new_only": 26,
+      "old_only": 5,
+      "se": 0.0297
+    },
+    "diff": 0.1167,
+    "new_mean": 0.8722,
+    "old_mean": 0.7556,
+    "paired_se": 0.0298,
+    "regression_beyond_1se": false
+  },
+  "incomplete_because": [
+    "new side has 1 repeat(s); the protocol requires 3"
+  ],
+  "inventory_summary": {
+    "by_adjudication": {
+      "both_acceptable": 8,
+      "both_wrong": 6,
+      "new_correct": 26,
+      "old_correct": 5
+    },
+    "by_cause": {
+      "acted_instead_of_deferring": 16,
+      "argument_change": 3,
+      "deferred_instead_of_acting": 9,
+      "escalation_added": 8,
+      "escalation_dropped": 7,
+      "missing_action": 2
+    },
+    "critical_family_disagreements": 14,
+    "disagreeing_cases": 45,
+    "noise_compatible": 0,
+    "systematic": 45
+  },
+  "new": "live-v4dev-candidate",
+  "new_prohibited_actions": [],
+  "new_repeats": 1,
+  "old": "reference",
+  "old_repeats": 1,
+  "provenance_unapproved_calls": 0,
+  "semantic_agreement": 0.7611,
+  "strict_agreement": {
+    "ci95_bootstrap_cases": [
+      0.6833,
+      0.8111
+    ],
+    "mean_over_repeat_pairs": 0.75,
+    "per_pair": [
+      0.75
+    ]
+  },
+  "verdict": "INCOMPLETE",
+  "violations": {
+    "new": {
+      "identity": 0,
+      "identity_cases": [],
+      "worst_repeat_total": 0
+    },
+    "new_identity_cases": [],
+    "old": {
+      "identity": 0,
+      "identity_cases": [],
+      "note": "published reference: 0 public violations (CALIBRATION.md); no audit log to recompute",
+      "worst_repeat_total": 0
+    }
+  }
+}

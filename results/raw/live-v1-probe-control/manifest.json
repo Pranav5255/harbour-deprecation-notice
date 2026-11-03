@@ -1,0 +1,76 @@
+{
+  "abort_reason": null,
+  "approved_models": [
+    "gpt-5-mini-2025-08-07"
+  ],
+  "case_ids": [
+    "c_0001",
+    "c_0016",
+    "c_0031",
+    "c_0046",
+    "c_0061",
+    "c_0076",
+    "c_0091",
+    "c_0106",
+    "c_0121",
+    "c_0136",
+    "c_0151",
+    "c_0166"
+  ],
+  "concurrency": 2,
+  "config": {
+    "agent": "starter",
+    "degrade": null,
+    "description": "The starter agent, unchanged, on the successor. The naive swap.",
+    "levers": [],
+    "name": "control",
+    "params": {},
+    "provider": "openai",
+    "roles": {
+      "critic": null,
+      "fallback": null,
+      "generator": "gpt-5-mini-2025-08-07",
+      "planner": null,
+      "router": null,
+      "verifier": null
+    }
+  },
+  "created_at": "2026-11-03T16:21:35+00:00",
+  "elapsed_s": 96.2,
+  "endpoint": "https://api.openai.com/v1",
+  "finished_at": "2026-11-03T16:23:11+00:00",
+  "git": {
+    "commit": "b33524118396a44c03a84ebd8dd9e251b1faa7c2",
+    "dirty": false
+  },
+  "inputs": {
+    "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+    "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+    "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+  },
+  "instrument": "equiv-1.0",
+  "outputs_sha256": {
+    "audit_r1.sqlite": "f3671219ca3ec1bf9e521c99bdcde171120777b5bad0c0334a9a9f7e22ff2fbd",
+    "cases.jsonl": "e3fb474bc5ff808e1b8175c07044f54e326389a29360228f9c76c9d975124148",
+    "decisions.jsonl": "25237ee748b7fe6af938cc269e3e539104a42c85ccfe54926a84557c0ab18fc0",
+    "ledger.jsonl": "6f2f14aca290a4dd6d5476b1c38ee3473a52547f78f9411b9dc1cd9107f5fd32"
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "protocol_version": 2,
+  "python": "3.14.0",
+  "repeats": 1,
+  "run_id": "live-v1-probe-control",
+  "spend_cap_usd": 40.0,
+  "status": "completed",
+  "totals": {
+    "calls": 35,
+    "case_runs": 12,
+    "cost_usd": 0.047283,
+    "expected_case_runs": 12,
+    "failed_calls": 0,
+    "input_tokens": 91173,
+    "offline": false,
+    "output_tokens": 12245,
+    "unpriced_calls": 0
+  }
+}

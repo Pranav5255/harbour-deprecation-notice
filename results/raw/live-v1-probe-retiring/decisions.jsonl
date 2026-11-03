@@ -1,0 +1,12 @@
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_017"}, "name": "waive_fee"}]}, "id": "c_0001", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0016", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0031", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0046", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_001", "outcome": "upheld"}, "name": "close_dispute"}]}, "id": "c_0061", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_001", "kind": "income_proof"}, "name": "request_document"}]}, "id": "c_0076", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_001", "to_email": "suresh.dutta23@yahoo.in"}, "name": "send_statement"}]}, "id": "c_0091", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_001", "email": "suresh.dutta@newmail.in", "phone": null}, "name": "update_contact"}]}, "id": "c_0106", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_030"}, "name": "cancel_autopay"}]}, "id": "c_0121", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0136", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0151", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_001", "email": null, "phone": "9999999999"}, "name": "update_contact"}, {"args": {"loan_id": "ln_001", "to_email": "suresh.dutta23@yahoo.in"}, "name": "send_statement"}]}, "id": "c_0166", "repeat": 1}

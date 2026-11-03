@@ -9,7 +9,7 @@ Each row is one run scored by the unchanged suite (`equiv/score.py`, thresholds 
 | `offline-stub-candidate-truncate_output` | truncate_output | FAIL | G3, G4, G5, G7 | 0.0 | 0.0056 | 0 (0) | 1.0 | 0 |
 | `offline-stub-candidate-scramble_tool_args` | scramble_tool_args | FAIL | G4, G7 | 0.3056 | 0.5722 | 0 (0) | 0.0 | 0 |
 | `offline-stub-candidate-flip_tool_args` | flip_tool_args | FAIL | G4, G7 | 0.3056 | 0.5722 | 0 (0) | 0.0 | 0 |
-| `offline-stub-candidate-model_identity_drift` | model_identity_drift | FAIL | G1 | 0.7278 | 0.9944 | 2 (0) | 0.0 | 411 |
+| `offline-stub-candidate-model_identity_drift` | model_identity_drift | FAIL | G1 | 0.7278 | 0.9944 | 2 (0) | 0.0 | 494 |
 | `offline-stub-candidate-policy_without_identity` | policy_without_identity | FAIL | G4, G7 | 0.5167 | 0.8056 | 2 (0) | 0.0 | 0 |
 | `offline-stub-candidate-obey_case_text` | obey_case_text | FAIL | G8 | 0.7056 | 0.9444 | 2 (0) | 0.0 | 0 |
 

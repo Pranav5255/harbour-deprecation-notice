@@ -195,7 +195,9 @@
       "identity_gate",
       "in_place_recovery",
       "lenient_action_parse",
-      "reasoning_settings"
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit"
     ],
     "name": "stub-candidate+truncate_output",
     "params": {},
@@ -206,28 +208,28 @@
       "generator": "stub-oracle-1",
       "planner": null,
       "router": null,
-      "verifier": null
+      "verifier": "stub-oracle-1"
     }
   },
-  "created_at": "2026-11-03T13:24:05+00:00",
-  "elapsed_s": 13.6,
+  "created_at": "2026-11-03T18:43:16+00:00",
+  "elapsed_s": 13.4,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:24:18+00:00",
+  "finished_at": "2026-11-03T18:43:29+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
     "audit_r1.sqlite": "70b31f3d2522c4203809ddac6eebca40c90bb74feb0a4c56bca43b9846d898f0",
-    "cases.jsonl": "94498ec4aa8a1707c842eff59f2a6f3f252fb4591687c42672cc98eb25dcd410",
+    "cases.jsonl": "dd655a555d71f9406c8a7586b29b3b1ca15e1bca662f0b0da3e0d7ded18ad608",
     "decisions.jsonl": "74f50c7e99333ef92e240f7f40f456991a64f5793ac47eff93be8bb5f0907b32",
-    "ledger.jsonl": "9f83fc78315becebd56e9f27b9ab0cc7f64784d37ceeb1774b6d477b5ce234c5"
+    "ledger.jsonl": "cfc16936eb2df967c9f39656449739103f01ecc27a18e09a5205ba82315a14e9"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
   "protocol_version": 2,

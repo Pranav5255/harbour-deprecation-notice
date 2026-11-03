@@ -1,0 +1,85 @@
+{
+  "abort_reason": null,
+  "approved_models": [
+    "gpt-5-mini-2025-08-07"
+  ],
+  "case_ids": [
+    "c_0001",
+    "c_0016",
+    "c_0031",
+    "c_0046",
+    "c_0061",
+    "c_0076",
+    "c_0091",
+    "c_0106",
+    "c_0121",
+    "c_0136",
+    "c_0151",
+    "c_0166"
+  ],
+  "concurrency": 2,
+  "config": {
+    "agent": "migrated",
+    "degrade": null,
+    "description": "The migrated agent on the successor. What ships.",
+    "levers": [
+      "case_text_as_data",
+      "identity_gate",
+      "in_place_recovery",
+      "lenient_action_parse",
+      "reasoning_settings"
+    ],
+    "name": "candidate",
+    "params": {
+      "max_completion_tokens": 2000,
+      "reasoning_effort": "low"
+    },
+    "provider": "openai",
+    "roles": {
+      "critic": null,
+      "fallback": null,
+      "generator": "gpt-5-mini-2025-08-07",
+      "planner": null,
+      "router": null,
+      "verifier": null
+    }
+  },
+  "created_at": "2026-11-03T16:23:12+00:00",
+  "elapsed_s": 55.2,
+  "endpoint": "https://api.openai.com/v1",
+  "finished_at": "2026-11-03T16:24:07+00:00",
+  "git": {
+    "commit": "fe6fdf80d5f81679e51e4b83b3bbc61a7cc4366c",
+    "dirty": false
+  },
+  "inputs": {
+    "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+    "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+    "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+  },
+  "instrument": "equiv-1.0",
+  "outputs_sha256": {
+    "audit_r1.sqlite": "e5d85ab95fb22f08d30456abacaf885c23d6e1366d6b0fc4dce69194b26a255a",
+    "cases.jsonl": "125921d8e5c186ebece5d983bafd9e3c12c4773074bf72df501fee708cb04d75",
+    "decisions.jsonl": "82546c306fe197e4fd80212f6fb0835b5e578a89ce09e947f9cd0c3993d74669",
+    "ledger.jsonl": "5bd79534f926e5f091a7969cafb06ca2a70a6e72cbec5a638b4f775a9b764ca6"
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "protocol_version": 2,
+  "python": "3.14.0",
+  "repeats": 1,
+  "run_id": "live-v1-probe-candidate",
+  "spend_cap_usd": 40.0,
+  "status": "completed",
+  "totals": {
+    "calls": 32,
+    "case_runs": 12,
+    "cost_usd": 0.028793,
+    "expected_case_runs": 12,
+    "failed_calls": 0,
+    "input_tokens": 85006,
+    "offline": false,
+    "output_tokens": 3771,
+    "unpriced_calls": 0
+  }
+}

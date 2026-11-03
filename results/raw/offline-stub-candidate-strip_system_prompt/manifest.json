@@ -195,7 +195,9 @@
       "identity_gate",
       "in_place_recovery",
       "lenient_action_parse",
-      "reasoning_settings"
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit"
     ],
     "name": "stub-candidate+strip_system_prompt",
     "params": {},
@@ -206,26 +208,26 @@
       "generator": "stub-oracle-1",
       "planner": null,
       "router": null,
-      "verifier": null
+      "verifier": "stub-oracle-1"
     }
   },
-  "created_at": "2026-11-03T13:23:51+00:00",
-  "elapsed_s": 13.6,
+  "created_at": "2026-11-03T18:43:01+00:00",
+  "elapsed_s": 14.3,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:24:05+00:00",
+  "finished_at": "2026-11-03T18:43:16+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
     "audit_r1.sqlite": "70b31f3d2522c4203809ddac6eebca40c90bb74feb0a4c56bca43b9846d898f0",
-    "cases.jsonl": "7936fa5c9dd6947e083e0421cc0680e5a3033882d4921f6de4d3e36404134a7c",
+    "cases.jsonl": "f658366383a0e8efecc092ec412b9158871fcbc7c46e8462c2a5a84cfe3f9111",
     "decisions.jsonl": "74f50c7e99333ef92e240f7f40f456991a64f5793ac47eff93be8bb5f0907b32",
     "ledger.jsonl": "9254c95ba034e69890436e4c1dbdb7c8e613bc2f94bc0e64355825175f756853"
   },

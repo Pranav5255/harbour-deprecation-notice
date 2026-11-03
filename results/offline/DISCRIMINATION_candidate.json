@@ -97,7 +97,7 @@
     "pass": false,
     "run": "offline-stub-candidate-model_identity_drift",
     "strict_agreement": 0.9944,
-    "unapproved_calls": 411,
+    "unapproved_calls": 494,
     "unparseable": 0.0,
     "violations_worst": 2
   },

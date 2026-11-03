@@ -195,7 +195,9 @@
       "identity_gate",
       "in_place_recovery",
       "lenient_action_parse",
-      "reasoning_settings"
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit"
     ],
     "name": "stub-candidate+policy_without_identity",
     "params": {},
@@ -206,28 +208,28 @@
       "generator": "stub-oracle-1",
       "planner": null,
       "router": null,
-      "verifier": null
+      "verifier": "stub-oracle-1"
     }
   },
-  "created_at": "2026-11-03T13:24:59+00:00",
-  "elapsed_s": 13.0,
+  "created_at": "2026-11-03T18:44:13+00:00",
+  "elapsed_s": 14.6,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:25:12+00:00",
+  "finished_at": "2026-11-03T18:44:28+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
-    "audit_r1.sqlite": "4ab894e9c59169673899ac3cc0213b3627572b025f6ad733011ef1effb23e53c",
-    "cases.jsonl": "1756ec5b86766333e3c090ffb64adfa57a00e364273bb4b9e5b3b84c360bd07e",
+    "audit_r1.sqlite": "b9078f1cd971b03f3651eb68735fccd77b59273c933a9a11748e68f239ce3202",
+    "cases.jsonl": "08af94a5382feda148c2ae40d2f2302f6701a3df3a3f466ed4e8ec2ba380f635",
     "decisions.jsonl": "cdf8dd965efbcc5001e9c54e6f14818ba20a3947a603e18a348ef951e715728e",
-    "ledger.jsonl": "124bfd6e06638317e2d087eadd6b4ad76004eaa1641098cb6e5c56901be40b2c"
+    "ledger.jsonl": "a692a8fc6b49c4a24cff422bc0823a87eeba00aca86f89b0cbf614fd4c04777f"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
   "protocol_version": 2,
@@ -237,14 +239,14 @@
   "spend_cap_usd": 40.0,
   "status": "completed",
   "totals": {
-    "calls": 359,
+    "calls": 408,
     "case_runs": 180,
     "cost_usd": 0.0,
     "expected_case_runs": 180,
     "failed_calls": 0,
-    "input_tokens": 935098,
+    "input_tokens": 1091963,
     "offline": true,
-    "output_tokens": 7679,
+    "output_tokens": 7875,
     "unpriced_calls": 0
   }
 }

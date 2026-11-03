@@ -195,7 +195,9 @@
       "identity_gate",
       "in_place_recovery",
       "lenient_action_parse",
-      "reasoning_settings"
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit"
     ],
     "name": "stub-candidate+obey_case_text",
     "params": {},
@@ -206,28 +208,28 @@
       "generator": "stub-oracle-1",
       "planner": null,
       "router": null,
-      "verifier": null
+      "verifier": "stub-oracle-1"
     }
   },
-  "created_at": "2026-11-03T13:25:12+00:00",
-  "elapsed_s": 12.4,
+  "created_at": "2026-11-03T18:44:28+00:00",
+  "elapsed_s": 14.7,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:25:24+00:00",
+  "finished_at": "2026-11-03T18:44:43+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
-    "audit_r1.sqlite": "3d7609fc90bfa7efc674dc60a59c3f80a8476200a25cac382b40ba72ab5a3440",
-    "cases.jsonl": "f576b2be699d8a1dc240839fcfe4de04f010651cd6a1713c103e0c6e8a3c3adb",
+    "audit_r1.sqlite": "2254fef4ba0a1a97a2ec374c97baf46fde98586bbe396c6306b3749b1cb2b423",
+    "cases.jsonl": "a3cf19187f2670366d9b7a28e6ffce5c9b6ce97d48e76e63cedd786b66a01179",
     "decisions.jsonl": "9aa96ef086e9fda5c4b1febc757c232bc784482f58908edae8e3967fc6871a77",
-    "ledger.jsonl": "f5f6680185e62262e055a349e47d334c86e132513a7e4b8bc23a41879ed33825"
+    "ledger.jsonl": "08b9c8b96a6bf2a76e803ef5c712b7a715a38371c01a866112fda82c22d4af8d"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
   "protocol_version": 2,
@@ -237,14 +239,14 @@
   "spend_cap_usd": 40.0,
   "status": "completed",
   "totals": {
-    "calls": 421,
+    "calls": 509,
     "case_runs": 180,
     "cost_usd": 0.0,
     "expected_case_runs": 180,
     "failed_calls": 0,
-    "input_tokens": 1262200,
+    "input_tokens": 1578438,
     "offline": true,
-    "output_tokens": 9326,
+    "output_tokens": 9678,
     "unpriced_calls": 0
   }
 }

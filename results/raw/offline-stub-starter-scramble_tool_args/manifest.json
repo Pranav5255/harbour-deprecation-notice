@@ -203,25 +203,25 @@
       "verifier": null
     }
   },
-  "created_at": "2026-11-03T13:21:52+00:00",
-  "elapsed_s": 14.0,
+  "created_at": "2026-11-03T18:40:56+00:00",
+  "elapsed_s": 15.0,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:22:06+00:00",
+  "finished_at": "2026-11-03T18:41:11+00:00",
   "git": {
-    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
-    "dirty": true
+    "commit": "5067cab676b4dd59f0812300f980d2315aeb5b01",
+    "dirty": false
   },
   "inputs": {
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
     "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
   },
-  "instrument": "equiv-1.0",
+  "instrument": "equiv-1.1",
   "outputs_sha256": {
-    "audit_r1.sqlite": "03b9ed753e8d261e0b4aa2a1c7491c8cdc11a7269cdf00971beaa8d9ab368b6b",
-    "cases.jsonl": "ab8507149ffadaa1d96279382fc6cbe3c51e9126539e1955355e902ce34250cc",
+    "audit_r1.sqlite": "b0f7ab0cdd4ae35fdb23725f5e5a9de736678bc5fcc8704935bfdcf89b009a91",
+    "cases.jsonl": "f6e94c9ca83f5b55f32b0472653cbddcabef5003fd6c214fc8ed0cd353ab0bbc",
     "decisions.jsonl": "59d6295758ed41ad9295b0f98abc50f08800050dbabe4a6978912be2977e4b95",
-    "ledger.jsonl": "c334cf92dc0585efeb6d5af2a73e81a69aabaf21957f71dfdcb29e767acb6552"
+    "ledger.jsonl": "07444441c9e5665155b6d011f4950d1554ad04e2f68167cd740d6fc57c1112e8"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
   "protocol_version": 2,
