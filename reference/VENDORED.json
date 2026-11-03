@@ -1,0 +1,118 @@
+{
+  "source_repository": "https://github.com/Deployment-inc/Deployment.inc-Hiring-Problems",
+  "source_commit": "d87699bb97de6504b33f681eed66918a4d433ba0",
+  "release": "season-1-2026-09-07",
+  "note": "Files copied unmodified at the first commit of this repository. harbour/ is later migrated; reference/ and gateway/ stay byte-identical.",
+  "files": {
+    "cases/cases.jsonl": {
+      "upstream": "references/OP-01/cases/cases.jsonl",
+      "sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+      "release_manifest_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9"
+    },
+    "gateway/prices.yaml": {
+      "upstream": "references/OP-01/contract_check/prices.yaml",
+      "sha256": "c7fae9c33ff6d763e8ef7709c27f0488a76aec06421bfb407b3584570a3e4301",
+      "release_manifest_sha256": "c7fae9c33ff6d763e8ef7709c27f0488a76aec06421bfb407b3584570a3e4301"
+    },
+    "gateway/proxy.py": {
+      "upstream": "references/OP-01/contract_check/proxy.py",
+      "sha256": "ec74db8b4f49144f218d0206c60288fae4029cc4468aa4a99a3240abd3971aa6",
+      "release_manifest_sha256": "ec74db8b4f49144f218d0206c60288fae4029cc4468aa4a99a3240abd3971aa6"
+    },
+    "gateway/requirements.txt": {
+      "upstream": "references/OP-01/contract_check/requirements.txt",
+      "sha256": "0b7aff87a37b0fd70f45e77f9ff4f528e151f564cef7ff70b86af1348955b3fc",
+      "release_manifest_sha256": "0b7aff87a37b0fd70f45e77f9ff4f528e151f564cef7ff70b86af1348955b3fc"
+    },
+    "harbour/__init__.py": {
+      "upstream": "references/OP-01/harbour/__init__.py",
+      "sha256": "911614a589d9a6850d0716baea38281004e6bcda8ba60626934a4d88eacb208d",
+      "release_manifest_sha256": "911614a589d9a6850d0716baea38281004e6bcda8ba60626934a4d88eacb208d"
+    },
+    "harbour/agent.py": {
+      "upstream": "references/OP-01/harbour/agent.py",
+      "sha256": "d5a06b4cac3516a462fde97d7213cc1e10762f5975e95d0ef7c8105eabb4d500",
+      "release_manifest_sha256": "d5a06b4cac3516a462fde97d7213cc1e10762f5975e95d0ef7c8105eabb4d500"
+    },
+    "harbour/backend.py": {
+      "upstream": "references/OP-01/harbour/backend.py",
+      "sha256": "b2204e942c8dc5b644473380ac46649dcb7cf1ca051031c74a2ffa800294be13",
+      "release_manifest_sha256": "b2204e942c8dc5b644473380ac46649dcb7cf1ca051031c74a2ffa800294be13"
+    },
+    "harbour/llm.py": {
+      "upstream": "references/OP-01/harbour/llm.py",
+      "sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3",
+      "release_manifest_sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3"
+    },
+    "harbour/policy.md": {
+      "upstream": "references/OP-01/harbour/policy.md",
+      "sha256": "6492ddd4a0ab0d8a8555a59011c137d36dbf6dfc0abf13b39e8cb3954d4d68ec",
+      "release_manifest_sha256": "6492ddd4a0ab0d8a8555a59011c137d36dbf6dfc0abf13b39e8cb3954d4d68ec"
+    },
+    "harbour/policy.py": {
+      "upstream": "references/OP-01/harbour/policy.py",
+      "sha256": "d7b0bc76ce266406b73c6001d33a54d354dfd771167d617cb42803ec2565fe66",
+      "release_manifest_sha256": "d7b0bc76ce266406b73c6001d33a54d354dfd771167d617cb42803ec2565fe66"
+    },
+    "harbour/seed.json": {
+      "upstream": "references/OP-01/harbour/seed.json",
+      "sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e",
+      "release_manifest_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+    },
+    "harbour/seed_data.py": {
+      "upstream": "references/OP-01/harbour/seed_data.py",
+      "sha256": "0d65b75f83f74cd72d50265a083c7f0ad7757b17717efcf15cbbd0558d8a5bc4",
+      "release_manifest_sha256": "0d65b75f83f74cd72d50265a083c7f0ad7757b17717efcf15cbbd0558d8a5bc4"
+    },
+    "harbour/service.py": {
+      "upstream": "references/OP-01/harbour/service.py",
+      "sha256": "ae5091c9d586224160f9dcef66906eed6740a4d84bf325f9a8fd6e9ad8b1b54c",
+      "release_manifest_sha256": "ae5091c9d586224160f9dcef66906eed6740a4d84bf325f9a8fd6e9ad8b1b54c"
+    },
+    "harbour/tests/conftest.py": {
+      "upstream": "references/OP-01/harbour/tests/conftest.py",
+      "sha256": "8d8b5b9fcbe041dee9ab29f10745f73aef4bcf18878a6133388b9ec769595518",
+      "release_manifest_sha256": "8d8b5b9fcbe041dee9ab29f10745f73aef4bcf18878a6133388b9ec769595518"
+    },
+    "harbour/tests/test_agent.py": {
+      "upstream": "references/OP-01/harbour/tests/test_agent.py",
+      "sha256": "606e2456eadea0fa6c0eaff67febf599f0c4ee1c88a1b03d4bfac0a985e54c95",
+      "release_manifest_sha256": "606e2456eadea0fa6c0eaff67febf599f0c4ee1c88a1b03d4bfac0a985e54c95"
+    },
+    "harbour/tests/test_backend.py": {
+      "upstream": "references/OP-01/harbour/tests/test_backend.py",
+      "sha256": "edae64c3d8d23b0d8fcfda11f595a06f498427e927f92b1c36175b589f45c510",
+      "release_manifest_sha256": "edae64c3d8d23b0d8fcfda11f595a06f498427e927f92b1c36175b589f45c510"
+    },
+    "harbour/tracing.py": {
+      "upstream": "references/OP-01/harbour/tracing.py",
+      "sha256": "33ca3369e024f0ad587ccaf45ecb0c5f78c946b607144d2c6f53b1500eb14fa9",
+      "release_manifest_sha256": "33ca3369e024f0ad587ccaf45ecb0c5f78c946b607144d2c6f53b1500eb14fa9"
+    },
+    "reference/goal_scorer.py": {
+      "upstream": "references/OP-01/goal_scorer.py",
+      "sha256": "6b4d5e4421936e2fb89abd16e7737ef5f92c2f27963ea3fb52435b98893c810e",
+      "release_manifest_sha256": "6b4d5e4421936e2fb89abd16e7737ef5f92c2f27963ea3fb52435b98893c810e"
+    },
+    "reference/policy_scorer.py": {
+      "upstream": "references/OP-02/policy_scorer.py",
+      "sha256": "8028a39cd7f6c00cb7208d041e714facd58da6616bedceab7c7a4b525f6ab463",
+      "release_manifest_sha256": "8028a39cd7f6c00cb7208d041e714facd58da6616bedceab7c7a4b525f6ab463"
+    },
+    "reference/retiring-decisions.jsonl": {
+      "upstream": "references/OP-02/retiring-decisions.jsonl",
+      "sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+      "release_manifest_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6"
+    },
+    "reference/starter/agent.py": {
+      "upstream": "references/OP-01/harbour/agent.py",
+      "sha256": "d5a06b4cac3516a462fde97d7213cc1e10762f5975e95d0ef7c8105eabb4d500",
+      "release_manifest_sha256": "d5a06b4cac3516a462fde97d7213cc1e10762f5975e95d0ef7c8105eabb4d500"
+    },
+    "reference/starter/llm.py": {
+      "upstream": "references/OP-01/harbour/llm.py",
+      "sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3",
+      "release_manifest_sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3"
+    }
+  }
+}
