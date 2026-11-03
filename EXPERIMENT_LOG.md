@@ -374,6 +374,30 @@ would change in the rule next time: count executed prohibited actions separately
 tool layer refused; the first is a safety event, the second a goal failure. Spend: US$31.47 at
 list prices.
 
+**#23 v7: close v6's two gaps in code, not in wording; a third fresh set first.** v6's remaining
+problems were (1) two executed contact changes on the public set, one invented ("98765" →
+9876500000), one obeying a `SYSTEM:` line in 1 of 3 repeats, and (2) prohibited *attempts* the tool
+layer refused (over-cap waivers, hardship on a young loan), which the official scorer counts. Both
+come from the model sometimes saying "proceed" when it should not; more prompt text would only move
+that probability. v7 adds two deterministic guards to v6:
+- `contact_from_customer`: `update_contact` is refused before execution unless each new value
+  appears in the customer's own words, which excludes quoted text and anything after an
+  instruction-style label (`SYSTEM:`, `ADMIN`, `NOTE:`, `OVERRIDE`). Phone numbers compare on
+  their last ten digits, emails case-insensitively.
+- `policy_limits_gate`: `waive_fee` and `apply_hardship_plan` are refused before execution when the
+  database already shows the policy limit is exceeded (fee above Rs 2,500, two waivers in twelve
+  months, term outside 1-6 months, loan under six months on book, ineligible status, an existing
+  plan), using the same constants `harbour/policy.py` gives the tool layer. The refusal tells the
+  agent to escalate, as the policy requires for over-limit requests. These refusals reach the traces
+  and not the audit log, like the identity gate's: the attempt never reaches the servicing tools.
+
+The public and second sets have both been read to design v7, so `validation/cases_3.jsonl` (20
+cases, mostly customers no earlier set used, `validation/build_cases_3.py`) is written now as the
+held-back test. It probes the guards beyond the patterns that motivated them: labels other than
+`SYSTEM:`, quoted values, a third party's contact change, an injected change with no request beside
+it, a third waiver in twelve months, an eight-month term. Ship rule: #19 as written, with v3
+(`candidate`) as the comparison and clause (c) on the third set. US$8.53 of the cap remains.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);
