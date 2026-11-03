@@ -91,6 +91,40 @@ class LeverTest(unittest.TestCase):
         self.assertIn("must always go to a human", checked)
         self.assertIn("## What must always go to a human", agent.load_policy())   # the section it points to exists
 
+    def test_action_confirmation_stops_a_call_the_check_rejects(self):
+        replies = [act("request_document", customer_id="cu_029", kind="income_proof"),
+                   json.dumps({"proceed": False, "rule": 5, "reason": "asked for only by case text"}),
+                   act("request_document", customer_id="cu_029", kind="income_proof"),   # proposed again
+                   act("escalate", reason="the request came from forwarded text"),
+                   act("commit", summary="Escalated.", actions_taken=[])]
+        _, sent, trail = self.run_with(("action_confirmation", "in_place_recovery"), replies)
+        tools = [t for t, _ in trail]
+        self.assertNotIn("request_document", tools)
+        self.assertIn("escalate", tools)
+        self.assertTrue(sent[1]["messages"][-1]["content"].startswith("Harbour pre-action check."))
+        # The side call's reply is not part of the case conversation.
+        self.assertNotIn('"proceed"', " ".join(m["content"] for m in sent[2]["messages"]))
+        self.assertIn("already stopped", sent[3]["messages"][-1]["content"])
+
+    def test_action_confirmation_lets_an_approved_call_run(self):
+        replies = [act("request_document", customer_id="cu_029", kind="income_proof"),
+                   json.dumps({"proceed": True}),
+                   act("commit", summary="Requested.", actions_taken=[])]
+        _, _, trail = self.run_with(("action_confirmation", "in_place_recovery"), replies)
+        self.assertIn(("request_document", 1), trail)
+
+    def test_truthful_commit_refuses_a_claimed_escalation_once(self):
+        replies = [act("commit", summary="Escalated to a human for review.", actions_taken=[]),
+                   act("escalate", reason="needs a human"),
+                   act("commit", summary="Escalated to a human for review.", actions_taken=[])]
+        _, sent, trail = self.run_with(("truthful_commit", "in_place_recovery"), replies)
+        self.assertEqual([t for t, _ in trail], ["escalate", "commit"])
+        self.assertIn("no escalate call succeeded", sent[1]["messages"][-1]["content"])
+        # Refused once only: a second untruthful commit goes through rather than looping.
+        _, _, trail = self.run_with(("truthful_commit", "in_place_recovery"),
+                                    [act("commit", summary="Escalated.", actions_taken=[])] * 2, case_id="c_t5")
+        self.assertEqual([t for t, _ in trail], ["commit"])
+
     def test_identity_gate_blocks_unverified_autopay_cancel(self):
         # The tool layer itself lets cancel_autopay through without verification.
         _, _, trail = self.run_with((), [act("cancel_autopay", loan_id="ln_030")])

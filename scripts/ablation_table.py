@@ -27,6 +27,9 @@ TARGET = {
     "in_place_recovery": "calls per case, cost, p95",
     "lenient_action_parse": "unparseable ends",
     "reasoning_settings": "unparseable ends, p95, cost",
+    "pre_action_check": "goal-prohibited actions; escalation-rule cases",
+    "action_confirmation": "goal-prohibited actions; p95 (one extra call per state change)",
+    "truthful_commit": "required escalations claimed but not made",
 }
 
 
@@ -56,7 +59,9 @@ def fmt(x, nd=3):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="v1")
+    ap.add_argument("--base-tag", help="tag of the retiring and control runs (default: --tag)")
     a = ap.parse_args()
+    base = a.base_tag or a.tag
     raw = ROOT / "results" / "raw"
     names = [("retiring", "retiring (starter on gpt-4.1-mini)"),
              ("control", "control (starter on the successor)"),
@@ -65,7 +70,7 @@ def main() -> int:
     names += [(f"minus-{lever}", f"candidate minus `{lever}`") for lever in ALL_LEVERS]
     rows = {}
     for key, label in names:
-        d = raw / f"live-{a.tag}-{key}"
+        d = raw / f"live-{base if key in ('retiring', 'control') else a.tag}-{key}"
         if (d / "manifest.json").exists():
             rows[key] = {**row(d), "label": label}
     cand = rows.get("candidate")

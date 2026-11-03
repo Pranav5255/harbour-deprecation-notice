@@ -37,6 +37,8 @@ ALL_LEVERS: tuple[str, ...] = (
     "lenient_action_parse",  # accept fenced/prefixed JSON and re-ask once instead of ending the case
     "reasoning_settings",    # per-model reasoning effort and a token cap that leaves room to answer
     "pre_action_check",      # restate the policy's escalation rules as a check before acting (live v2)
+    "action_confirmation",   # a side call asks whether a rule stops this state change (verifier role)
+    "truthful_commit",       # refuse once a commit that claims an escalation that never happened
 )
 
 
@@ -53,7 +55,10 @@ class Config:
 
     @property
     def roles(self) -> dict[str, Optional[str]]:
-        return {"generator": self.generator, **{r: None for r in UNUSED_ROLES}}
+        roles: dict[str, Optional[str]] = {"generator": self.generator, **{r: None for r in UNUSED_ROLES}}
+        if "action_confirmation" in self.levers:
+            roles["verifier"] = self.generator   # the pre-action check: same budget-class snapshot
+        return roles
 
     def approved_models(self) -> set[str]:
         """Returned model identifiers that count as this configuration (gate G1)."""

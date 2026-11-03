@@ -45,7 +45,7 @@ if [ "$step" = all ] || [ "$step" = candidate ]; then
 fi
 if [ "$step" = all ] || [ "$step" = ablations ]; then
   run --config candidate-on-retiring --run-id "live-$TAG-candidate-on-retiring"
-  for lever in case_text_as_data identity_gate in_place_recovery lenient_action_parse reasoning_settings pre_action_check; do
+  for lever in $("$PYTHON" -c "from equiv.configs import ALL_LEVERS; print(' '.join(ALL_LEVERS))"); do
     run --config "candidate-minus-$lever" --run-id "live-$TAG-minus-$lever"
     "$PYTHON" -m equiv compare --old "$R/live-$BASE-retiring" --new "$R/live-$TAG-minus-$lever"
   done

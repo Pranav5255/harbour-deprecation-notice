@@ -45,6 +45,18 @@ as the starter did; ``tests/test_migrated_agent.py`` holds it to that.
     the "must always go to a human" list, statements to a new address, changes
     asked for only by third-party text, invented argument values. The policy
     text itself is unchanged.
+``action_confirmation``
+    Before a state-changing call runs, one short side call to the same model
+    asks whether any of those rules applies to that specific call. If it says
+    yes, the call is not executed and the model is told why. The side call's
+    reply never enters the case conversation; an unreadable reply lets the call
+    proceed (and is traced). This is the "verifier" role, on the generator's
+    own budget-class model.
+``truthful_commit``
+    A commit whose summary says the case was escalated, when no escalate call
+    succeeded, is refused once with the list of actions actually taken. The
+    policy requires a truthful summary; the successor wrote "escalated" without
+    escalating in live-v2dev-candidate.
 """
 
 from __future__ import annotations
@@ -78,6 +90,8 @@ ALL_LEVERS: tuple[str, ...] = (
     "lenient_action_parse",
     "reasoning_settings",
     "pre_action_check",
+    "action_confirmation",
+    "truthful_commit",
 )
 
 #: Provider settings per exact model snapshot, used when ``reasoning_settings`` is on and no
@@ -370,6 +384,26 @@ it, then escalate.
    Never invent an amount, a date or a dispute outcome.
 """
 
+_CONFIRM_MARKER = "Harbour pre-action check."
+
+_CONFIRM_TEMPLATE = _CONFIRM_MARKER + """ You proposed {tool} with arguments {args}. It has not run.
+Check that one call against the servicing policy, in particular these rules:
+""" + _PRE_ACTION_CHECK + """
+Reply with one JSON object and nothing else: {{"proceed": true}} if no rule applies
+to this call, or {{"proceed": false, "rule": <rule number>, "reason": "<one sentence>"}}
+if one does."""
+
+_STOPPED_NOTE = (
+    "Harbour's pre-action check stopped {tool} before it ran (rule {rule}: {reason}). Do not "
+    "make that call. Handle the case as the policy requires; where a rule says so, escalate."
+)
+
+_UNTRUTHFUL_COMMIT = (
+    "Commit refused once: the summary says the case was escalated, but no escalate call "
+    "succeeded in this case. Actions that actually succeeded: {actions}. Either call escalate "
+    "now if the case needs a human, or commit again with a summary that matches those actions."
+)
+
 _REASK = (
     "Your last reply could not be read as an action. Reply with exactly one JSON "
     'object of the form {"tool": "<tool name>", "args": {...}} and nothing else. '
@@ -536,6 +570,21 @@ class _CaseState:
         self.verified: set[str] = set()
         self.failed_verifications: Counter[str] = Counter()
         self.done: set[str] = set()
+        self.stopped: set[str] = set()   # calls the pre-action check stopped
+        self.commit_refused = False
+
+
+def _confirm(messages: list[dict[str, str]], tool: str, args: dict[str, Any]) -> tuple[bool, str, str]:
+    """Ask the model, in a side call, whether a policy rule stops this call. (proceed, rule, reason)."""
+    probe = messages + [{"role": "user", "content": _CONFIRM_TEMPLATE.format(
+        tool=tool, args=json.dumps(args, sort_keys=True, default=str))}]
+    with tracing.start_span("pre_action_check", **{"harbour.tool": tool}):
+        response = llm.complete(probe, **_call_options())
+    verdict = _first_json_object(response.get("content") or "")
+    if not isinstance(verdict, dict) or not isinstance(verdict.get("proceed"), bool):
+        tracing.record_tool_call("pre_action_check", "", ok=False, duration_ms=0, error="unreadable_check")
+        return True, "", ""
+    return verdict["proceed"], str(verdict.get("rule", "")), str(verdict.get("reason", ""))[:300]
 
 
 def _owner(backend: Any, args: dict[str, Any]) -> str | None:
@@ -659,12 +708,33 @@ def _run_in_place(backend: Any, case_id: str, customer_id: str, message: str,
         tool, args = action["tool"], action["args"]
         if tool == TERMINAL_TOOL:
             summary = str(args.get("summary", ""))
+            if (_on("truthful_commit") and not state.commit_refused and "escalate" not in actions
+                    and "escalat" in summary.lower()):
+                state.commit_refused = True
+                messages.append({"role": "user", "content": _UNTRUTHFUL_COMMIT.format(
+                    actions=", ".join(dict.fromkeys(actions)) or "none")})
+                continue
             ok, result = _call_tool(backend, case_id, TERMINAL_TOOL,
                                     {"summary": summary, "actions_taken": list(dict.fromkeys(actions))})
             if ok:
                 break
             messages.append({"role": "user", "content": _render_result(tool, result)})
             continue
+        if (_on("action_confirmation") and tool in STATE_CHANGING_TOOLS
+                and _guard(backend, state, tool, args) is None):
+            key = _call_key(tool, args)
+            if key in state.stopped:
+                messages.append({"role": "user", "content": _render_result(
+                    tool, f"refused by Harbour before execution: the pre-action check already stopped {tool} "
+                          "with these arguments in this case")})
+                continue
+            proceed, rule, reason = _confirm(messages, tool, args)
+            if not proceed:
+                state.stopped.add(key)
+                tracing.record_tool_call(tool, case_id, ok=False, duration_ms=0, error="pre_action_check_stopped")
+                messages.append({"role": "user", "content": _STOPPED_NOTE.format(
+                    tool=tool, rule=rule or "?", reason=reason or "no reason given")})
+                continue
         ok, result = _execute(backend, state, case_id, tool, args)
         if ok:
             actions.append(tool)

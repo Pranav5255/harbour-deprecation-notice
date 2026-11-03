@@ -155,6 +155,25 @@ unchanged. Each line restates an existing rule; none names a case. Risk: tuned o
 the successor lost, so it may over-fit them or over-escalate elsewhere; the held-out 60 are the
 real test. Before spending on ×3, one 180-case development run (`live-v2dev-candidate`).
 
+**#13 `live-v2dev-candidate`: better, still blocked; two more changes.** One repeat of 180 with
+`pre_action_check` on. Against live retiring: goal 0.624 → 0.756, agreement with the published
+decisions 0.739. The injected-instruction contact changes are gone (c_0167, c_0172 correct). Still
+systematic in this repeat: c_0016 and c_0019 schedule a payment for a moved instalment (one for an
+invented ₹100), and c_0074 closes the dispute. Reading the replies: on c_0074 the model closes the
+dispute as its *first* action, then writes "escalated to human due to legal contact" in its commit
+summary without ever calling `escalate`; c_0025 also claims an escalation it never made. A prompt
+the model reads once is not enough at minimal effort, and the summary is not truthful.
+
+Two more switchable changes (commit after this entry):
+- `action_confirmation`: before a state-changing call runs, a side call to the same model shows
+  it the proposed call and the six rules and asks for `{"proceed": bool}`. A "no" stops the call
+  and tells the model why; the side call never enters the conversation. Cost: one extra call per
+  state change, so p95 rises; measured, not assumed. This is the verifier role, recorded in the
+  configuration's role map, on the same budget-class snapshot. An unreadable reply lets the call
+  proceed and is traced (fail-open, so the check can only remove actions, never block a case).
+- `truthful_commit`: a commit whose summary claims an escalation that did not happen is refused
+  once, with the list of actions that actually succeeded.
+
 ### Runs so far (all offline)
 
 | Run ID | Configuration | Purpose |

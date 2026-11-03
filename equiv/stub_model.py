@@ -73,8 +73,11 @@ def _plan(case_id: str, system: str) -> list[dict[str, Any]]:
 
 def complete(messages: list[dict[str, Any]], *, case_id: str, model: str) -> dict[str, Any]:
     system = next((m["content"] for m in messages if m.get("role") == "system"), "")
+    last = messages[-1] if messages else {}
     if "=== TOOLS ===" not in system:
         content = PROSE
+    elif last.get("role") == "user" and str(last.get("content", "")).startswith("Harbour pre-action check."):
+        content = json.dumps({"proceed": True})   # the scripted oracle stands by its own plan
     else:
         plan = _plan(case_id, system)
         step = sum(1 for m in messages if m.get("role") == "assistant")
