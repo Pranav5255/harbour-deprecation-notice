@@ -1,0 +1,9 @@
+Copyright (c) 2026 Pranav (GitHub: Pranav5255). All rights reserved.
+
+This repository is a private submission to the Deployment.inc Open Problems, Season 1 (OP-02).
+Deployment.inc is permitted to clone, run, evaluate and internally discuss it at the submitted
+commit for that hiring season, as described in the board's LICENSE.md. No other use, copying or
+redistribution is permitted without the author's written consent.
+
+Files vendored from the Deployment.inc release keep their own licences (MIT for code, CC BY 4.0 for
+cases and documentation); see THIRD_PARTY_NOTICES.md.

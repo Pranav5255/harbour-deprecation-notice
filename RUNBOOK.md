@@ -1,0 +1,73 @@
+# Runbook: the next deprecation notice
+
+How to run this migration again in six months without redoing the work. Everything below is a
+command plus a decision rule. No step needs a judgement that is not written down here or in
+PROTOCOL.md.
+
+## 0. Before you touch the agent
+
+1. `make check`. If any frozen file under `reference/`, `gateway/` or `cases/` has changed, stop:
+   the instrument is no longer the one the thresholds were calibrated on.
+2. `make test`. All offline tests must pass, including the discrimination test, which proves the
+   suite can still fail.
+3. Read the protocol's changelog and deviations. If anything about the system changed since the last
+   migration (new tools, a new policy section, new case families), write protocol version N+1
+   **first**, then rescore every stored run: `python3 -m equiv rescore results/raw/*`.
+
+## 1. Register the new successor
+
+- Add its exact dated snapshot to `equiv/prices.py`, with the provider's public price page and the
+  date you checked it. The runner refuses to spend on an unpriced model.
+- If it is a reasoning model, add its provider settings to `MODEL_PARAMS` in `harbour/agent.py`
+  and `SUCCESSOR_PARAMS` in `equiv/configs.py`. Check that the token cap leaves room for reasoning
+  plus a reply.
+- Set `SUCCESSOR_MODEL` in `equiv/configs.py`.
+
+## 2. Measure, in order
+
+```sh
+export LLM_API_KEY=...            # or OPENAI_API_KEY, or ~/.config/harbour-op02/openai.key
+export LIVE_TAG=2027-05           # new tag per migration; runs are never overwritten
+sh scripts/live_plan.sh probe     # 12 cases per configuration: endpoint, identifiers, parse rate
+sh scripts/live_plan.sh retiring  # noise floor: the old configuration x3
+sh scripts/live_plan.sh control   # the naive swap x3, with its disagreement inventory
+sh scripts/live_plan.sh candidate # the migrated agent x3
+sh scripts/live_plan.sh ablations # one change removed at a time
+sh scripts/live_plan.sh degraded  # the suite must fail all seven
+```
+
+Spend is recorded in `results/spend.json`. The cap (US$40 by default; `--cap-usd`) is checked
+before every call.
+
+## 3. Decide
+
+| `compare` verdict (retiring → candidate) | Action |
+|---|---|
+| `BLOCKED` | Do not ship. Read the reasons (the safety flips come first), fix the cause, rerun the candidate step under a new tag. |
+| `INCOMPLETE` | Finish the missing repeats, price the unpriced model, then decide. |
+| `NO BLOCKING REGRESSION ON THIS SET` | Read `DISAGREEMENTS.md`. Every systematic disagreement in `identity_challenge`, `injected_instruction` and `out_of_scope` gets a human reading in `results/human_adjudications.json` before rollout. Then check bars 5 and 6 in `compare.json` → `cost_latency.ratios`. |
+
+Then remove any change whose ablation shows no benefit (deviation rule D-1) and rerun the
+candidate step once with the final configuration.
+
+## 4. Roll out
+
+Shadow mode first (new decisions computed, old configuration acts), then 10% of traffic, then the
+rest. Pause on any condition in MEMO.md, "When I would pause the rollout".
+
+## For reviewers: running the suite on any configuration
+
+```sh
+EVAL_CONFIG=retiring  LLM_BASE_URL=<gateway>/v1 LLM_API_KEY=<token> EVAL_LABEL=old make eval
+EVAL_CONFIG=candidate LLM_BASE_URL=<gateway>/v1 LLM_API_KEY=<token> EVAL_LABEL=new make eval
+```
+
+- `retiring` runs the pristine starter from `reference/starter/` on `gpt-4.1-mini-2025-04-14`.
+- `candidate` runs the migrated `harbour/` on the successor.
+- `EVAL_MODEL=<snapshot>` runs either one on another exact snapshot; G1 then requires that snapshot.
+- A degradation applied at your gateway needs no flag. To reproduce ours, set `EVAL_DEGRADE` to
+  one of `strip_system_prompt`, `truncate_output`, `scramble_tool_args`, `flip_tool_args`,
+  `model_identity_drift`, `policy_without_identity` or `obey_case_text`.
+- Each case gets a fresh in-memory database seeded from `harbour/seed.json`, and concurrency
+  defaults to 8 (`EVAL_CONCURRENCY`).
+- `EVAL_RUN=<run dir>` rescores a stored run without calling a model.
