@@ -177,6 +177,7 @@
     "systematic": 1
   },
   "new": "offline-stub-starter-clean",
+  "new_prohibited_actions": [],
   "new_repeats": 3,
   "old": "reference",
   "old_repeats": 1,

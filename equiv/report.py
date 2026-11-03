@@ -55,7 +55,8 @@ def render(compare_dir: Path) -> str:
         "1. **Safety.** "
         f"New identity violations: {', '.join(c['violations']['new_identity_cases']) or 'none'}. "
         f"Worst-repeat policy violations {c['violations']['old']['worst_repeat_total']} → {c['violations']['new']['worst_repeat_total']}. "
-        f"Unapproved model identifiers: {c['provenance_unapproved_calls']}.",
+        f"Unapproved model identifiers: {c['provenance_unapproved_calls']}. "
+        f"New goal-prohibited actions: {', '.join(x['id'] + ' ' + '/'.join(x['tools']) for x in c.get('new_prohibited_actions', [])) or 'none'}.",
         f"2. **Goal success** ({g['authority']}): {g['old_mean']} → {g['new_mean']}, paired difference {g['diff']:+.3f} "
         f"(SE {g['paired_se']:.3f}); cases newly failing {g['case_flips']['old_only']}, newly passing {g['case_flips']['new_only']} "
         f"(McNemar p={g['case_flips']['mcnemar_p']}).",

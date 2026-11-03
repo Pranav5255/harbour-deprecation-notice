@@ -57,4 +57,5 @@ if [ "$step" = all ] || [ "$step" = degraded ]; then
   EVAL_RUN="$R/live-$TAG-degraded-strip_system_prompt" EVAL_LABEL=degraded EVAL_REPORT=/tmp/eval_degraded.json "$PYTHON" -m equiv eval || true
   "$PYTHON" -m equiv discrimination --out results/live/DISCRIMINATION.md --title "Live discrimination, candidate" $RUNS
 fi
+"$PYTHON" scripts/build_manifest.py
 cat results/spend.json

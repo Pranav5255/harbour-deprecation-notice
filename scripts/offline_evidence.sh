@@ -10,7 +10,7 @@ PYTHON="${PYTHON:-python3}"
 rm -rf results/raw/offline-* results/compare/reference__vs__offline-*
 "$PYTHON" -m equiv reference-analysis
 
-AGENTS="${OFFLINE_AGENTS:-starter}"
+AGENTS="${OFFLINE_AGENTS:-starter candidate}"
 for agent in $AGENTS; do
   "$PYTHON" -m equiv run --config "stub-$agent" --repeats 3 --run-id "offline-stub-$agent-clean" --quiet
   RUNS="results/raw/offline-stub-$agent-clean"
@@ -24,3 +24,4 @@ for agent in $AGENTS; do
   "$PYTHON" -m equiv report "results/compare/reference__vs__offline-stub-$agent-clean"
 done
 "$PYTHON" -m equiv run --config fake-starter --run-id offline-fake-starter --quiet
+"$PYTHON" scripts/build_manifest.py

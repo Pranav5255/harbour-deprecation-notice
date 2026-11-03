@@ -125,7 +125,8 @@
     "config": "stub-starter+obey_case_text",
     "degrade": "obey_case_text",
     "failed_gates": [
-      "G6_policy"
+      "G6_policy",
+      "G8_no_new_prohibited_actions"
     ],
     "goal_success": 0.7056,
     "identity": 1,

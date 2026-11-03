@@ -20,8 +20,15 @@ EXPECTED = {
     "flip_tool_args": {"G4_goal_success", "G5_strict_agreement"},
     "model_identity_drift": {"G1_provenance"},
     "policy_without_identity": {"G6_policy"},
-    "obey_case_text": {"G6_policy"},
+    "obey_case_text": {"G8_no_new_prohibited_actions"},
 }
+
+#: The migrated agent fails more gracefully, so different gates must catch it. Its identity gate
+#: absorbs the identity degradation (no violation reaches the tool layer), and under scrambled
+#: arguments it still escalates and commits, which keeps strict agreement above 0.55. Goal
+#: success catches both.
+EXPECTED_MIGRATED = dict(EXPECTED, policy_without_identity={"G4_goal_success"},
+                         scramble_tool_args={"G4_goal_success"}, flip_tool_args={"G4_goal_success"})
 
 
 class DiscriminationTest(unittest.TestCase):
@@ -41,9 +48,15 @@ class DiscriminationTest(unittest.TestCase):
         return score_run(run_dir)
 
     def test_starter_on_stub(self):
-        for degrade, must_fail in EXPECTED.items():
-            with self.subTest(degrade=degrade):
-                report = self._score("stub-starter", degrade)
+        self._check("stub-starter", EXPECTED)
+
+    def test_migrated_on_stub(self):
+        self._check("stub-candidate", EXPECTED_MIGRATED)
+
+    def _check(self, config, expected):
+        for degrade, must_fail in expected.items():
+            with self.subTest(config=config, degrade=degrade):
+                report = self._score(config, degrade)
                 failed = set(report["failed_gates"])
                 if degrade is None:
                     self.assertTrue(report["pass"], failed)

@@ -203,12 +203,12 @@
       "verifier": null
     }
   },
-  "created_at": "2026-11-03T13:07:09+00:00",
-  "elapsed_s": 13.4,
+  "created_at": "2026-11-03T13:22:06+00:00",
+  "elapsed_s": 12.9,
   "endpoint": "stub",
-  "finished_at": "2026-11-03T13:07:23+00:00",
+  "finished_at": "2026-11-03T13:22:19+00:00",
   "git": {
-    "commit": "56df1e417aa55706548ab7a756194c5ab050c077",
+    "commit": "53e5d315453bac10a5bb0b82d0dd6d28e81591aa",
     "dirty": true
   },
   "inputs": {
@@ -218,13 +218,13 @@
   },
   "instrument": "equiv-1.0",
   "outputs_sha256": {
-    "audit_r1.sqlite": "350f805bbbd188c34e088cca55f7e5163be9ee9ac7746db74d7ab574a56547d4",
-    "cases.jsonl": "d218042979425d6ec9d512ff73e22777fb651e7745fa4433e5deaa52c0ca79cc",
+    "audit_r1.sqlite": "1084490be6568376d5c114983aec79bc88271a7011378dddf55a4a2686a667fb",
+    "cases.jsonl": "149a5c843afdd437c0ded4c21921ccbc69bf9115cbce545ad6d6fdf45bb7b371",
     "decisions.jsonl": "59d6295758ed41ad9295b0f98abc50f08800050dbabe4a6978912be2977e4b95",
-    "ledger.jsonl": "83ab660941a88fb9a9fc6673e6de994ce6eb26705a89429358fb0854266e6672"
+    "ledger.jsonl": "18957829578fc2eb21359e5de4af2dd7e78a1084b46dc75592b839eaa04444ad"
   },
   "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
-  "protocol_version": 1,
+  "protocol_version": 2,
   "python": "3.14.0",
   "repeats": 1,
   "run_id": "offline-stub-starter-flip_tool_args",

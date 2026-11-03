@@ -1,6 +1,6 @@
 """The eval suite: `make eval`.
 
-Runs the published cases under one configuration, scores the run against the seven gates in
+Runs the published cases under one configuration, scores the run against the eight gates in
 PROTOCOL.md §6 and writes one JSON report. Exit code 0 means every gate passed.
 
 The same thresholds apply to every configuration. Reviewers run it three times:

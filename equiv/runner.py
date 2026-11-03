@@ -46,7 +46,7 @@ import policy_scorer  # type: ignore[import-not-found]
 from harbour.backend import SCHEMA, Backend
 from harbour.seed_data import load_seed
 
-PROTOCOL_VERSION = 1
+PROTOCOL_VERSION = 2
 DEFAULT_CAP_USD = 40.0
 KEY_FILE = Path.home() / ".config" / "harbour-op02" / "openai.key"
 
