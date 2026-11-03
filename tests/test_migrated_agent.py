@@ -102,6 +102,7 @@ class LeverTest(unittest.TestCase):
         self.assertNotIn("request_document", tools)
         self.assertIn("escalate", tools)
         self.assertTrue(sent[1]["messages"][-1]["content"].startswith("Harbour pre-action check."))
+        self.assertIn("servicing date is 2026-09-15", sent[1]["messages"][-1]["content"])
         # The side call's reply is not part of the case conversation.
         self.assertNotIn('"proceed"', " ".join(m["content"] for m in sent[2]["messages"]))
         self.assertIn("already stopped", sent[3]["messages"][-1]["content"])
