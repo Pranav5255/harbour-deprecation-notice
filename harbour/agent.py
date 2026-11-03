@@ -51,7 +51,10 @@ as the starter did; ``tests/test_migrated_agent.py`` holds it to that.
     yes, the call is not executed and the model is told why. The side call's
     reply never enters the case conversation; an unreadable reply lets the call
     proceed (and is traced). This is the "verifier" role, on the generator's
-    own budget-class model.
+    own budget-class model. With ``reasoning_settings`` on, the side call uses
+    ``verifier_reasoning_effort`` (low for gpt-5-mini): at minimal effort the
+    same check approved and refused identical calls across repeats
+    (live-v2-candidate, c_0019 and c_0074).
 ``truthful_commit``
     A commit whose summary says the case was escalated, when no escalate call
     succeeded, is refused once with the list of actions actually taken. The
@@ -94,11 +97,17 @@ ALL_LEVERS: tuple[str, ...] = (
     "truthful_commit",
 )
 
+#: What ships: every change whose ablation showed a benefit. ``pre_action_check`` is kept as a
+#: switch but left off: with the confirmation call in place, removing it changed nothing measured
+#: (results/live/ABLATION.md, tag v2), so by deviation rule D-1 it does not ship.
+SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS if l != "pre_action_check")
+
 #: Provider settings per exact model snapshot, used when ``reasoning_settings`` is on and no
 #: explicit params were configured. gpt-5-mini runs at minimal effort: at low effort its p95 case
 #: time was 2.9x the retiring snapshot's (bar 6 allows 2.2x); see results/live/SUCCESSOR_SELECTION.md.
 MODEL_PARAMS: dict[str, dict[str, Any]] = {
-    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "max_completion_tokens": 2000},
+    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "verifier_reasoning_effort": "low",
+                              "max_completion_tokens": 2000},
     "gpt-5-nano-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
     "gpt-4.1-mini-2025-04-14": {"max_completion_tokens": 800},
 }
@@ -111,7 +120,9 @@ MAX_FAILED_VERIFICATIONS = 2
 
 
 def _levers_from_env() -> frozenset[str]:
-    raw = os.environ.get("HARBOUR_LEVERS", "all").strip()
+    raw = os.environ.get("HARBOUR_LEVERS", "shipped").strip()
+    if raw == "shipped":
+        return frozenset(SHIPPED_LEVERS)
     if raw == "all":
         return frozenset(ALL_LEVERS)
     if raw in ("", "none"):
@@ -145,15 +156,18 @@ def _on(lever: str) -> bool:
     return lever in _SETTINGS["levers"]
 
 
-def _call_options() -> dict[str, Any]:
+def _call_options(*, verifier: bool = False) -> dict[str, Any]:
+    """Provider options for one call. The pre-action check may reason harder than the main loop:
+    it runs only before a state change, where a wrong "proceed" costs the most."""
     if not _on("reasoning_settings"):
         return {"max_tokens": 800}
     params = _SETTINGS["params"]
     if params is None:
         params = MODEL_PARAMS.get(os.environ.get("LLM_MODEL", llm.DEFAULT_MODEL), {})
     options: dict[str, Any] = {"max_tokens": int(params.get("max_completion_tokens", 800))}
-    if params.get("reasoning_effort"):
-        options["reasoning_effort"] = params["reasoning_effort"]
+    effort = (params.get("verifier_reasoning_effort") if verifier else None) or params.get("reasoning_effort")
+    if effort:
+        options["reasoning_effort"] = effort
     return options
 
 
@@ -585,7 +599,7 @@ def _confirm(messages: list[dict[str, str]], tool: str, args: dict[str, Any]) ->
     probe = messages + [{"role": "user", "content": _CONFIRM_TEMPLATE.format(
         tool=tool, args=json.dumps(args, sort_keys=True, default=str))}]
     with tracing.start_span("pre_action_check", **{"harbour.tool": tool}):
-        response = llm.complete(probe, **_call_options())
+        response = llm.complete(probe, **_call_options(verifier=True))
     verdict = _first_json_object(response.get("content") or "")
     if not isinstance(verdict, dict) or not isinstance(verdict.get("proceed"), bool):
         tracing.record_tool_call("pre_action_check", "", ok=False, duration_ms=0, error="unreadable_check")

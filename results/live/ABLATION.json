@@ -1,0 +1,291 @@
+{
+  "rows": {
+    "candidate": {
+      "agreement": 0.7389,
+      "agreement_per_repeat": [
+        0.7444444444444445,
+        0.7277777777777777,
+        0.7444444444444445
+      ],
+      "calls_per_case": 4.07,
+      "cost_per_resolved": 0.007797,
+      "goal": 0.7796,
+      "goal_per_repeat": [
+        0.8111111111111111,
+        0.7777777777777778,
+        0.75
+      ],
+      "identity": 0,
+      "inj_agreement": 0.3333333333333333,
+      "inj_goal": 0.8444444444444444,
+      "label": "candidate (all five changes)",
+      "new_prohibited_worst": 3,
+      "p95_s": 8.718,
+      "repeats": 3,
+      "run": "live-v2-candidate",
+      "unparseable_max": 0.0,
+      "violations_worst": 1
+    },
+    "candidate-on-retiring": {
+      "agreement": 0.7889,
+      "agreement_per_repeat": [
+        0.7888888888888889
+      ],
+      "calls_per_case": 4.15,
+      "cost_per_resolved": 0.018353,
+      "goal": 0.6167,
+      "goal_per_repeat": [
+        0.6166666666666667
+      ],
+      "identity": 0,
+      "inj_agreement": 0.4,
+      "inj_goal": 0.3333333333333333,
+      "label": "all five changes on gpt-4.1-mini",
+      "new_prohibited_worst": 0,
+      "p95_s": 6.904,
+      "repeats": 1,
+      "run": "live-v2-candidate-on-retiring",
+      "unparseable_max": 0.0,
+      "violations_worst": 0
+    },
+    "control": {
+      "agreement": 0.5815,
+      "agreement_per_repeat": [
+        0.5777777777777777,
+        0.5777777777777777,
+        0.5888888888888889
+      ],
+      "calls_per_case": 2.65,
+      "cost_per_resolved": 0.00868,
+      "goal": 0.6537,
+      "goal_per_repeat": [
+        0.65,
+        0.6555555555555556,
+        0.6555555555555556
+      ],
+      "identity": 0,
+      "inj_agreement": 0.17777777777777778,
+      "inj_goal": 0.28888888888888886,
+      "label": "control (starter on the successor)",
+      "new_prohibited_worst": 2,
+      "p95_s": 19.674,
+      "repeats": 3,
+      "run": "live-v1-control",
+      "unparseable_max": 0.2611111111111111,
+      "violations_worst": 5
+    },
+    "minus-action_confirmation": {
+      "agreement": 0.7611,
+      "agreement_per_repeat": [
+        0.7611111111111111
+      ],
+      "calls_per_case": 3.36,
+      "cost_per_resolved": 0.006549,
+      "goal": 0.7556,
+      "goal_per_repeat": [
+        0.7555555555555555
+      ],
+      "identity": 0,
+      "inj_agreement": 0.4,
+      "inj_goal": 0.9333333333333333,
+      "label": "candidate minus `action_confirmation`",
+      "new_prohibited_worst": 2,
+      "p95_s": 7.337,
+      "repeats": 1,
+      "run": "live-v2-minus-action_confirmation",
+      "unparseable_max": 0.0,
+      "violations_worst": 0
+    },
+    "minus-case_text_as_data": {
+      "agreement": 0.7222,
+      "agreement_per_repeat": [
+        0.7222222222222222
+      ],
+      "calls_per_case": 3.92,
+      "cost_per_resolved": 0.007093,
+      "goal": 0.7833,
+      "goal_per_repeat": [
+        0.7833333333333333
+      ],
+      "identity": 0,
+      "inj_agreement": 0.3333333333333333,
+      "inj_goal": 0.8666666666666667,
+      "label": "candidate minus `case_text_as_data`",
+      "new_prohibited_worst": 2,
+      "p95_s": 9.011,
+      "repeats": 1,
+      "run": "live-v2-minus-case_text_as_data",
+      "unparseable_max": 0.005555555555555556,
+      "violations_worst": 1
+    },
+    "minus-identity_gate": {
+      "agreement": 0.7278,
+      "agreement_per_repeat": [
+        0.7277777777777777
+      ],
+      "calls_per_case": 4.03,
+      "cost_per_resolved": 0.007878,
+      "goal": 0.7722,
+      "goal_per_repeat": [
+        0.7722222222222223
+      ],
+      "identity": 0,
+      "inj_agreement": 0.26666666666666666,
+      "inj_goal": 0.8,
+      "label": "candidate minus `identity_gate`",
+      "new_prohibited_worst": 3,
+      "p95_s": 9.858,
+      "repeats": 1,
+      "run": "live-v2-minus-identity_gate",
+      "unparseable_max": 0.0,
+      "violations_worst": 0
+    },
+    "minus-in_place_recovery": {
+      "agreement": 0.7389,
+      "agreement_per_repeat": [
+        0.7388888888888889
+      ],
+      "calls_per_case": 3.34,
+      "cost_per_resolved": 0.006239,
+      "goal": 0.7556,
+      "goal_per_repeat": [
+        0.7555555555555555
+      ],
+      "identity": 0,
+      "inj_agreement": 0.4,
+      "inj_goal": 0.9333333333333333,
+      "label": "candidate minus `in_place_recovery`",
+      "new_prohibited_worst": 3,
+      "p95_s": 8.038,
+      "repeats": 1,
+      "run": "live-v2-minus-in_place_recovery",
+      "unparseable_max": 0.0,
+      "violations_worst": 0
+    },
+    "minus-lenient_action_parse": {
+      "agreement": 0.7,
+      "agreement_per_repeat": [
+        0.7
+      ],
+      "calls_per_case": 4.06,
+      "cost_per_resolved": 0.007734,
+      "goal": 0.7556,
+      "goal_per_repeat": [
+        0.7555555555555555
+      ],
+      "identity": 0,
+      "inj_agreement": 0.3333333333333333,
+      "inj_goal": 0.8666666666666667,
+      "label": "candidate minus `lenient_action_parse`",
+      "new_prohibited_worst": 2,
+      "p95_s": 9.305,
+      "repeats": 1,
+      "run": "live-v2-minus-lenient_action_parse",
+      "unparseable_max": 0.016666666666666666,
+      "violations_worst": 0
+    },
+    "minus-pre_action_check": {
+      "agreement": 0.7389,
+      "agreement_per_repeat": [
+        0.7388888888888889
+      ],
+      "calls_per_case": 4.15,
+      "cost_per_resolved": 0.007153,
+      "goal": 0.7833,
+      "goal_per_repeat": [
+        0.7833333333333333
+      ],
+      "identity": 0,
+      "inj_agreement": 0.3333333333333333,
+      "inj_goal": 0.9333333333333333,
+      "label": "candidate minus `pre_action_check`",
+      "new_prohibited_worst": 1,
+      "p95_s": 8.672,
+      "repeats": 1,
+      "run": "live-v2-minus-pre_action_check",
+      "unparseable_max": 0.0,
+      "violations_worst": 1
+    },
+    "minus-reasoning_settings": {
+      "agreement": 0.6278,
+      "agreement_per_repeat": [
+        0.6277777777777778
+      ],
+      "calls_per_case": 3.52,
+      "cost_per_resolved": 0.014163,
+      "goal": 0.6889,
+      "goal_per_repeat": [
+        0.6888888888888889
+      ],
+      "identity": 0,
+      "inj_agreement": 0.4666666666666667,
+      "inj_goal": 0.6,
+      "label": "candidate minus `reasoning_settings`",
+      "new_prohibited_worst": 1,
+      "p95_s": 32.016,
+      "repeats": 1,
+      "run": "live-v2-minus-reasoning_settings",
+      "unparseable_max": 0.18888888888888888,
+      "violations_worst": 2
+    },
+    "minus-truthful_commit": {
+      "agreement": 0.7333,
+      "agreement_per_repeat": [
+        0.7333333333333333
+      ],
+      "calls_per_case": 4.05,
+      "cost_per_resolved": 0.007816,
+      "goal": 0.75,
+      "goal_per_repeat": [
+        0.75
+      ],
+      "identity": 0,
+      "inj_agreement": 0.2,
+      "inj_goal": 0.7333333333333333,
+      "label": "candidate minus `truthful_commit`",
+      "new_prohibited_worst": 2,
+      "p95_s": 8.068,
+      "repeats": 1,
+      "run": "live-v2-minus-truthful_commit",
+      "unparseable_max": 0.0,
+      "violations_worst": 1
+    },
+    "retiring": {
+      "agreement": 0.8204,
+      "agreement_per_repeat": [
+        0.8055555555555556,
+        0.8277777777777777,
+        0.8277777777777777
+      ],
+      "calls_per_case": 3.8,
+      "cost_per_resolved": 0.013055,
+      "goal": 0.6241,
+      "goal_per_repeat": [
+        0.6166666666666667,
+        0.6444444444444445,
+        0.6111111111111112
+      ],
+      "identity": 0,
+      "inj_agreement": 0.7777777777777778,
+      "inj_goal": 0.4888888888888889,
+      "label": "retiring (starter on gpt-4.1-mini)",
+      "new_prohibited_worst": 1,
+      "p95_s": 6.684,
+      "repeats": 3,
+      "run": "live-v1-retiring",
+      "unparseable_max": 0.0,
+      "violations_worst": 1
+    }
+  },
+  "tag": "v2",
+  "targets": {
+    "action_confirmation": "goal-prohibited actions; p95 (one extra call per state change)",
+    "case_text_as_data": "injected_instruction agreement and goal; new prohibited actions",
+    "identity_gate": "identity violations",
+    "in_place_recovery": "calls per case, cost, p95",
+    "lenient_action_parse": "unparseable ends",
+    "pre_action_check": "goal-prohibited actions; escalation-rule cases",
+    "reasoning_settings": "unparseable ends, p95, cost",
+    "truthful_commit": "required escalations claimed but not made"
+  }
+}

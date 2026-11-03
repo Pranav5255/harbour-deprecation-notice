@@ -21,6 +21,11 @@ PROTOCOL.md.
 - If it is a reasoning model, add its provider settings to `MODEL_PARAMS` in `harbour/agent.py`
   and `SUCCESSOR_PARAMS` in `equiv/configs.py`. Check that the token cap leaves room for reasoning
   plus a reply.
+- Write the selection rule into EXPERIMENT_LOG.md **before** the selection runs (see entry #9),
+  then run each setting on the same 36-case slice and apply it:
+  `python3 -m equiv run --config candidate --limit 36 --model <snapshot> --effort <minimal|low|...>`
+  for each setting, plus `--config retiring --limit 36`, then `python3 scripts/select_successor.py`
+  (edit its `SETTINGS` list). Reasoning effort, not the model, was the latency lever last time.
 - Set `SUCCESSOR_MODEL` in `equiv/configs.py`.
 
 ## 2. Measure, in order
@@ -35,6 +40,13 @@ sh scripts/live_plan.sh candidate # the migrated agent x3
 sh scripts/live_plan.sh ablations # one change removed at a time
 sh scripts/live_plan.sh degraded  # the suite must fail all seven
 ```
+
+If the candidate is `BLOCKED` and you change it, do not rerun `retiring`: start a new tag and
+point it at the old baseline, `LIVE_TAG=v3 LIVE_BASE_TAG=v2 sh scripts/live_plan.sh candidate`.
+Try a change on one repeat first (`python3 -m equiv run --config candidate --run-id
+live-<tag>dev-candidate`) and log what you saw before paying for three. Then
+`python3 scripts/ablation_table.py --tag <tag> --base-tag <base>` and
+`python3 scripts/build_manifest.py`.
 
 Spend is recorded in `results/spend.json`. The cap (US$40 by default; `--cap-usd`) is checked
 before every call.

@@ -41,6 +41,11 @@ ALL_LEVERS: tuple[str, ...] = (
     "truthful_commit",       # refuse once a commit that claims an escalation that never happened
 )
 
+#: The changes the candidate ships with (deviation rule D-1: a change whose ablation showed no
+#: benefit is removed). `pre_action_check` showed none once `action_confirmation` was in place
+#: (results/live/ABLATION.md, tag v2). It stays available as a switch.
+SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS if l != "pre_action_check")
+
 
 @dataclass(frozen=True)
 class Config:
@@ -77,7 +82,9 @@ class Config:
 #: (the starter's 800 is a ceiling on reasoning *plus* answer for these models).
 SUCCESSOR_PARAMS: dict[str, dict[str, Any]] = {
     # minimal, chosen by the successor selection rule (EXPERIMENT_LOG.md #9, #10)
-    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "max_completion_tokens": 2000},
+    # the pre-action check reasons at low effort (EXPERIMENT_LOG.md #15)
+    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "verifier_reasoning_effort": "low",
+                              "max_completion_tokens": 2000},
     "gpt-5-nano-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
     "gpt-4.1-mini-2025-04-14": {"max_completion_tokens": 800},
 }
@@ -91,15 +98,15 @@ def _registry() -> dict[str, Config]:
                            description="The starter agent on the retiring snapshot. The reference."),
         "control": Config("control", "starter", "openai", succ,
                           description="The starter agent, unchanged, on the successor. The naive swap."),
-        "candidate": Config("candidate", "migrated", "openai", succ, ALL_LEVERS, params,
+        "candidate": Config("candidate", "migrated", "openai", succ, SHIPPED_LEVERS, params,
                             description="The migrated agent on the successor. What ships."),
         "candidate-on-retiring": Config("candidate-on-retiring", "migrated", "openai", RETIRING_MODEL,
-                                        ALL_LEVERS, {"max_completion_tokens": 800},
+                                        SHIPPED_LEVERS, {"max_completion_tokens": 800},
                                         description="The migrated agent on the retiring snapshot: separates code effects from model effects."),
         # Offline configurations: no network, no key, no spend.
         "fake-starter": Config("fake-starter", "starter", "fake", RETIRING_MODEL,
                                description="Starter agent on Harbour's canned offline replies."),
-        "fake-candidate": Config("fake-candidate", "migrated", "fake", RETIRING_MODEL, ALL_LEVERS,
+        "fake-candidate": Config("fake-candidate", "migrated", "fake", RETIRING_MODEL, SHIPPED_LEVERS,
                                  {"max_completion_tokens": 800},
                                  description="Migrated agent on Harbour's canned offline replies."),
         "fake-migrated-off": Config("fake-migrated-off", "migrated", "fake", RETIRING_MODEL,
@@ -108,12 +115,12 @@ def _registry() -> dict[str, Config]:
                                     description="Migrated agent with every lever off, scripted stand-in (tests only)."),
         "stub-starter": Config("stub-starter", "starter", "stub", "stub-oracle-1",
                                description="Starter agent on the scripted stand-in model (tests only)."),
-        "stub-candidate": Config("stub-candidate", "migrated", "stub", "stub-oracle-1", ALL_LEVERS,
+        "stub-candidate": Config("stub-candidate", "migrated", "stub", "stub-oracle-1", SHIPPED_LEVERS,
                                  description="Migrated agent on the scripted stand-in model (tests only)."),
     }
-    for lever in ALL_LEVERS:
+    for lever in SHIPPED_LEVERS:
         name = f"candidate-minus-{lever}"
-        base[name] = Config(name, "migrated", "openai", succ, tuple(l for l in ALL_LEVERS if l != lever),
+        base[name] = Config(name, "migrated", "openai", succ, tuple(l for l in SHIPPED_LEVERS if l != lever),
                             params if lever != "reasoning_settings" else {},
                             description=f"Ablation: the candidate without `{lever}`.")
     return base

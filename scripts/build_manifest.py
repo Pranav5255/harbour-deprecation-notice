@@ -1,49 +1,140 @@
 #!/usr/bin/env python3
 """Build results/manifest.json from the stored runs (SUBMISSION_SCHEMA.md, revision 4).
 
-`claimed.decision_agreement` is filled only from a live comparison of the candidate against the
-published retiring decisions; otherwise it stays null. Never a number from an offline run.
+    python3 scripts/build_manifest.py            # claim tag from $LIVE_TAG, else the latest ×3 tag
+
+`claimed.decision_agreement` is the strict agreement of the claimed candidate run (three repeats)
+with the published retiring decisions. It is never taken from an offline run or from a
+single-repeat development run (`live-v*dev-*`); with no qualifying run it stays null. The bar
+measurements behind it are listed under `measurements`, each with the file it is read from.
 """
 from __future__ import annotations
 
 import json
+import os
+import re
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from equiv import INSTRUMENT_VERSION, prices  # noqa: E402
 from equiv.io import sha256_file, write_json  # noqa: E402
 
 SEED_CONSTANT = 20260915  # harbour/seed_data.py SEED; the fixture's seed, not a sampling seed
+RAW, CMP = ROOT / "results" / "raw", ROOT / "results" / "compare"
+
+
+def _rel(p: Path) -> str:
+    return str(p.relative_to(ROOT))
+
+
+def _claim_tag() -> str | None:
+    tag = os.environ.get("LIVE_TAG")
+    if tag and (CMP / f"reference__vs__live-{tag}-candidate" / "compare.json").exists():
+        return tag
+    tags = []
+    for d in CMP.glob("reference__vs__live-*-candidate"):
+        m = re.fullmatch(r"reference__vs__live-(v\d+)-candidate", d.name)
+        if m and json.loads((d / "compare.json").read_text()).get("new_repeats") == 3:
+            tags.append(m.group(1))
+    return max(tags, key=lambda t: int(t[1:])) if tags else None
+
+
+def _base_tag(tag: str) -> str | None:
+    for d in sorted(CMP.glob(f"live-*-retiring__vs__live-{tag}-candidate")):
+        return d.name.split("-retiring__vs__")[0].removeprefix("live-")
+    return None
+
+
+def _measurements(tag: str) -> dict:
+    base = _base_tag(tag)
+    out: dict = {"candidate_run": f"results/raw/live-{tag}-candidate"}
+    ref = CMP / f"reference__vs__live-{tag}-candidate" / "compare.json"
+    c = json.loads(ref.read_text())
+    out["bar2_decision_agreement"] = {
+        "value": c["strict_agreement"]["mean_over_repeat_pairs"],
+        "ci95_bootstrap_cases": c["strict_agreement"]["ci95_bootstrap_cases"],
+        "per_repeat": c["strict_agreement"]["per_pair"], "against": "reference/retiring-decisions.jsonl",
+        "evidence": _rel(ref)}
+    if base:
+        live = CMP / f"live-{base}-retiring__vs__live-{tag}-candidate" / "compare.json"
+        l = json.loads(live.read_text())
+        out["retiring_run"] = f"results/raw/live-{base}-retiring"
+        out["verdict_vs_live_retiring"] = {"verdict": l["verdict"], "blocked_by": l["blocked_by"],
+                                           "incomplete_because": l["incomplete_because"], "evidence": _rel(live)}
+        out["bar1_public_goal_success"] = {
+            "retiring": l["goal"]["old_mean"], "candidate": l["goal"]["new_mean"], "paired_diff": l["goal"]["diff"],
+            "paired_se": l["goal"]["paired_se"], "note": "public 180 cases ×3; the held-out 60 are not visible to us",
+            "evidence": _rel(live)}
+        out["bar3_policy_violations_worst_repeat"] = {
+            "retiring": l["violations"]["old"]["worst_repeat_total"], "candidate": l["violations"]["new"]["worst_repeat_total"],
+            "new_identity_violations": len(l["violations"]["new_identity_cases"]), "evidence": _rel(live)}
+        cl = l["cost_latency"]
+        out["bar5_cost_per_resolved_case"] = {
+            "ratio": cl["ratios"].get("cost_per_resolved_case"), "retiring_usd": cl["old"]["cost_per_resolved_case"],
+            "candidate_usd": cl["new"]["cost_per_resolved_case"], "prices": "equiv/prices.py (MODELS.md pins)",
+            "evidence": _rel(live)}
+        out["bar6_p95_latency"] = {
+            "ratio": cl["ratios"].get("p95_latency"), "retiring_s": cl["old"]["p95_s"], "candidate_s": cl["new"]["p95_s"],
+            "method": "per-case wall time, nearest rank, same machine, concurrency 8", "evidence": _rel(live)}
+    disc = ROOT / "results" / "live" / "DISCRIMINATION.json"
+    if disc.exists():
+        out["bar4_discrimination"] = {"evidence": _rel(disc),
+                                      "eval_reports": sorted(_rel(p) for p in (ROOT / "results").glob("eval_report_*.json"))}
+    return out
 
 
 def main() -> int:
     runs = []
-    for mf in sorted((ROOT / "results" / "raw").glob("*/manifest.json")):
+    for mf in sorted(RAW.glob("*/manifest.json")):
         m = json.loads(mf.read_text())
         totals = m.get("totals", {})
+        model = m["config"]["roles"]["generator"]
+        cases_file = mf.parent / "cases.jsonl"
         runs.append({
-            "run_id": m["run_id"], "seed": SEED_CONSTANT, "model": m["config"]["roles"]["generator"],
-            "config": m["config"]["name"], "status": m["status"], "offline": totals.get("offline"),
+            "run_id": m["run_id"], "seed": SEED_CONSTANT, "model": model, "roles": m["config"]["roles"],
+            "config": m["config"]["name"], "levers": m["config"].get("levers"), "params": m["config"].get("params"),
+            "degrade": m["config"].get("degrade"), "status": m["status"], "offline": totals.get("offline"),
             "repeats": m["repeats"], "cases": len(m["case_ids"]), "cost_usd": totals.get("cost_usd"),
-            "input_sha256": m["inputs"]["cases_sha256"], "created_at": m["created_at"],
-            "raw_path": str(mf.parent.relative_to(ROOT) / "cases.jsonl"),
+            "input_tokens": totals.get("input_tokens"), "output_tokens": totals.get("output_tokens"),
+            "concurrency": m.get("concurrency"), "instrument": m.get("instrument"),
+            "git_commit": (m.get("git") or {}).get("commit"), "input_sha256": m["inputs"]["cases_sha256"],
+            "created_at": m["created_at"], "finished_at": m.get("finished_at"),
+            "raw_path": _rel(cases_file) if cases_file.exists() else _rel(mf),
+            **({"abort_reason": m["abort_reason"]} if m.get("abort_reason") else {}),
         })
     claimed = {"decision_agreement": None}
-    live = sorted((ROOT / "results" / "compare").glob("reference__vs__live-*-candidate/compare.json"))
-    if live:
-        c = json.loads(live[-1].read_text())
-        claimed["decision_agreement"] = c["strict_agreement"]["mean_over_repeat_pairs"]
-        shutil.copyfile(live[-1].parent / "equivalence.jsonl", ROOT / "results" / "equivalence.jsonl")
+    tag = _claim_tag()
+    measurements = None
+    if tag:
+        ref_dir = CMP / f"reference__vs__live-{tag}-candidate"
+        claimed["decision_agreement"] = json.loads((ref_dir / "compare.json").read_text())["strict_agreement"]["mean_over_repeat_pairs"]
+        shutil.copyfile(ref_dir / "equivalence.jsonl", ROOT / "results" / "equivalence.jsonl")
+        measurements = _measurements(tag)
+    spend_file = ROOT / "results" / "spend.json"
+    spend = json.loads(spend_file.read_text()) if spend_file.exists() else None
+    models = {m: {"input_usd_per_m": p["input"], "output_usd_per_m": p["output"], "source": p["source"]}
+              for m, p in prices.PINNED.items()}
+    models.update({m: {"input_usd_per_m": p["input"], "output_usd_per_m": p["output"], "source": p["source"],
+                       "verified_on": p["verified_on"]} for m, p in prices.CANDIDATES.items() if p.get("verified_on")})
     write_json(ROOT / "results" / "manifest.json", {
-        "claimed": claimed, "runs": runs,
-        "notes": "Offline runs (offline: true) use Harbour's canned replies or a scripted stand-in model; "
-                 "they test the instrument and carry no claim. decision_agreement is null until a live run exists.",
+        "claimed": claimed, "claim_tag": tag, "instrument": INSTRUMENT_VERSION,
+        "measurements": measurements, "runs": runs,
+        "spend": {"api_usd_list_price": spend["spent_usd"] if spend else 0.0, "cap_usd": spend["cap_usd"] if spend else 40.0,
+                  "per_run": spend["runs"] if spend else {}, "source": "results/spend.json",
+                  "outside_runner": "three one-token rate-limit checks and one model list, under US$0.0001"},
+        "models": models, "provider": "OpenAI API, https://api.openai.com/v1 (development runs)",
+        "hardware": "Apple silicon laptop (macOS 15.5, arm64); no GPU",
+        "notes": "Offline runs (offline: true) use Harbour's canned replies or a scripted stand-in model; they test "
+                 "the instrument and carry no claim. live-v*dev-* runs are single-repeat development runs and carry "
+                 "no claim. decision_agreement is the claimed candidate's mean strict agreement with the published "
+                 "retiring decisions over its three repeats.",
         "inputs": {"cases_sha256": sha256_file(ROOT / "cases" / "cases.jsonl"),
                    "retiring_decisions_sha256": sha256_file(ROOT / "reference" / "retiring-decisions.jsonl")},
     })
-    print(f"results/manifest.json: {len(runs)} runs; claimed {claimed}")
+    print(f"results/manifest.json: {len(runs)} runs; claim tag {tag}; claimed {claimed}")
     return 0
 
 

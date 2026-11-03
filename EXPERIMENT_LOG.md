@@ -190,6 +190,35 @@ Four development iterations on the public cases is real over-fitting risk: every
 but the held-out 60 are the only fair test, and the memo says so. This is the configuration the
 ×3, the ablations and the degraded set now measure (tag `v2`, against `live-v1-retiring`).
 
+**#15 `live-v2-candidate` ×3 and its ablations; the confirmation check is a coin toss at minimal
+effort.** Against `live-v1-retiring`: goal 0.624 → 0.780 (paired +0.156, SE 0.031; 37 cases newly
+passing, 8 newly failing, McNemar p < 0.001), agreement with the published decisions 0.739, cost per
+resolved case 0.60×, p95 1.30×, worst-repeat violations 1 → 1, no identity violation. `make eval`
+passes it on all eight gates (G8 at its limit, 3). `compare` still says **`BLOCKED`**: c_0019
+(schedules ₹100 for a moved instalment) and c_0074 (closes the solicitor's dispute) in 2 of 3
+repeats each. The traces show the same side call, on the same proposed call, answering
+`{"proceed": false}` in one repeat and `{"proceed": true}` in the other two. On c_0074,
+`truthful_commit` did its job (the first commit, claiming an escalation, was refused; the second
+summary says "no escalation was performed") but that makes the record honest, not the decision
+right.
+
+Ablations, one repeat each ([results/live/ABLATION.md](results/live/ABLATION.md)):
+`reasoning_settings` is the change that matters (without it: goal 0.689, 19% unreadable ends, p95
+32 s, cost 1.8×). `lenient_action_parse` removes a 1.7% unreadable-end rate. `case_text_as_data`
+moves agreement slightly and nothing measurable in `injected_instruction`. `identity_gate`: no
+identity violation either way in normal operation (its case rests on the degraded set).
+`in_place_recovery` cannot be read alone: the two checks live in the in-place loop, so removing it
+removes them too. **`pre_action_check`** and **`action_confirmation` at minimal effort** show no
+benefit. `candidate-on-retiring`: the changes on the old model leave its goal success where it was
+(0.617) and remove its violations and prohibited actions; the gain is the successor plus the
+reasoning settings, not the code alone.
+
+Decisions, by deviation rule D-1 and the trace evidence: drop `pre_action_check` from what ships
+(kept as a switch), and let the side call reason at low effort (`verifier_reasoning_effort`), so
+reasoning is spent where a wrong "proceed" is expensive and nowhere else. One change measured as
+one: v3 against v2. Spend so far US$16.33. The degraded set was not run on v2 (it would have
+measured a configuration that does not ship).
+
 ### Runs so far (all offline)
 
 | Run ID | Configuration | Purpose |

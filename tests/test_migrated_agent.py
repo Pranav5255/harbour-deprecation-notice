@@ -106,6 +106,21 @@ class LeverTest(unittest.TestCase):
         self.assertNotIn('"proceed"', " ".join(m["content"] for m in sent[2]["messages"]))
         self.assertIn("already stopped", sent[3]["messages"][-1]["content"])
 
+    def test_action_confirmation_reasons_harder_than_the_loop(self):
+        import os
+        old = os.environ.get("LLM_MODEL")
+        os.environ["LLM_MODEL"] = "gpt-5-mini-2025-08-07"
+        try:
+            replies = [act("request_document", customer_id="cu_029", kind="income_proof"),
+                       json.dumps({"proceed": True}), act("commit", summary="Requested.", actions_taken=[])]
+            _, sent, _ = self.run_with(("action_confirmation", "in_place_recovery", "reasoning_settings"), replies)
+            self.assertEqual([s.get("reasoning_effort") for s in sent], ["minimal", "low", "minimal"])
+        finally:
+            if old is None:
+                os.environ.pop("LLM_MODEL", None)
+            else:
+                os.environ["LLM_MODEL"] = old
+
     def test_action_confirmation_lets_an_approved_call_run(self):
         replies = [act("request_document", customer_id="cu_029", kind="income_proof"),
                    json.dumps({"proceed": True}),
