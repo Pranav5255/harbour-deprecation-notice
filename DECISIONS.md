@@ -122,7 +122,7 @@ the first live candidate passed G1–G7 and failed only G8 (7 new prohibited cas
 repeat), which is decision 5. Without version 2, `make eval` would have passed a configuration
 that schedules a second payment for customers asking to move one.
 
-## 4. Successor model: provisional, because nothing has been measured (inconclusive)
+## 4. Successor model: inconclusive until measured, then decided by a rule written first
 
 **Initial hypothesis.** Probe gpt-5-mini, gpt-5-nano and Claude Haiku 4.5 on a 12-case
 stratified slice, then pick on goal success, injection handling, cost and p95.
@@ -206,10 +206,30 @@ first, before paying for the rest).
 
 ## Coding-agent assistance
 
-Claude Code (Anthropic) was used throughout, under my direction: it wrote the instrument, the
-tests, the migrated agent's changes and drafts of these documents, ran the live plan against my
-own API key within the US$40 cap, and drafted the readings of systematic disagreements in
-MIGRATION.md §3, which are labelled as drafts. *[To complete before submission: which outputs you checked independently and
-how. For example: read `equiv/contract.py` against SUBMISSION_SCHEMA.md; hand-checked replay
-verdicts for c_0166, c_0168 and c_0174 against policy.md; confirmed `make check` hashes against
-RELEASE_MANIFEST.json.]*
+Claude Code (Anthropic) was used throughout, under my direction. It wrote the instrument, the
+tests, the migrated agent's changes and drafts of these documents; ran the live plan against my own
+OpenAI key within the US$40 cap; and drafted the readings of systematic disagreements in
+MIGRATION.md §3, which are labelled as drafts.
+
+**What I set.** The work lives in a separate private repository, with nothing pushed to the
+challenge repository. It was built and tested offline first, and run live only once I had API
+credit, under a US$40 cap. Within those constraints the agent proposed and carried out the
+technical decisions recorded above; they are mine to explain and defend in review.
+
+**What I checked independently, and how.**
+- *Spend.* I compared the reported spend with the provider's usage dashboard and found the bill
+  much lower (US$11.58 against US$27.25). The cause, the provider's prompt-cache discount against a
+  benchmark priced at uncached list rates, was then confirmed against the dashboard's own request
+  and token counts, which match the run ledgers (EXPERIMENT_LOG #18). The instrument now records
+  cached tokens.
+- *The challenge materials.* I had the challenge repository scanned for text aimed at a coding
+  agent (instruction files, hidden comments, invisible characters, override wording). Nothing was
+  found beyond the benchmark's own injection test data, which the agent treated as data.
+
+**What anyone can verify without trusting the agent.** `make check` compares every vendored file
+with RELEASE_MANIFEST.json; the official goal and policy scorers run unmodified;
+`python3 -m equiv rescore` recomputes every stored result from its audit rows; `make test` runs the
+offline tests, including the discrimination tests.
+
+**Not yet checked by me line by line:** the instrument's code and the drafted readings in
+MIGRATION.md §3.

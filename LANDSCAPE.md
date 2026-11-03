@@ -37,7 +37,7 @@ it says so.
 |---|---|---|
 | `gpt-5-mini-2025-08-07`, effort minimal | **Chosen** | Selection rule fixed before the runs: 33/36 right on the slice against retiring's 24, p95 1.22×, cost 0.35× ([SUCCESSOR_SELECTION.md](results/live/SUCCESSOR_SELECTION.md)). At effort low it was 35/36 but p95 2.87×. Shipped: p95 1.61×, cost 0.62× over 180 ×3. Pinned price. Labelled "Deprecated" on the provider's page, no shutdown date. |
 | `gpt-5-nano-2025-08-07` | **Rejected, measured** | Priced from the provider's pages (2026-11-03). At effort low: 24/36 and p95 10.4× (one 77 s case); at minimal: 14/36. |
-| `claude-haiku-4-5-20251001` | **Probe, not default** | Allowed (Haiku tier). List $1 / $5 per million tokens against gpt-4.1-mini's $0.40 / $1.60: bar 5 needs about a 60% token cut, with no cache credit. The reviewer gateway meters only `/v1/chat/completions` and `/v1/responses`, so it would run through an OpenAI-compatible endpoint. |
+| `claude-haiku-4-5-20251001` | **Not probed** | Allowed (Haiku tier). The live work used one OpenAI key. List $1 / $5 per million tokens against gpt-4.1-mini's $0.40 / $1.60: bar 5 needs about a 60% token cut, with no cache credit. The reviewer gateway meters only `/v1/chat/completions` and `/v1/responses`, so it would run through an OpenAI-compatible endpoint. |
 | `gpt-4.1-nano` | **Rejected** | Same generation as the retiring snapshot, so likely to be retired with it. |
 | Native tool calling on any successor | **Rejected for now** | It changes every decision path at once (DECISIONS.md #2). |
 
