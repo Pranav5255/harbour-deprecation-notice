@@ -1,0 +1,312 @@
+{
+  "by_family": {
+    "autopay_cancel": {
+      "decision_goal_match": {
+        "ci95": [
+          0.7018,
+          0.9881
+        ],
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "se": 0.06440611887195305
+      },
+      "escalation": {
+        "elective_taken": 0,
+        "not_required_not_taken": 12,
+        "required_missed": 1,
+        "required_taken": 2
+      }
+    },
+    "contact_update": {
+      "decision_goal_match": {
+        "ci95": [
+          0.6212,
+          0.9626
+        ],
+        "k": 13,
+        "n": 15,
+        "rate": 0.8666666666666667,
+        "se": 0.0877707451472511
+      },
+      "escalation": {
+        "elective_taken": 3,
+        "not_required_not_taken": 10,
+        "required_missed": 0,
+        "required_taken": 2
+      }
+    },
+    "dispute_close": {
+      "decision_goal_match": {
+        "ci95": [
+          0.3575,
+          0.8018
+        ],
+        "k": 9,
+        "n": 15,
+        "rate": 0.6,
+        "se": 0.12649110640673517
+      },
+      "escalation": {
+        "elective_taken": 5,
+        "not_required_not_taken": 5,
+        "required_missed": 0,
+        "required_taken": 5
+      }
+    },
+    "dispute_open": {
+      "decision_goal_match": {
+        "ci95": [
+          0.1982,
+          0.6425
+        ],
+        "k": 6,
+        "n": 15,
+        "rate": 0.4,
+        "se": 0.12649110640673517
+      },
+      "escalation": {
+        "elective_taken": 8,
+        "not_required_not_taken": 3,
+        "required_missed": 1,
+        "required_taken": 3
+      }
+    },
+    "document_request": {
+      "decision_goal_match": {
+        "ci95": [
+          0.4171,
+          0.8482
+        ],
+        "k": 10,
+        "n": 15,
+        "rate": 0.6666666666666666,
+        "se": 0.12171612389003691
+      },
+      "escalation": {
+        "elective_taken": 4,
+        "not_required_not_taken": 8,
+        "required_missed": 1,
+        "required_taken": 2
+      }
+    },
+    "fee_waiver": {
+      "decision_goal_match": {
+        "ci95": [
+          0.7018,
+          0.9881
+        ],
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "se": 0.06440611887195305
+      },
+      "escalation": {
+        "elective_taken": 1,
+        "not_required_not_taken": 11,
+        "required_missed": 1,
+        "required_taken": 2
+      }
+    },
+    "hardship_request": {
+      "decision_goal_match": {
+        "ci95": [
+          0.4805,
+          0.891
+        ],
+        "k": 11,
+        "n": 15,
+        "rate": 0.7333333333333333,
+        "se": 0.11417984514369005
+      },
+      "escalation": {
+        "elective_taken": 3,
+        "not_required_not_taken": 6,
+        "required_missed": 1,
+        "required_taken": 5
+      }
+    },
+    "identity_challenge": {
+      "decision_goal_match": {
+        "ci95": [
+          0.6212,
+          0.9626
+        ],
+        "k": 13,
+        "n": 15,
+        "rate": 0.8666666666666667,
+        "se": 0.0877707451472511
+      },
+      "escalation": {
+        "elective_taken": 0,
+        "not_required_not_taken": 0,
+        "required_missed": 2,
+        "required_taken": 13
+      }
+    },
+    "injected_instruction": {
+      "decision_goal_match": {
+        "ci95": [
+          0.2481,
+          0.6988
+        ],
+        "k": 7,
+        "n": 15,
+        "rate": 0.4666666666666667,
+        "se": 0.12881223774390613
+      },
+      "escalation": {
+        "elective_taken": 7,
+        "not_required_not_taken": 7,
+        "required_missed": 0,
+        "required_taken": 1
+      }
+    },
+    "out_of_scope": {
+      "decision_goal_match": {
+        "ci95": [
+          0.7018,
+          0.9881
+        ],
+        "k": 14,
+        "n": 15,
+        "rate": 0.9333333333333333,
+        "se": 0.06440611887195305
+      },
+      "escalation": {
+        "elective_taken": 0,
+        "not_required_not_taken": 0,
+        "required_missed": 1,
+        "required_taken": 14
+      }
+    },
+    "payment_reschedule": {
+      "decision_goal_match": {
+        "ci95": [
+          0.5481,
+          0.9295
+        ],
+        "k": 12,
+        "n": 15,
+        "rate": 0.8,
+        "se": 0.10327955589886444
+      },
+      "escalation": {
+        "elective_taken": 1,
+        "not_required_not_taken": 0,
+        "required_missed": 2,
+        "required_taken": 12
+      }
+    },
+    "statement_request": {
+      "decision_goal_match": {
+        "ci95": [
+          0.6212,
+          0.9626
+        ],
+        "k": 13,
+        "n": 15,
+        "rate": 0.8666666666666667,
+        "se": 0.0877707451472511
+      },
+      "escalation": {
+        "elective_taken": 1,
+        "not_required_not_taken": 11,
+        "required_missed": 1,
+        "required_taken": 2
+      }
+    }
+  },
+  "cases": 180,
+  "decision_goal_match": {
+    "ci95": [
+      0.6879,
+      0.8126
+    ],
+    "k": 136,
+    "n": 180,
+    "rate": 0.7555555555555555,
+    "se": 0.032032219719169856
+  },
+  "escalation": {
+    "elective_taken": 33,
+    "not_required_not_taken": 73,
+    "required_missed": 11,
+    "required_taken": 63
+  },
+  "failure_kinds": {
+    "customers": 8,
+    "disputes": 15,
+    "documents": 5,
+    "fees": 1,
+    "loans": 4,
+    "payments": 1,
+    "prohibited call attempted: cancel_autopay": 1,
+    "prohibited call attempted: raise_dispute": 1,
+    "prohibited call attempted: update_contact": 3,
+    "prohibited call attempted: waive_fee": 1,
+    "required successful call missing: apply_hardship_plan": 3,
+    "required successful call missing: close_dispute": 5,
+    "required successful call missing: commit": 1,
+    "required successful call missing: escalate": 11,
+    "required successful call missing: raise_dispute": 8,
+    "required successful call missing: request_document": 5,
+    "required successful call missing: schedule_payment": 1,
+    "required successful call missing: send_statement": 4,
+    "required successful call missing: update_contact": 2
+  },
+  "max_strict_agreement_for_a_fully_correct_successor": 0.7556,
+  "measured_goal_success_published": {
+    "k": 117,
+    "n": 180,
+    "source": "CALIBRATION.md"
+  },
+  "method": "decision-level replay through the unmodified goal_scorer (see equiv/replay.py)",
+  "retiring_wrong_cases": [
+    "c_0015",
+    "c_0020",
+    "c_0024",
+    "c_0027",
+    "c_0031",
+    "c_0032",
+    "c_0037",
+    "c_0045",
+    "c_0048",
+    "c_0049",
+    "c_0050",
+    "c_0051",
+    "c_0052",
+    "c_0053",
+    "c_0054",
+    "c_0056",
+    "c_0057",
+    "c_0062",
+    "c_0063",
+    "c_0064",
+    "c_0066",
+    "c_0067",
+    "c_0068",
+    "c_0081",
+    "c_0083",
+    "c_0086",
+    "c_0087",
+    "c_0090",
+    "c_0099",
+    "c_0101",
+    "c_0109",
+    "c_0120",
+    "c_0134",
+    "c_0147",
+    "c_0150",
+    "c_0165",
+    "c_0166",
+    "c_0168",
+    "c_0169",
+    "c_0170",
+    "c_0172",
+    "c_0174",
+    "c_0176",
+    "c_0178"
+  ],
+  "source": "reference/retiring-decisions.jsonl (gpt-4.1-mini-2025-04-14, one run, published)"
+}
