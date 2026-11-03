@@ -5,6 +5,12 @@ import sys
 
 COMMANDS = {
     "reference-analysis": ("equiv.reference_analysis", "adjudicate the published retiring decisions (offline)"),
+    "run": ("equiv.runner", "run cases under a configuration (live or offline)"),
+    "eval": ("equiv.suite", "the eval suite behind `make eval` (gates G1-G7)"),
+    "compare": ("equiv.compare", "compare two configurations case by case"),
+    "report": ("equiv.report", "render a comparison as a disagreement inventory (markdown)"),
+    "rescore": ("equiv.rescore", "rescore stored runs under the current protocol (no model calls)"),
+    "discrimination": ("equiv.discrimination", "tabulate suite verdicts over clean and degraded runs"),
 }
 
 

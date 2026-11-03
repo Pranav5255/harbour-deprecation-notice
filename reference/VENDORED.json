@@ -113,6 +113,11 @@
       "upstream": "references/OP-01/harbour/llm.py",
       "sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3",
       "release_manifest_sha256": "6005773722e5bd780530888e870d3a0598d7e95e420d2b7c18f3d706e4d045c3"
+    },
+    "reference/starter/policy.md": {
+      "upstream": "references/OP-01/harbour/policy.md",
+      "sha256": "6492ddd4a0ab0d8a8555a59011c137d36dbf6dfc0abf13b39e8cb3954d4d68ec",
+      "release_manifest_sha256": "6492ddd4a0ab0d8a8555a59011c137d36dbf6dfc0abf13b39e8cb3954d4d68ec"
     }
   }
 }

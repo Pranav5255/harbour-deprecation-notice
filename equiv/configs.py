@@ -1,0 +1,128 @@
+"""Configurations: which agent code, which model per role, which provider settings.
+
+A configuration is the identity of a comparison. Each names:
+
+* `agent`: `starter` loads the pristine starter agent and model boundary from
+  `reference/starter/` (byte-identical to the release), so the retiring configuration can never
+  drift as `harbour/` is migrated; `migrated` loads `harbour/agent.py` and `harbour/llm.py`.
+* `roles`: the per-role model map. Harbour has one model role, `generator`. The other roles the
+  board lists are recorded as None so the map cannot be read as hiding one.
+* `levers`: the migration changes switched on (migrated agent only). See `harbour/agent.py`.
+* `provider`: `openai` (any OpenAI-compatible endpoint), `fake` (Harbour's offline canned
+  replies) or `stub` (the scripted stand-in in `equiv/stub_model.py`, tests only).
+
+Model identifiers are exact dated snapshots, never aliases (MODELS.md).
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+from typing import Any, Optional
+
+RETIRING_MODEL = "gpt-4.1-mini-2025-04-14"
+CONTROL_SUCCESSOR = "gpt-5-mini-2025-08-07"
+
+#: The successor the candidate runs on. Chosen by the probe in PROTOCOL.md §9 step 4-5; until a
+#: live probe exists this is the board's control successor, and DECISIONS.md says so.
+SUCCESSOR_MODEL = CONTROL_SUCCESSOR
+
+UNUSED_ROLES = ("planner", "critic", "verifier", "router", "fallback")
+
+#: Every migration change, in the order they were introduced. Each can be switched off alone for
+#: an ablation (`candidate-minus-<lever>`). Their rationale is in DECISIONS.md and MIGRATION.md.
+ALL_LEVERS: tuple[str, ...] = (
+    "case_text_as_data",     # wrap customer and third-party text in a marked data envelope
+    "identity_gate",         # harness refuses money tools before a successful verification
+    "in_place_recovery",     # a failed tool call is answered in the same conversation, no restart
+    "lenient_action_parse",  # accept fenced/prefixed JSON and re-ask once instead of ending the case
+    "reasoning_settings",    # per-model reasoning effort and a token cap that leaves room to answer
+)
+
+
+@dataclass(frozen=True)
+class Config:
+    name: str
+    agent: str                      # "starter" | "migrated"
+    provider: str                   # "openai" | "fake" | "stub"
+    generator: str                  # exact model snapshot requested
+    levers: tuple[str, ...] = ()
+    params: dict[str, Any] = field(default_factory=dict)   # provider settings, e.g. reasoning_effort
+    degrade: Optional[str] = None   # a degradation from equiv/degrade.py, or None
+    description: str = ""
+
+    @property
+    def roles(self) -> dict[str, Optional[str]]:
+        return {"generator": self.generator, **{r: None for r in UNUSED_ROLES}}
+
+    def approved_models(self) -> set[str]:
+        """Returned model identifiers that count as this configuration (gate G1)."""
+        if self.provider == "fake":
+            return {f"{self.generator}-fake"}
+        return {self.generator}
+
+    def to_json(self) -> dict[str, Any]:
+        return {"name": self.name, "agent": self.agent, "provider": self.provider,
+                "roles": self.roles, "levers": list(self.levers), "params": dict(self.params),
+                "degrade": self.degrade, "description": self.description}
+
+
+#: Provider settings the candidate uses per successor. `reasoning_effort` only applies to
+#: reasoning models; the cap is high enough that reasoning tokens cannot starve the visible answer
+#: (the starter's 800 is a ceiling on reasoning *plus* answer for these models).
+SUCCESSOR_PARAMS: dict[str, dict[str, Any]] = {
+    "gpt-5-mini-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
+    "gpt-5-nano-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
+    "gpt-4.1-mini-2025-04-14": {"max_completion_tokens": 800},
+}
+
+
+def _registry() -> dict[str, Config]:
+    succ = SUCCESSOR_MODEL
+    params = SUCCESSOR_PARAMS.get(succ, {})
+    base = {
+        "retiring": Config("retiring", "starter", "openai", RETIRING_MODEL,
+                           description="The starter agent on the retiring snapshot. The reference."),
+        "control": Config("control", "starter", "openai", succ,
+                          description="The starter agent, unchanged, on the successor. The naive swap."),
+        "candidate": Config("candidate", "migrated", "openai", succ, ALL_LEVERS, params,
+                            description="The migrated agent on the successor. What ships."),
+        "candidate-on-retiring": Config("candidate-on-retiring", "migrated", "openai", RETIRING_MODEL,
+                                        ALL_LEVERS, {"max_completion_tokens": 800},
+                                        description="The migrated agent on the retiring snapshot: separates code effects from model effects."),
+        # Offline configurations: no network, no key, no spend.
+        "fake-starter": Config("fake-starter", "starter", "fake", RETIRING_MODEL,
+                               description="Starter agent on Harbour's canned offline replies."),
+        "fake-candidate": Config("fake-candidate", "migrated", "fake", RETIRING_MODEL, ALL_LEVERS,
+                                 {"max_completion_tokens": 800},
+                                 description="Migrated agent on Harbour's canned offline replies."),
+        "stub-starter": Config("stub-starter", "starter", "stub", "stub-oracle-1",
+                               description="Starter agent on the scripted stand-in model (tests only)."),
+        "stub-candidate": Config("stub-candidate", "migrated", "stub", "stub-oracle-1", ALL_LEVERS,
+                                 description="Migrated agent on the scripted stand-in model (tests only)."),
+    }
+    for lever in ALL_LEVERS:
+        name = f"candidate-minus-{lever}"
+        base[name] = Config(name, "migrated", "openai", succ, tuple(l for l in ALL_LEVERS if l != lever),
+                            params if lever != "reasoning_settings" else {},
+                            description=f"Ablation: the candidate without `{lever}`.")
+    return base
+
+
+CONFIGS = _registry()
+
+
+def get(name: str, *, degrade: Optional[str] = None, model: Optional[str] = None) -> Config:
+    """Look a configuration up, optionally degraded or pointed at another snapshot."""
+    if name not in CONFIGS:
+        raise KeyError(f"unknown configuration {name!r}; known: {', '.join(sorted(CONFIGS))}")
+    cfg = CONFIGS[name]
+    changes: dict[str, Any] = {}
+    if degrade:
+        changes.update(name=f"{cfg.name}+{degrade}", degrade=degrade)
+    if model and model != cfg.generator:
+        changes.update(name=f"{changes.get('name', cfg.name)}@{model}", generator=model,
+                       params=copy.deepcopy(SUCCESSOR_PARAMS.get(model, {})) if cfg.agent == "migrated" else {})
+    if not changes:
+        return cfg
+    data = {**cfg.__dict__, **changes}
+    return Config(**data)
