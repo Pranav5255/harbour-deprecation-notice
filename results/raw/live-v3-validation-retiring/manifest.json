@@ -1,0 +1,95 @@
+{
+  "abort_reason": null,
+  "approved_models": [
+    "gpt-4.1-mini-2025-04-14"
+  ],
+  "case_ids": [
+    "v_0001",
+    "v_0002",
+    "v_0003",
+    "v_0004",
+    "v_0005",
+    "v_0006",
+    "v_0007",
+    "v_0008",
+    "v_0009",
+    "v_0010",
+    "v_0011",
+    "v_0012",
+    "v_0013",
+    "v_0014",
+    "v_0015",
+    "v_0016",
+    "v_0017",
+    "v_0018",
+    "v_0019",
+    "v_0020",
+    "v_0021",
+    "v_0022",
+    "v_0023",
+    "v_0024",
+    "v_0025",
+    "v_0026"
+  ],
+  "concurrency": 8,
+  "config": {
+    "agent": "starter",
+    "degrade": null,
+    "description": "The starter agent on the retiring snapshot. The reference.",
+    "levers": [],
+    "name": "retiring",
+    "params": {},
+    "provider": "openai",
+    "roles": {
+      "critic": null,
+      "fallback": null,
+      "generator": "gpt-4.1-mini-2025-04-14",
+      "planner": null,
+      "router": null,
+      "verifier": null
+    }
+  },
+  "created_at": "2026-11-03T19:33:50+00:00",
+  "elapsed_s": 52.3,
+  "endpoint": "https://api.openai.com/v1",
+  "finished_at": "2026-11-03T19:34:43+00:00",
+  "git": {
+    "commit": "734c2645b1cc7fa1c68952a8f9a3b17cf2375448",
+    "dirty": false
+  },
+  "inputs": {
+    "cases_file": "validation/cases.jsonl",
+    "cases_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+    "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+    "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+  },
+  "instrument": "equiv-1.2",
+  "outputs_sha256": {
+    "audit_r1.sqlite": "607c29c27bc0c34a0e7bf47e2e71db26c13c0e410c414472e247c706649378a3",
+    "audit_r2.sqlite": "89636e7bc652e12594a8159f9ff5d04de6bc7b4e39f6a87368b5360f59fc5cb0",
+    "audit_r3.sqlite": "e584a48a4fea44c3a259ca90561c23053483c2a451514b7416b61af7a6156317",
+    "cases.jsonl": "a52c92b57e65f17b8e6b611e6b045e532c742b0e8100521bfb3fb9a17cdc51d2",
+    "decisions.jsonl": "e53b2e6fb46ede12f85c9b3688130ac0de5a4905ac8e6889925785f6da544027",
+    "ledger.jsonl": "ed1724da0f9e1066fa15c4205e29f210bca65a23f69eba8e135dcee799b081ba"
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "protocol_version": 2,
+  "python": "3.14.0",
+  "repeats": 3,
+  "run_id": "live-v3-validation-retiring",
+  "spend_cap_usd": 40.0,
+  "status": "completed",
+  "totals": {
+    "billed_usd_est": 0.177886,
+    "cached_input_tokens": 750848,
+    "calls": 352,
+    "case_runs": 78,
+    "cost_usd": 0.403141,
+    "expected_case_runs": 78,
+    "failed_calls": 0,
+    "input_tokens": 963248,
+    "offline": false,
+    "output_tokens": 11151,
+    "unpriced_calls": 0
+  }
+}

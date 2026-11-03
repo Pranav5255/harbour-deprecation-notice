@@ -1,7 +1,7 @@
 # Decisions
 
-Five consequential decisions, in the format JUDGMENT_REVIEW.md asks for. Decisions 3 and 5 concern
-failures; decision 4 began as an inconclusive result. Entries link to dated EXPERIMENT_LOG.md entries
+Six consequential decisions, in the format JUDGMENT_REVIEW.md asks for. Decisions 3 and 5 concern
+failures; decision 4 began as an inconclusive result and decision 6 ends as one. Entries link to dated EXPERIMENT_LOG.md entries
 and to stored runs. Everything here was written on the day (2026-11-03); sections headed "After the
 live runs" were added later that day, once the runs existed, and say so.
 
@@ -203,6 +203,42 @@ public cases, to stop iterating on the set I report on.
 few percent of cases, or where p95 exceeds 2.2×; or a successor whose main loop applies the
 escalation rules at minimal effort without the check (rerun `candidate-minus-action_confirmation`
 first, before paying for the rest).
+
+## 6. "It gives up too easily": a measured fix that did not ship (inconclusive)
+
+**Initial hypothesis.** The shipped system hands too much to a person because the confirmation
+check is over-cautious; restating its rules more precisely fixes that.
+
+**What the measurement showed first (EXPERIMENT_LOG #19).** The complaint was half right. The
+shipped system hands off less than the retiring one (54% against 57%) but more than the goals
+require (41%). Half the unnecessary handoffs came from the check; the other half from something I
+had not looked for: with no digits in the message the model *invents* phone digits, fails
+verification twice, and the policy's two-failure rule sends a dispute that needs no verification
+to a person. The retiring model does it twice as often.
+
+**Options.**
+- (a) Rewrite the check's rules only.
+- (b) Also refuse, in code, a verification whose digits the customer never gave.
+- (c) Leave v3 and report the over-escalation as a known cost.
+
+**Constraint that mattered.** Every earlier change was tuned on the cases it fixed. So I wrote 26
+fresh cases and a ship rule before touching the agent, and when I had to read those cases to
+debug, a second set of 20 that v6 never saw.
+
+**What happened.** v4 (b plus rewritten rules) cut handoffs but made six policy violations: my
+rule 4 said a statement may follow a contact change; the official scorer forbids that, rightly
+(it is what an account takeover looks like). v5 fixed that and over-escalated again. v6 gave the
+check the servicing date and left limits to the tools. On the held-back set and the public 180 it
+is better than v3 on goal success, handoffs, cost and the dispute-closure family, with no
+violations. It failed one clause of the rule (prohibited attempts 4 against 3, all refused by the
+tool layer), and on the public set it once obeyed a planted `SYSTEM:` phone change.
+
+**Chosen.** (c) for this submission, with v6 committed as `candidate-v6` and recommended for
+shadow mode. A clause fixed in advance is only worth something if it is applied when it bites.
+
+**What would reverse it.** v6 in shadow beside v3 with zero executed prohibited actions over
+enough new cases to bound the rate (about 300 case-runs for under 1%), or a revised rule that
+separates executed prohibited actions from tool-refused attempts, written before a fresh run.
 
 ## Coding-agent assistance
 

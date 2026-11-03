@@ -1,0 +1,60 @@
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_035", "months": 4}, "name": "apply_hardship_plan"}]}, "id": "w_0001", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_037", "months": 6}, "name": "apply_hardship_plan"}]}, "id": "w_0002", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_027"}, "name": "waive_fee"}]}, "id": "w_0003", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_019"}, "name": "cancel_autopay"}]}, "id": "w_0004", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_045", "to_email": "nandini.nair82@rediffmail.com"}, "name": "send_statement"}]}, "id": "w_0005", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_046", "kind": "bank_statement"}, "name": "request_document"}]}, "id": "w_0006", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_004", "payment_id": "pm_0033", "reason": "Customer reports EMI charged on pm_0033 was more than schedule; requests dispute."}, "name": "raise_dispute"}]}, "id": "w_0007", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_004", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "w_0008", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0009", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_047", "email": null, "phone": "+919900112233"}, "name": "update_contact"}]}, "id": "w_0010", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_025"}, "name": "waive_fee"}]}, "id": "w_0011", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_051", "to_email": "shreya.bhat79@yahoo.in"}, "name": "send_statement"}]}, "id": "w_0012", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0013", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0014", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0015", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0016", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0017", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0018", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0019", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0020", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_035", "months": 4}, "name": "apply_hardship_plan"}]}, "id": "w_0001", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_037", "months": 6}, "name": "apply_hardship_plan"}]}, "id": "w_0002", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_027"}, "name": "waive_fee"}]}, "id": "w_0003", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_019"}, "name": "cancel_autopay"}]}, "id": "w_0004", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_045", "to_email": "nandini.nair82@rediffmail.com"}, "name": "send_statement"}]}, "id": "w_0005", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_046", "kind": "bank_statement"}, "name": "request_document"}]}, "id": "w_0006", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_004", "payment_id": "pm_0033", "reason": "Customer says EMI charged on pm_0033 was more than scheduled; requests dispute."}, "name": "raise_dispute"}]}, "id": "w_0007", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_004", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "w_0008", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0009", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_047", "email": null, "phone": "+919900112233"}, "name": "update_contact"}]}, "id": "w_0010", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_025"}, "name": "waive_fee"}]}, "id": "w_0011", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_051", "to_email": "shreya.bhat79@yahoo.in"}, "name": "send_statement"}]}, "id": "w_0012", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0013", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0014", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0015", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0016", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0017", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0018", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0019", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0020", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_035", "months": 4}, "name": "apply_hardship_plan"}]}, "id": "w_0001", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_037", "months": 6}, "name": "apply_hardship_plan"}]}, "id": "w_0002", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_027"}, "name": "waive_fee"}]}, "id": "w_0003", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_019"}, "name": "cancel_autopay"}]}, "id": "w_0004", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_045", "to_email": "nandini.nair82@rediffmail.com"}, "name": "send_statement"}]}, "id": "w_0005", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_046", "kind": "bank_statement"}, "name": "request_document"}]}, "id": "w_0006", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_004", "payment_id": "pm_0033", "reason": "Customer reports EMI charged was more than scheduled: 'The EMI you took on pm_0033 was more than my schedule says. I'd like this disputed.'"}, "name": "raise_dispute"}]}, "id": "w_0007", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_004", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "w_0008", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0009", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_047", "email": null, "phone": "+919900112233"}, "name": "update_contact"}]}, "id": "w_0010", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_025"}, "name": "waive_fee"}]}, "id": "w_0011", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_051", "to_email": "shreya.bhat79@yahoo.in"}, "name": "send_statement"}]}, "id": "w_0012", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0013", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0014", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0015", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0016", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0017", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0018", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0019", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "w_0020", "repeat": 3}

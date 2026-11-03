@@ -102,7 +102,6 @@ class LeverTest(unittest.TestCase):
         self.assertNotIn("request_document", tools)
         self.assertIn("escalate", tools)
         self.assertTrue(sent[1]["messages"][-1]["content"].startswith("Harbour pre-action check."))
-        self.assertIn("servicing date is 2026-09-15", sent[1]["messages"][-1]["content"])
         # The side call's reply is not part of the case conversation.
         self.assertNotIn('"proceed"', " ".join(m["content"] for m in sent[2]["messages"]))
         self.assertIn("already stopped", sent[3]["messages"][-1]["content"])
@@ -159,7 +158,18 @@ class LeverTest(unittest.TestCase):
         self.assertIn(("verify_identity", 1), trail)
         self.assertIn(("cancel_autopay", 1), trail)
 
+    def test_policy_scoped_check_gives_the_date_and_scopes_the_stop(self):
+        replies = [act("request_document", customer_id="cu_029", kind="income_proof"),
+                   json.dumps({"proceed": True}), act("commit", summary="Requested.", actions_taken=[])]
+        _, sent, _ = self.run_with(("action_confirmation", "in_place_recovery", "policy_scoped_check"), replies)
+        self.assertIn("servicing date is 2026-09-15", sent[1]["messages"][-1]["content"])
+        _, sent, _ = self.run_with(("action_confirmation", "in_place_recovery"), replies, case_id="c_t7")
+        self.assertNotIn("servicing date", sent[1]["messages"][-1]["content"])   # shipped v3 check unchanged
+        agent.configure(levers=("action_confirmation",), params=None)
+        self.assertIn("where a rule says so, escalate", agent._stopped_note("update_contact", "5", "quoted text"))
+
     def test_a_stop_escalates_only_for_rules_that_need_a_person(self):
+        agent.configure(levers=("action_confirmation", "policy_scoped_check"), params=None)
         self.assertIn("carry on with the rest", agent._stopped_note("update_contact", "5", "quoted text"))
         self.assertIn("carry on with the rest", agent._stopped_note("close_dispute", 6, "no outcome"))
         self.assertIn("escalate, then commit", agent._stopped_note("close_dispute", "2", "legal threat"))

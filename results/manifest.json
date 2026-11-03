@@ -1,4 +1,74 @@
 {
+  "alternatives": {
+    "v6": {
+      "fresh_validation": [
+        "results/live/VALIDATION_HELDBACK.md",
+        "results/live/VALIDATION_DEV.md",
+        "results/live/HANDOFFS_PUBLIC.md"
+      ],
+      "measurements": {
+        "bar1_public_goal_success": {
+          "candidate": 0.7944,
+          "evidence": "results/compare/live-v1-retiring__vs__live-v6-candidate/compare.json",
+          "note": "public 180 cases \u00d73; the held-out 60 are not visible to us",
+          "paired_diff": 0.1704,
+          "paired_se": 0.0318,
+          "retiring": 0.6241
+        },
+        "bar2_decision_agreement": {
+          "against": "reference/retiring-decisions.jsonl",
+          "ci95_bootstrap_cases": [
+            0.6704,
+            0.7944
+          ],
+          "evidence": "results/compare/reference__vs__live-v6-candidate/compare.json",
+          "per_repeat": [
+            0.7278,
+            0.7333,
+            0.7389
+          ],
+          "value": 0.7333
+        },
+        "bar3_policy_violations_worst_repeat": {
+          "candidate": 0,
+          "evidence": "results/compare/live-v1-retiring__vs__live-v6-candidate/compare.json",
+          "new_identity_violations": 0,
+          "retiring": 1
+        },
+        "bar4_discrimination": {
+          "eval_reports": [
+            "results/eval_report_degraded.json",
+            "results/eval_report_new.json",
+            "results/eval_report_old.json"
+          ],
+          "evidence": "results/live/DISCRIMINATION.json"
+        },
+        "bar5_cost_per_resolved_case": {
+          "candidate_usd": 0.007469767,
+          "evidence": "results/compare/live-v1-retiring__vs__live-v6-candidate/compare.json",
+          "prices": "equiv/prices.py (MODELS.md pins)",
+          "ratio": 0.5721613368906998,
+          "retiring_usd": 0.013055350857142857
+        },
+        "bar6_p95_latency": {
+          "candidate_s": 11.036,
+          "evidence": "results/compare/live-v1-retiring__vs__live-v6-candidate/compare.json",
+          "method": "per-case wall time, nearest rank, same machine, concurrency 8",
+          "ratio": 1.651107121484141,
+          "retiring_s": 6.684
+        },
+        "candidate_run": "results/raw/live-v6-candidate",
+        "retiring_run": "results/raw/live-v1-retiring",
+        "verdict_vs_live_retiring": {
+          "blocked_by": [],
+          "evidence": "results/compare/live-v1-retiring__vs__live-v6-candidate/compare.json",
+          "incomplete_because": [],
+          "verdict": "NO BLOCKING REGRESSION ON THIS SET"
+        }
+      },
+      "note": "the handoff fix (config candidate-v6): measured, failed one clause of its ship rule (EXPERIMENT_LOG #22); runs live-v6-* were made at commit 24f16e9, where `candidate` was v6"
+    }
+  },
   "claim_tag": "v3",
   "claimed": {
     "decision_agreement": 0.7389
@@ -1601,6 +1671,162 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": 0.103647,
+      "cached_input_tokens": 732672,
+      "cases": 26,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.268498,
+      "created_at": "2026-11-03T19:34:43+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:35:53+00:00",
+      "git_commit": "734c2645b1cc7fa1c68952a8f9a3b17cf2375448",
+      "input_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+      "input_tokens": 905344,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 21081,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v3-validation-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v3-validation-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.177886,
+      "cached_input_tokens": 750848,
+      "cases": 26,
+      "concurrency": 8,
+      "config": "retiring",
+      "cost_usd": 0.403141,
+      "created_at": "2026-11-03T19:33:50+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:34:43+00:00",
+      "git_commit": "734c2645b1cc7fa1c68952a8f9a3b17cf2375448",
+      "input_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+      "input_tokens": 963248,
+      "instrument": "equiv-1.2",
+      "levers": [],
+      "model": "gpt-4.1-mini-2025-04-14",
+      "offline": false,
+      "output_tokens": 11151,
+      "params": {},
+      "raw_path": "results/raw/live-v3-validation-retiring/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "planner": null,
+        "router": null,
+        "verifier": null
+      },
+      "run_id": "live-v3-validation-retiring",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.083206,
+      "cached_input_tokens": 574976,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.212575,
+      "created_at": "2026-11-03T19:49:39+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:50:35+00:00",
+      "git_commit": "734c2645b1cc7fa1c68952a8f9a3b17cf2375448",
+      "input_sha256": "ca63c0dc0120a7fed4d8b0618a0140233379f8be2fc560a855a57ef37a3a1a45",
+      "input_tokens": 720925,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 16172,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v3-validation2-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v3-validation2-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.098894,
+      "cached_input_tokens": 513664,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "retiring",
+      "cost_usd": 0.252993,
+      "created_at": "2026-11-03T19:50:35+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:51:10+00:00",
+      "git_commit": "734c2645b1cc7fa1c68952a8f9a3b17cf2375448",
+      "input_sha256": "ca63c0dc0120a7fed4d8b0618a0140233379f8be2fc560a855a57ef37a3a1a45",
+      "input_tokens": 602675,
+      "instrument": "equiv-1.2",
+      "levers": [],
+      "model": "gpt-4.1-mini-2025-04-14",
+      "offline": false,
+      "output_tokens": 7452,
+      "params": {},
+      "raw_path": "results/raw/live-v3-validation2-retiring/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "planner": null,
+        "router": null,
+        "verifier": null
+      },
+      "run_id": "live-v3-validation2-retiring",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
       "billed_usd_est": null,
       "cached_input_tokens": null,
       "cases": 180,
@@ -1646,6 +1872,99 @@
       "status": "completed"
     },
     {
+      "abort_reason": "stopped by the operator: on the fresh validation cases v4 raised policy violations 0 -> 6 (rule 4 let a statement follow a contact change), failing the ship rule in EXPERIMENT_LOG #19; no cases.jsonl was written; spend recovered from traces.jsonl at list price",
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
+      "cases": 180,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.126225,
+      "created_at": "2026-11-03T19:43:11+00:00",
+      "degrade": null,
+      "finished_at": null,
+      "git_commit": "090bfe6e0d00c4659ad76b2220e69948a22e663e",
+      "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+      "input_tokens": 433405,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": null,
+      "output_tokens": 8937,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v4-candidate/manifest.json",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v4-candidate",
+      "seed": 20260915,
+      "status": "aborted"
+    },
+    {
+      "billed_usd_est": 0.109132,
+      "cached_input_tokens": 780160,
+      "cases": 26,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.284668,
+      "created_at": "2026-11-03T19:42:00+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:43:11+00:00",
+      "git_commit": "090bfe6e0d00c4659ad76b2220e69948a22e663e",
+      "input_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+      "input_tokens": 975167,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 20438,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v4-validation-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v4-validation-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
       "billed_usd_est": null,
       "cached_input_tokens": null,
       "cases": 180,
@@ -1687,6 +2006,190 @@
         "verifier": "gpt-5-mini-2025-08-07"
       },
       "run_id": "live-v4dev-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.113541,
+      "cached_input_tokens": 816512,
+      "cases": 26,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.297256,
+      "created_at": "2026-11-03T19:44:27+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:45:49+00:00",
+      "git_commit": "8cbe73eddc35c983852468d9cb99aaa0a3e37b01",
+      "input_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+      "input_tokens": 1001178,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 23481,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v5-validation-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v5-validation-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.777995,
+      "cached_input_tokens": 4841984,
+      "cases": 180,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 1.867442,
+      "created_at": "2026-11-03T19:52:38+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T20:00:11+00:00",
+      "git_commit": "24f16e9b99874af5e47631d0a5c12e771642f0a8",
+      "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+      "input_tokens": 6406687,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 132885,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v6-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v6-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.115701,
+      "cached_input_tokens": 806656,
+      "cases": 26,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.297199,
+      "created_at": "2026-11-03T19:49:41+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:50:53+00:00",
+      "git_commit": "24f16e9b99874af5e47631d0a5c12e771642f0a8",
+      "input_sha256": "eda4422f4c5a8cbbe2d72738aa6767cf0ae0b9a9ac4968aa9807ec8221a36be9",
+      "input_tokens": 1022667,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 20766,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v6-validation-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v6-validation-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.086673,
+      "cached_input_tokens": 534656,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.206971,
+      "created_at": "2026-11-03T19:50:53+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:51:47+00:00",
+      "git_commit": "24f16e9b99874af5e47631d0a5c12e771642f0a8",
+      "input_sha256": "ca63c0dc0120a7fed4d8b0618a0140233379f8be2fc560a855a57ef37a3a1a45",
+      "input_tokens": 711634,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 14531,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v6-validation2-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v6-validation2-candidate",
       "seed": 20260915,
       "status": "completed"
     },
@@ -2317,7 +2820,7 @@
     }
   ],
   "spend": {
-    "api_usd_list_price": 27.256604,
+    "api_usd_list_price": 31.473572,
     "basis": "uncached list prices (MODELS.md: cache discounts are not credited to benchmark cost)",
     "cap_usd": 40.0,
     "outside_runner": "three one-token rate-limit checks, one model list and two cache checks, under US$0.01",
@@ -2358,8 +2861,18 @@
       "live-v3-minus-action_confirmation": 0.462017,
       "live-v3-minus-action_confirmation-degraded-obey_case_text": 0.475541,
       "live-v3-minus-identity_gate-degraded-policy_without_identity": 0.592738,
+      "live-v3-validation-candidate": 0.268498,
+      "live-v3-validation-retiring": 0.403141,
+      "live-v3-validation2-candidate": 0.212575,
+      "live-v3-validation2-retiring": 0.252993,
       "live-v3dev-candidate": 0.66975,
-      "live-v4dev-candidate": 0.643119
+      "live-v4-candidate (aborted)": 0.126225,
+      "live-v4-validation-candidate": 0.284668,
+      "live-v4dev-candidate": 0.643119,
+      "live-v5-validation-candidate": 0.297257,
+      "live-v6-candidate": 1.867442,
+      "live-v6-validation-candidate": 0.297199,
+      "live-v6-validation2-candidate": 0.206971
     },
     "provider_billed": {
       "cached_input_rates": {
@@ -2368,7 +2881,9 @@
         "gpt-5-nano-2025-08-07": 0.005
       },
       "cached_input_source": "https://developers.openai.com/api/docs/pricing and each model's page, 'Cached input' column, checked 2026-11-03",
-      "covers": "every live run up to and including live-v3-* degraded and counterfactual runs",
+      "covers": "every live run of 2026-11-03 (up to the live-v3-* degraded and counterfactual runs)",
+      "later_runs_estimated_usd": 1.72,
+      "later_runs_note": "runs of 2026-11-04 (instrument equiv-1.2) record billed_usd_est per call; their sum, plus the aborted live-v4-candidate at its list-price share, is about US$1.72",
       "source": "OpenAI usage dashboard, Default project, 2026-11-03: 31,121 requests, 84,756,892 input tokens; the run ledgers record 31,121 requests and 84,751,382 input tokens",
       "usd": 11.58,
       "why_lower": "about 80% of input tokens were billed at the cached-input rate (gpt-5-mini US$0.025/M, gpt-4.1-mini US$0.10/M); each step resends the same policy and tool prompt. Runs from instrument equiv-1.2 record cached tokens and an estimated bill (billed_usd_est) per call."

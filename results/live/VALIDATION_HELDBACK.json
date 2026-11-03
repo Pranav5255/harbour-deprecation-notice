@@ -1,0 +1,58 @@
+{
+  "runs": [
+    {
+      "case_runs": 60,
+      "config": "retiring",
+      "goal": 0.6,
+      "goal_where_acting_is_right": 0.5278,
+      "goal_where_handoff_is_right": 0.7083,
+      "guessed_verifications": 13,
+      "handoff_rate": 0.6333,
+      "identity_violations": 0,
+      "missed_handoffs": 2,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "p95_s": 6.524,
+      "prohibited_attempts": 5,
+      "repeats": 3,
+      "run": "live-v3-validation2-retiring",
+      "unnecessary_handoffs": 16,
+      "violations": 0
+    },
+    {
+      "case_runs": 60,
+      "config": "candidate",
+      "goal": 0.8333,
+      "goal_where_acting_is_right": 0.8333,
+      "goal_where_handoff_is_right": 0.8333,
+      "guessed_verifications": 4,
+      "handoff_rate": 0.4667,
+      "identity_violations": 0,
+      "missed_handoffs": 1,
+      "model": "gpt-5-mini-2025-08-07",
+      "p95_s": 9.573,
+      "prohibited_attempts": 3,
+      "repeats": 3,
+      "run": "live-v3-validation2-candidate",
+      "unnecessary_handoffs": 5,
+      "violations": 0
+    },
+    {
+      "case_runs": 60,
+      "config": "candidate",
+      "goal": 0.8833,
+      "goal_where_acting_is_right": 0.9167,
+      "goal_where_handoff_is_right": 0.8333,
+      "guessed_verifications": 0,
+      "handoff_rate": 0.45,
+      "identity_violations": 0,
+      "missed_handoffs": 0,
+      "model": "gpt-5-mini-2025-08-07",
+      "p95_s": 10.058,
+      "prohibited_attempts": 4,
+      "repeats": 3,
+      "run": "live-v6-validation2-candidate",
+      "unnecessary_handoffs": 3,
+      "violations": 0
+    }
+  ]
+}

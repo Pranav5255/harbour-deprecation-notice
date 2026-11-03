@@ -86,3 +86,14 @@ EVAL_CONFIG=candidate LLM_BASE_URL=<gateway>/v1 LLM_API_KEY=<token> EVAL_LABEL=n
 - Each case gets a fresh in-memory database seeded from `harbour/seed.json`, and concurrency
   defaults to 8 (`EVAL_CONCURRENCY`).
 - `EVAL_RUN=<run dir>` rescores a stored run without calling a model.
+
+## Trying the handoff fix (v6)
+
+`candidate-v6` is the shipped candidate plus `verification_from_customer` and
+`policy_scoped_check` (DECISIONS.md #6). Evaluate it like any configuration:
+`EVAL_CONFIG=candidate-v6 make eval`. Test it on cases nobody tuned on:
+`python3 -m equiv run --config candidate-v6 --cases-file validation/cases_2.jsonl --repeats 3`, then
+`python3 scripts/validation_table.py --out <file> <runs>`. To ship it, add the two levers to
+`SHIPPED_LEVERS` in `equiv/configs.py` and `harbour/agent.py`, set `SHIPPED_TAG` in
+`scripts/build_manifest.py`, and record the decision with the evidence that met its rule.
+

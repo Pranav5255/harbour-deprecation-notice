@@ -20,6 +20,7 @@ and only then did the agent change.
 | Migrated agent | seven switchable changes ship, one is off ([MIGRATION.md](MIGRATION.md) §1) |
 | Live runs | retiring ×3, control ×3, three candidate versions ×3, ablations, degraded set; US$40 cap |
 | Verdict, live retiring ×3 → shipped ×3 | **no blocking regression on the 180 public cases**; one family worse (`dispute_close`) |
+| Over-escalation | the shipped system hands off 54% of case-runs where 41% need a person; a fix (`candidate-v6`) is measured on two fresh case sets and the 180, and did not ship ([MIGRATION.md](MIGRATION.md) §8) |
 
 | Bar | Retiring | Shipped |
 |---|---|---|
@@ -33,10 +34,12 @@ and only then did the agent change.
 Development measurements on the 180 public cases; the held-out 60 are not visible to us, and the
 changes were developed on the public cases (protocol deviation D-2).
 
-**Two spend figures.** The live runs of 3 November cost **US$27.25 at uncached list prices**, the
-benchmark basis the board requires (`results/spend.json`; two cache checks on 4 November add US$0.01). The provider actually billed **US$11.58** for the
-same 31,121 requests, because about 80% of input tokens were served from its prompt cache at a
-tenth (gpt-5-mini) or a quarter (gpt-4.1-mini) of the list rate. Bar 5 uses list prices on both
+**Two spend figures.** All live runs cost **US$31.47 at uncached list prices**, the benchmark basis
+the board requires (`results/spend.json`): US$27.25 on 3 November and US$4.22 on 4 November (cache
+checks, fresh validation cases, the handoff fix). The provider actually billed **US$11.58** for the
+same 31,121 requests of 3 November, because about 80% of input tokens were served from its prompt
+cache at a tenth (gpt-5-mini) or a quarter (gpt-4.1-mini) of the list rate; the 4 November runs
+record an estimated bill of US$1.72, for about US$13.30 in total. Bar 5 uses list prices on both
 sides. From instrument `equiv-1.2` each call also records its cached tokens and an estimated bill. `results/manifest.json`
 claims `decision_agreement: 0.7389` from `live-v3-candidate`.
 
@@ -81,6 +84,7 @@ harbour/              the migrated agent (agent.py, llm.py); backend, policy, se
 reference/            frozen: starter agent and policy, goal and policy scorers, retiring decisions
 gateway/              frozen: the reviewer gateway, source of the planted regressions
 cases/cases.jsonl     the 180 published cases
+validation/           two fresh case sets written for the handoff fix, with their builders
 equiv/                the instrument (stdlib only)
   contract.py           the decision contract and agreement rules
   replay.py             decision-level adjudication through the official goal scorer

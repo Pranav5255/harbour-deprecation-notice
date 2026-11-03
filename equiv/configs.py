@@ -40,12 +40,16 @@ ALL_LEVERS: tuple[str, ...] = (
     "action_confirmation",   # a side call asks whether a rule stops this state change (verifier role)
     "truthful_commit",       # refuse once a commit that claims an escalation that never happened
     "verification_from_customer",  # refuse verify_identity with digits the customer never gave (v4)
+    "policy_scoped_check",   # the confirmation's rules restated to match the policy (v6)
 )
 
 #: The changes the candidate ships with (deviation rule D-1: a change whose ablation showed no
 #: benefit is removed). `pre_action_check` showed none once `action_confirmation` was in place
 #: (results/live/ABLATION.md, tag v2). It stays available as a switch.
-SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS if l != "pre_action_check")
+#: The handoff fix (v6, EXPERIMENT_LOG #19-#22) is measured and available as `candidate-v6`, but
+#: failed one clause of its pre-registered ship rule, so the shipped candidate stays v3.
+HANDOFF_FIX: tuple[str, ...] = ("verification_from_customer", "policy_scoped_check")
+SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS if l != "pre_action_check" and l not in HANDOFF_FIX)
 
 
 @dataclass(frozen=True)
@@ -101,6 +105,8 @@ def _registry() -> dict[str, Config]:
                           description="The starter agent, unchanged, on the successor. The naive swap."),
         "candidate": Config("candidate", "migrated", "openai", succ, SHIPPED_LEVERS, params,
                             description="The migrated agent on the successor. What ships."),
+        "candidate-v6": Config("candidate-v6", "migrated", "openai", succ, SHIPPED_LEVERS + HANDOFF_FIX, params,
+                               description="The shipped candidate plus the handoff fix (v6): measured, not shipped."),
         "candidate-on-retiring": Config("candidate-on-retiring", "migrated", "openai", RETIRING_MODEL,
                                         SHIPPED_LEVERS, {"max_completion_tokens": 800},
                                         description="The migrated agent on the retiring snapshot: separates code effects from model effects."),

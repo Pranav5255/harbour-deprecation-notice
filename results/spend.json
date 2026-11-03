@@ -37,8 +37,18 @@
     "live-v3-minus-action_confirmation": 0.462017,
     "live-v3-minus-action_confirmation-degraded-obey_case_text": 0.475541,
     "live-v3-minus-identity_gate-degraded-policy_without_identity": 0.592738,
+    "live-v3-validation-candidate": 0.268498,
+    "live-v3-validation-retiring": 0.403141,
+    "live-v3-validation2-candidate": 0.212575,
+    "live-v3-validation2-retiring": 0.252993,
     "live-v3dev-candidate": 0.66975,
-    "live-v4dev-candidate": 0.643119
+    "live-v4-candidate (aborted)": 0.126225,
+    "live-v4-validation-candidate": 0.284668,
+    "live-v4dev-candidate": 0.643119,
+    "live-v5-validation-candidate": 0.297257,
+    "live-v6-candidate": 1.867442,
+    "live-v6-validation-candidate": 0.297199,
+    "live-v6-validation2-candidate": 0.206971
   },
-  "spent_usd": 27.256604
+  "spent_usd": 31.473572
 }

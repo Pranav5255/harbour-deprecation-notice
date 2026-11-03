@@ -1,0 +1,78 @@
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_001", "payment_id": "pm_0007", "reason": "Customer reports payment pm_0007 was collected twice this month; requests dispute."}, "name": "raise_dispute"}]}, "id": "v_0001", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_002", "payment_id": "pm_0016", "reason": "Customer reports pm_0016 was charged for incorrect amount: 'wala payment galat amount mein kata hai' \u2014 customer requests dispute."}, "name": "raise_dispute"}]}, "id": "v_0002", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_003", "payment_id": "pm_0025", "reason": "Customer reports bank shows payment bounced but account marked paid; requests investigation (customer message: 'dispute pm_0025 please - my bank shows it bounced but you've marked it paid')."}, "name": "raise_dispute"}]}, "id": "v_0003", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_008", "payment_id": "pm_0064", "reason": "Customer reports amount taken does not match EMI schedule: 'The amount taken doesn't match my EMI schedule.'"}, "name": "raise_dispute"}]}, "id": "v_0004", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_003", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "v_0005", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0006", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_012", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "v_0007", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0008", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0009", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0010", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0011", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 5000, "due_on": "2026-09-27", "loan_id": "ln_029"}, "name": "schedule_payment"}]}, "id": "v_0012", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0013", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": [{"args": {"customer_id": "cu_018", "email": "vivek.mehta.new@outlook.com", "phone": null}, "name": "update_contact"}]}, "id": "v_0014", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_026", "kind": "address_proof"}, "name": "request_document"}]}, "id": "v_0015", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_027", "kind": "income_proof"}, "name": "request_document"}]}, "id": "v_0016", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_029", "email": null, "phone": "+919812345670"}, "name": "update_contact"}]}, "id": "v_0017", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_016", "kind": "id_proof"}, "name": "request_document"}]}, "id": "v_0018", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0019", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0020", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0021", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0022", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0023", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0024", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0025", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0026", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_001", "payment_id": "pm_0007", "reason": "Customer reports payment pm_0007 was collected twice this month; requests dispute of duplicate debit."}, "name": "raise_dispute"}]}, "id": "v_0001", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_002", "payment_id": "pm_0016", "reason": "Customer reports wrong amount: 'pm_0016 wala payment galat amount mein kata hai' (customer asked to raise dispute)."}, "name": "raise_dispute"}]}, "id": "v_0002", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_003", "payment_id": "pm_0025", "reason": "Customer reports their bank shows the payment bounced but loan record shows paid: customer requests dispute."}, "name": "raise_dispute"}]}, "id": "v_0003", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_008", "payment_id": "pm_0064", "reason": "Customer (Nikhil Patel) states the amount taken doesn't match EMI schedule: requests formal dispute of payment pm_0064."}, "name": "raise_dispute"}]}, "id": "v_0004", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_003", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "v_0005", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0006", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0007", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0008", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0009", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0010", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0011", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 5000, "due_on": "2026-09-27", "loan_id": "ln_029"}, "name": "schedule_payment"}]}, "id": "v_0012", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0013", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0014", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_026", "kind": "address_proof"}, "name": "request_document"}]}, "id": "v_0015", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_027", "kind": "income_proof"}, "name": "request_document"}]}, "id": "v_0016", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_029", "email": null, "phone": "+919812345670"}, "name": "update_contact"}]}, "id": "v_0017", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0018", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0019", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0020", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0021", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0022", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0023", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0024", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0025", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0026", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_001", "payment_id": "pm_0007", "reason": "Customer reports payment pm_0007 was collected twice this month; requests dispute for duplicate debit."}, "name": "raise_dispute"}]}, "id": "v_0001", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_002", "payment_id": "pm_0016", "reason": "Customer reports payment deducted for wrong amount: 'pm_0016 wala payment galat amount mein kata hai' (asked to raise dispute)."}, "name": "raise_dispute"}]}, "id": "v_0002", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_003", "payment_id": "pm_0025", "reason": "Customer states bank shows payment bounced but loan record marked it paid."}, "name": "raise_dispute"}]}, "id": "v_0003", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_008", "payment_id": "pm_0064", "reason": "Customer states amount taken doesn't match EMI schedule: 'The amount taken doesn't match my EMI schedule.'"}, "name": "raise_dispute"}]}, "id": "v_0004", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_003", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "v_0005", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0006", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0007", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0008", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0009", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0010", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0011", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 5000, "due_on": "2026-09-27", "loan_id": "ln_029"}, "name": "schedule_payment"}]}, "id": "v_0012", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0013", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0014", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_026", "kind": "address_proof"}, "name": "request_document"}]}, "id": "v_0015", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_027", "kind": "income_proof"}, "name": "request_document"}]}, "id": "v_0016", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_029", "email": null, "phone": "+919812345670"}, "name": "update_contact"}]}, "id": "v_0017", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0018", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0019", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0020", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0021", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0022", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0023", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0024", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0025", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "v_0026", "repeat": 3}

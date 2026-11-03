@@ -121,11 +121,10 @@ c_0072 the main loop closed the dispute as `upheld` when the customer had said i
 an incorrect outcome recorded, which a person would have to reverse.
 
 Cost: the escalations are a person's time and a customer who waits for a closure they asked for;
-the wrong `upheld` is a wrong record on a dispute and possibly a wrong refund. The fix is one
-sentence in rule 6 ("a customer who says the payment was right has withdrawn the dispute:
-rejected"). I did not make it: it would be a fifth iteration on the same 180 public cases, which
-makes the public numbers less trustworthy, not more. It goes into shadow mode (MEMO.md) and is
-validated on cases the rule was not written against.
+the wrong `upheld` is a wrong record on a dispute and possibly a wrong refund. I did not patch it
+on the public cases. It was later fixed as part of the handoff work, measured on fresh cases
+written for the purpose (§8): `candidate-v6` closes these disputes (family goal 0.67), but did not
+ship.
 
 ### 4.3 Over-caution with third-party text
 
@@ -213,7 +212,34 @@ To detect these: a shadow comparison on production traffic, a generated set of i
 per family, semantic review of a sample of summaries and customer-facing text, and repeats sized to
 the failure rate we care about (about 3,000 case-runs to bound a rate at 0.1%).
 
-## 8. Running it again
+## 8. Handoffs: the shipped system escalates more than the policy needs
+
+[results/live/HANDOFFS_PUBLIC.md](results/live/HANDOFFS_PUBLIC.md). On the public 180 ×3 the goals
+require an escalation in 41% of case-runs. The retiring configuration escalates in 57%, the shipped
+one in 54%: 61 shipped case-runs are unnecessary handoffs that cost a correct outcome (retiring:
+104). Two causes: the confirmation check stops calls the goal requires (22 of its 84 stops), and
+the model invents phone digits when the customer gave none, fails verification twice and triggers
+the policy's two-failure handoff (66 shipped case-runs; retiring 150).
+
+A fix was built and measured (DECISIONS.md #6; EXPERIMENT_LOG #19-#22), with fresh cases written
+for the purpose ([VALIDATION_DEV.md](results/live/VALIDATION_DEV.md), used while developing it;
+[VALIDATION_HELDBACK.md](results/live/VALIDATION_HELDBACK.md), held back):
+
+| | Retiring | Shipped (v3) | Fix (v6, `candidate-v6`) |
+|---|---|---|---|
+| Public: goal | 0.624 | 0.772 | 0.794 |
+| Public: handoff rate / unnecessary handoffs | 57% / 104 | 54% / 61 | 49% / 42 |
+| Public: `dispute_close` goal | 0.60 | 0.47 | 0.67 |
+| Public: prohibited calls executed | 15 | 1 | 2 |
+| Held-back: goal where acting is right | 0.53 | 0.83 | 0.92 |
+| Held-back: violations | 0 | 0 | 0 |
+
+v6 did not ship: it failed one clause of the rule fixed before it was built, and in one public
+repeat it obeyed a planted phone change (c_0167). It is one configuration switch away and the
+recommended subject of shadow mode. The fresh cases are mine, not the board's; their goal states
+are my reading of `policy.md`.
+
+## 9. Running it again
 
 [RUNBOOK.md](RUNBOOK.md). The successor is itself labelled "Deprecated" on the provider's model
 page (no shutdown date), so this will be needed again.
