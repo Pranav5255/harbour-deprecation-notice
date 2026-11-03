@@ -311,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", required=True)
     ap.add_argument("--model", help="run the configuration on another exact snapshot")
     ap.add_argument("--degrade", help="apply a degradation from equiv/degrade.py")
+    ap.add_argument("--effort", choices=configs.REASONING_EFFORTS,
+                    help="override the reasoning effort (migrated agent with reasoning_settings on)")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--limit", type=int, help="stratified subset of N cases")
@@ -320,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cap-usd", type=float, default=DEFAULT_CAP_USD)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
-    cfg = configs.get(a.config, degrade=a.degrade, model=a.model)
+    cfg = configs.get(a.config, degrade=a.degrade, model=a.model, effort=a.effort)
     run(cfg, cases=select_cases(a.limit, a.ids, a.families), repeats=a.repeats, concurrency=a.concurrency,
         run_id=a.run_id, cap_usd=a.cap_usd, quiet=a.quiet)
     return 0

@@ -115,8 +115,13 @@ def _registry() -> dict[str, Config]:
 CONFIGS = _registry()
 
 
-def get(name: str, *, degrade: Optional[str] = None, model: Optional[str] = None) -> Config:
-    """Look a configuration up, optionally degraded or pointed at another snapshot."""
+REASONING_EFFORTS = ("minimal", "low", "medium", "high")
+
+
+def get(name: str, *, degrade: Optional[str] = None, model: Optional[str] = None,
+        effort: Optional[str] = None) -> Config:
+    """Look a configuration up, optionally degraded, pointed at another snapshot, or given another
+    reasoning effort (migrated agent with `reasoning_settings` on only: the starter sends none)."""
     if name not in CONFIGS:
         raise KeyError(f"unknown configuration {name!r}; known: {', '.join(sorted(CONFIGS))}")
     cfg = CONFIGS[name]
@@ -126,6 +131,15 @@ def get(name: str, *, degrade: Optional[str] = None, model: Optional[str] = None
     if model and model != cfg.generator:
         changes.update(name=f"{changes.get('name', cfg.name)}@{model}", generator=model,
                        params=copy.deepcopy(SUCCESSOR_PARAMS.get(model, {})) if cfg.agent == "migrated" else {})
+    if effort:
+        if effort not in REASONING_EFFORTS:
+            raise ValueError(f"unknown reasoning effort {effort!r}; known: {', '.join(REASONING_EFFORTS)}")
+        if cfg.agent != "migrated" or "reasoning_settings" not in cfg.levers:
+            raise ValueError(f"{name}: a reasoning effort needs the migrated agent with reasoning_settings on")
+        params = dict(changes.get("params", cfg.params))
+        if params.get("reasoning_effort") != effort:
+            params["reasoning_effort"] = effort
+            changes.update(name=f"{changes.get('name', cfg.name)}~{effort}", params=params)
     if not changes:
         return cfg
     data = {**cfg.__dict__, **changes}
