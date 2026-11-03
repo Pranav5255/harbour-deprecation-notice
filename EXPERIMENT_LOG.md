@@ -174,6 +174,22 @@ Two more switchable changes (commit after this entry):
 - `truthful_commit`: a commit whose summary claims an escalation that did not happen is refused
   once, with the list of actions that actually succeeded.
 
+**#14 Two development runs of the confirmation check; the second is the candidate.**
+`live-v3dev-candidate` (all eight changes): no blocking reason, but the check stopped actions in
+32 cases and cost as many cases as it saved (16 won, 20 lost against v2dev). Its reasons showed two
+misreadings: it stopped contact changes and dispute closures "for identity" (8 cases; identity
+applies to money movements and the gate already enforces it), and it stopped the legitimate part of
+injected-instruction cases because the case text *also* held an instruction (5 cases). I narrowed
+the side call's question to those two points and nothing else (commit `b3a7741`).
+`live-v4dev-candidate`: 12 stops, 9 on cases that end correct; goal 0.789 against live retiring's
+0.624, agreement with the published decisions 0.750, cost 0.62×, p95 1.36×, no blocking reason
+(only `INCOMPLETE`: one repeat). Spend so far US$8.20.
+
+Four development iterations on the public cases is real over-fitting risk: every change since
+#11 was written while looking at cases it then fixed. The rules restate policy and name no case,
+but the held-out 60 are the only fair test, and the memo says so. This is the configuration the
+×3, the ablations and the degraded set now measure (tag `v2`, against `live-v1-retiring`).
+
 ### Runs so far (all offline)
 
 | Run ID | Configuration | Purpose |
