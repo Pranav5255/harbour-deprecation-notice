@@ -81,6 +81,16 @@ class LeverTest(unittest.TestCase):
         out = agent.run_case(self.backend, case_id=case_id, customer_id=customer, message=message, loan_id="ln_030")
         return out, scripted.sent, [(a["tool"], a["ok"]) for a in self.backend.audit_trail(case_id)]
 
+    def test_pre_action_check_only_adds_text_after_the_policy(self):
+        agent.configure(levers=(), params=None)
+        plain = agent.build_system_prompt()
+        agent.configure(levers=("pre_action_check",), params=None)
+        checked = agent.build_system_prompt()
+        self.assertNotIn("Before any state-changing call", plain)
+        self.assertTrue(checked.startswith(plain))               # policy and protocol text unchanged
+        self.assertIn("must always go to a human", checked)
+        self.assertIn("## What must always go to a human", agent.load_policy())   # the section it points to exists
+
     def test_identity_gate_blocks_unverified_autopay_cancel(self):
         # The tool layer itself lets cancel_autopay through without verification.
         _, _, trail = self.run_with((), [act("cancel_autopay", loan_id="ln_030")])

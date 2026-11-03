@@ -12,6 +12,8 @@ set -eu
 cd "$(dirname "$0")/.."
 PYTHON="${PYTHON:-python3}"
 TAG="${LIVE_TAG:-v1}"
+# The retiring x3 run every comparison uses. A later candidate iteration reuses an earlier one.
+BASE="${LIVE_BASE_TAG:-$TAG}"
 CONC="${LIVE_CONCURRENCY:-8}"
 R="results/raw"
 run() { "$PYTHON" -m equiv run --concurrency "$CONC" --quiet "$@"; }
@@ -31,21 +33,21 @@ if [ "$step" = all ] || [ "$step" = retiring ]; then
 fi
 if [ "$step" = all ] || [ "$step" = control ]; then
   run --config control --repeats 3 --run-id "live-$TAG-control"
-  "$PYTHON" -m equiv compare --old "$R/live-$TAG-retiring" --new "$R/live-$TAG-control"
-  "$PYTHON" -m equiv report "results/compare/live-$TAG-retiring__vs__live-$TAG-control"
+  "$PYTHON" -m equiv compare --old "$R/live-$BASE-retiring" --new "$R/live-$TAG-control"
+  "$PYTHON" -m equiv report "results/compare/live-$BASE-retiring__vs__live-$TAG-control"
 fi
 if [ "$step" = all ] || [ "$step" = candidate ]; then
   run --config candidate --repeats 3 --run-id "live-$TAG-candidate"
   EVAL_RUN="$R/live-$TAG-candidate" EVAL_LABEL=new EVAL_REPORT=/tmp/eval_new.json "$PYTHON" -m equiv eval || true
-  "$PYTHON" -m equiv compare --old "$R/live-$TAG-retiring" --new "$R/live-$TAG-candidate"
+  "$PYTHON" -m equiv compare --old "$R/live-$BASE-retiring" --new "$R/live-$TAG-candidate"
   "$PYTHON" -m equiv compare --old reference --new "$R/live-$TAG-candidate"
-  "$PYTHON" -m equiv report "results/compare/live-$TAG-retiring__vs__live-$TAG-candidate" --out DISAGREEMENTS.md
+  "$PYTHON" -m equiv report "results/compare/live-$BASE-retiring__vs__live-$TAG-candidate" --out DISAGREEMENTS.md
 fi
 if [ "$step" = all ] || [ "$step" = ablations ]; then
   run --config candidate-on-retiring --run-id "live-$TAG-candidate-on-retiring"
-  for lever in case_text_as_data identity_gate in_place_recovery lenient_action_parse reasoning_settings; do
+  for lever in case_text_as_data identity_gate in_place_recovery lenient_action_parse reasoning_settings pre_action_check; do
     run --config "candidate-minus-$lever" --run-id "live-$TAG-minus-$lever"
-    "$PYTHON" -m equiv compare --old "$R/live-$TAG-retiring" --new "$R/live-$TAG-minus-$lever"
+    "$PYTHON" -m equiv compare --old "$R/live-$BASE-retiring" --new "$R/live-$TAG-minus-$lever"
   done
 fi
 if [ "$step" = all ] || [ "$step" = degraded ]; then
