@@ -18,7 +18,8 @@ PINNED: dict[str, dict] = {
 }
 
 CANDIDATES: dict[str, dict] = {
-    "gpt-5-nano-2025-08-07": {"input": 0.05, "output": 0.40, "verified_on": None,
+    # Model page and pricing page agree: $0.05 in / $0.40 out (cached $0.005, not credited).
+    "gpt-5-nano-2025-08-07": {"input": 0.05, "output": 0.40, "verified_on": "2026-11-03",
                               "source": "https://developers.openai.com/api/docs/models/gpt-5-nano"},
     "claude-haiku-4-5-20251001": {"input": 1.00, "output": 5.00, "verified_on": None,
                                   "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
