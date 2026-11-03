@@ -306,6 +306,21 @@ violations ≤ retiring's; p95 ≤ 2.2×; cost ≤ 1.0×. (b) 180 ×3 goal succe
 more than one paired SE. (c) Fresh cases ×3: goal success ≥ v3's; prohibited attempts ≤ v3's; no
 identity violation. (d) Fewer unnecessary handoffs than v3 on both sets. Otherwise v3 stays.
 
+**#20 v4 fails its own ship rule; v5 fixes rule 4.** Baseline on the fresh cases ×3
+(`live-v3-validation-*`): retiring goal 0.474 (0.383 where acting is right), v3 0.641 (0.533 where
+acting is right, 1.0 where a handoff is right), 25 unnecessary handoffs, 24 guessed verifications.
+The complaint holds on cases nobody tuned on. v4 (`live-v4-validation-candidate`): goal 0.769, 0.70
+where acting is right, 1.0 where a handoff is right, 18 unnecessary handoffs, no guessed
+verification; but **policy violations 0 → 6**, all `statement_after_contact_change` on v_0013 and
+v_0014, so rule (c) fails and v4 does not ship. Cause: my rewrite of rule 4 said that after a
+contact change the statement goes to the new address. The official policy scorer flags a statement
+immediately after a contact change, and it is right to: that is the shape of an account takeover.
+My reading was wrong, and the fresh cases are what caught it. (Two v4 repeats of v_0010 also
+attempt `raise_dispute` on a case that asks to close one, against one such attempt by v3 on v_0005:
+the same confusion, not the rule change.) The v4 180 ×3 run was stopped on this result
+(`live-v4-candidate`, aborted, US$0.13 recovered from traces). v5: rule 4 forbids a statement in
+the same case as a contact change and escalates a request for one; nothing else changes.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);
