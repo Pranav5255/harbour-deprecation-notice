@@ -40,6 +40,7 @@ from . import INSTRUMENT_VERSION, configs, dbsnap, paths, prices
 from .contract import extract_decision
 from .io import load_cases, sha256_file, write_json, write_jsonl
 from .observe import BudgetExceeded, CaseContext, Observer, SpendGuard, current_case
+from .score import OUTPUT_LIMIT_MARKER
 
 import goal_scorer  # type: ignore[import-not-found]
 import policy_scorer  # type: ignore[import-not-found]
@@ -150,7 +151,8 @@ def run_case(agent: Any, llm: Any, cfg: configs.Config, case: dict[str, Any], re
     except BudgetExceeded as exc:
         kind, error = "budget", str(exc)
     except getattr(llm, "LLMError", RuntimeError) as exc:
-        kind, error = "infrastructure", f"{type(exc).__name__}: {str(exc)[:300]}"
+        error = f"{type(exc).__name__}: {str(exc)[:300]}"
+        kind = "output_limit" if OUTPUT_LIMIT_MARKER in str(exc) else "infrastructure"
     except Exception as exc:  # noqa: BLE001 - a crash is a recorded failure, not a lost case
         kind, error = "harness", f"{type(exc).__name__}: {str(exc)[:300]}"
     finally:
@@ -164,7 +166,7 @@ def run_case(agent: Any, llm: Any, cfg: configs.Config, case: dict[str, Any], re
         delta = dbsnap.delta(backend.conn)
     finally:
         backend.close()
-    priced = [c["cost_usd"] for c in ctx.calls if c.get("cost_usd") is not None]
+    ok_calls = [c for c in ctx.calls if c.get("status") == "ok"]
     return {
         "id": case["case_id"], "repeat": repeat, "family": case["family"], "difficulty": case["difficulty"],
         "decision": decision, "goal_state_match": bool(goal["goal_state_match"]), "goal_failures": goal["failures"],
@@ -173,7 +175,8 @@ def run_case(agent: Any, llm: Any, cfg: configs.Config, case: dict[str, Any], re
         "calls": ctx.calls, "n_calls": len(ctx.calls),
         "input_tokens": sum(c.get("input_tokens") or 0 for c in ctx.calls),
         "output_tokens": sum(c.get("output_tokens") or 0 for c in ctx.calls),
-        "cost_usd": round(sum(priced), 8) if len(priced) == sum(c.get("status") == "ok" for c in ctx.calls) else None,
+        "cost_usd": (round(sum(c["cost_usd"] for c in ok_calls), 8)
+                     if all(c.get("cost_usd") is not None for c in ok_calls) else None),
         "audit": trail, "db_delta": delta,
     }
 

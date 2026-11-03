@@ -67,8 +67,10 @@ def render(compare_dir: Path) -> str:
     cl = c["cost_latency"]
     if cl.get("ratios"):
         r = cl["ratios"]
-        out.append(f"5. **Cost per resolved case** {r['cost_per_resolved_case']:.3f}× and **p95 latency** {r['p95_latency']:.3f}× "
-                   f"(same concurrency: {r['same_concurrency']}).")
+        def ratio(x):
+            return "unavailable (unpriced calls)" if x is None else f"{x:.3f}×"
+        out.append(f"5. **Cost per resolved case** {ratio(r.get('cost_per_resolved_case'))} and **p95 latency** "
+                   f"{ratio(r.get('p95_latency'))} (same concurrency: {r.get('same_concurrency')}).")
     else:
         out.append("5. **Cost and latency:** not comparable here (published reference or offline run).")
     out += ["", "## By family", "",

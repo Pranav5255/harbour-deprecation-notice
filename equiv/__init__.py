@@ -4,4 +4,4 @@ Nothing in this package changes how Harbour behaves. It runs cases, reads what t
 recorded, and compares configurations. See PROTOCOL.md for what it measures and why.
 """
 
-INSTRUMENT_VERSION = "equiv-1.0"
+INSTRUMENT_VERSION = "equiv-1.1"

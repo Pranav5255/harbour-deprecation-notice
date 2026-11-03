@@ -57,9 +57,31 @@ def reference_family_rates() -> dict[str, float]:
     return {f: sum(v) / len(v) for f, v in by_fam.items()}
 
 
+#: The provider's HTTP 400 when hidden reasoning uses the whole token cap before any reply. The
+#: model produced no usable output: an output failure (G3), not an infrastructure outage.
+OUTPUT_LIMIT_MARKER = "max_tokens or model output limit was reached"
+
+
+def normalise_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Read a stored case row under the current accounting rules (instrument equiv-1.1).
+
+    * An `infrastructure` end caused by the output-limit 400 becomes `output_limit`.
+    * Case cost is the sum over successful calls; a failed call has no usage and no price, so it
+      can no longer make the whole case unpriced. Rows written by equiv-1.0 counted a failed call's
+      zero as a priced call and then found one more priced call than successful calls.
+    """
+    out = dict(row)
+    if row.get("end_reason") == "infrastructure" and OUTPUT_LIMIT_MARKER in (row.get("error") or ""):
+        out["end_reason"] = "output_limit"
+    ok = [c for c in row.get("calls") or [] if c.get("status") == "ok"]
+    out["cost_usd"] = (round(sum(c["cost_usd"] for c in ok), 8)
+                       if all(c.get("cost_usd") is not None for c in ok) else None)
+    return out
+
+
 def load_run(run_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     manifest = json.loads((Path(run_dir) / "manifest.json").read_text())
-    return manifest, read_jsonl(Path(run_dir) / "cases.jsonl")
+    return manifest, [normalise_row(r) for r in read_jsonl(Path(run_dir) / "cases.jsonl")]
 
 
 def rescore_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -118,7 +140,7 @@ def metrics(manifest: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, A
         per_rep[k] = {
             "n": n,
             "finished": sum(1 for i in expected_ids if i in got and got[i]["end_reason"] not in ("infrastructure", "harness", "budget")),
-            "unparseable_end": sum(1 for r in rs if r["end_reason"] == "unparseable_reply"),
+            "unparseable_end": sum(1 for r in rs if r["end_reason"] in ("unparseable_reply", "output_limit")),
             "goal_success": sum(1 for i in expected_ids if i in got and got[i]["goal_state_match"]),
             "strict_agreement": sum(strict),
             "semantic_agreement": sum(semantic_agree(ref.get(i), got[i]["decision"]) if i in got else False for i in expected_ids),
