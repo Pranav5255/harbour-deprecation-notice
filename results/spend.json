@@ -24,6 +24,8 @@
     "live-v2-minus-reasoning_settings": 1.062191,
     "live-v2-minus-truthful_commit": 0.640922,
     "live-v2dev-candidate": 0.525475,
+    "live-v3-cachecheck-candidate": 0.004845,
+    "live-v3-cachecheck-retiring": 0.006494,
     "live-v3-candidate": 1.864699,
     "live-v3-degraded-flip_tool_args": 1.790255,
     "live-v3-degraded-model_identity_drift": 0.614333,
@@ -38,5 +40,5 @@
     "live-v3dev-candidate": 0.66975,
     "live-v4dev-candidate": 0.643119
   },
-  "spent_usd": 27.245265
+  "spent_usd": 27.256604
 }

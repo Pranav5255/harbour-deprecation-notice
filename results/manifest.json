@@ -8,7 +8,7 @@
     "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
     "retiring_decisions_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6"
   },
-  "instrument": "equiv-1.1",
+  "instrument": "equiv-1.2",
   "measurements": {
     "bar1_public_goal_success": {
       "candidate": 0.7722,
@@ -91,6 +91,8 @@
   "provider": "OpenAI API, https://api.openai.com/v1 (development runs)",
   "runs": [
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -132,6 +134,8 @@
     },
     {
       "abort_reason": "stopped by the operator at 22:27 IST: the candidate it ablates was BLOCKED (EXPERIMENT_LOG #11), so ablating it would spend on a configuration that will not ship. No cases.jsonl was written; spend recovered from traces.jsonl at list price",
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-on-retiring",
@@ -171,6 +175,8 @@
       "status": "aborted"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "control",
@@ -202,6 +208,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 12,
       "concurrency": 2,
       "config": "candidate",
@@ -242,6 +250,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 12,
       "concurrency": 2,
       "config": "control",
@@ -273,6 +283,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 12,
       "concurrency": 2,
       "config": "retiring",
@@ -304,6 +316,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "retiring",
@@ -335,6 +349,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 36,
       "concurrency": 8,
       "config": "candidate",
@@ -375,6 +391,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 36,
       "concurrency": 8,
       "config": "candidate~minimal",
@@ -415,6 +433,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 36,
       "concurrency": 8,
       "config": "candidate@gpt-5-nano-2025-08-07",
@@ -455,6 +475,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 36,
       "concurrency": 8,
       "config": "candidate@gpt-5-nano-2025-08-07~minimal",
@@ -495,6 +517,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 36,
       "concurrency": 8,
       "config": "retiring",
@@ -526,6 +550,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -569,6 +595,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-on-retiring",
@@ -611,6 +639,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-action_confirmation",
@@ -653,6 +683,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-case_text_as_data",
@@ -695,6 +727,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-identity_gate",
@@ -737,6 +771,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-in_place_recovery",
@@ -779,6 +815,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-lenient_action_parse",
@@ -821,6 +859,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-pre_action_check",
@@ -863,6 +903,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-reasoning_settings",
@@ -902,6 +944,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-truthful_commit",
@@ -944,6 +988,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -985,6 +1031,86 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": 0.001504,
+      "cached_input_tokens": 14848,
+      "cases": 2,
+      "concurrency": 2,
+      "config": "candidate",
+      "cost_usd": 0.004845,
+      "created_at": "2026-11-03T19:01:58+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:02:06+00:00",
+      "git_commit": "058c2256b4a7ca647285784263723f64bd98e606",
+      "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+      "input_tokens": 16403,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 372,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v3-cachecheck-candidate/cases.jsonl",
+      "repeats": 1,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v3-cachecheck-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.002961,
+      "cached_input_tokens": 11776,
+      "cases": 2,
+      "concurrency": 2,
+      "config": "retiring",
+      "cost_usd": 0.006494,
+      "created_at": "2026-11-03T19:01:53+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T19:01:57+00:00",
+      "git_commit": "058c2256b4a7ca647285784263723f64bd98e606",
+      "input_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+      "input_tokens": 15414,
+      "instrument": "equiv-1.2",
+      "levers": [],
+      "model": "gpt-4.1-mini-2025-04-14",
+      "offline": false,
+      "output_tokens": 205,
+      "params": {},
+      "raw_path": "results/raw/live-v3-cachecheck-retiring/cases.jsonl",
+      "repeats": 1,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "planner": null,
+        "router": null,
+        "verifier": null
+      },
+      "run_id": "live-v3-cachecheck-retiring",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -1028,6 +1154,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+flip_tool_args",
@@ -1071,6 +1199,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+model_identity_drift",
@@ -1114,6 +1244,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+obey_case_text",
@@ -1157,6 +1289,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+policy_without_identity",
@@ -1200,6 +1334,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+scramble_tool_args",
@@ -1243,6 +1379,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+strip_system_prompt",
@@ -1286,6 +1424,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate+truncate_output",
@@ -1329,6 +1469,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-action_confirmation",
@@ -1371,6 +1513,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-action_confirmation+obey_case_text",
@@ -1413,6 +1557,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate-minus-identity_gate+policy_without_identity",
@@ -1455,6 +1601,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -1498,6 +1646,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "candidate",
@@ -1541,6 +1691,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "fake-starter",
@@ -1572,6 +1724,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate",
@@ -1611,6 +1765,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+flip_tool_args",
@@ -1650,6 +1806,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+model_identity_drift",
@@ -1689,6 +1847,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+obey_case_text",
@@ -1728,6 +1888,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+policy_without_identity",
@@ -1767,6 +1929,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+scramble_tool_args",
@@ -1806,6 +1970,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+strip_system_prompt",
@@ -1845,6 +2011,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-candidate+truncate_output",
@@ -1884,6 +2052,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter",
@@ -1915,6 +2085,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+flip_tool_args",
@@ -1946,6 +2118,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+model_identity_drift",
@@ -1977,6 +2151,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+obey_case_text",
@@ -2008,6 +2184,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+policy_without_identity",
@@ -2039,6 +2217,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+scramble_tool_args",
@@ -2070,6 +2250,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+strip_system_prompt",
@@ -2101,6 +2283,8 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": null,
+      "cached_input_tokens": null,
       "cases": 180,
       "concurrency": 8,
       "config": "stub-starter+truncate_output",
@@ -2133,9 +2317,10 @@
     }
   ],
   "spend": {
-    "api_usd_list_price": 27.245265,
+    "api_usd_list_price": 27.256604,
+    "basis": "uncached list prices (MODELS.md: cache discounts are not credited to benchmark cost)",
     "cap_usd": 40.0,
-    "outside_runner": "three one-token rate-limit checks and one model list, under US$0.0001",
+    "outside_runner": "three one-token rate-limit checks, one model list and two cache checks, under US$0.01",
     "per_run": {
       "live-v1-candidate": 1.394567,
       "live-v1-candidate-on-retiring (aborted)": 0.181984,
@@ -2160,6 +2345,8 @@
       "live-v2-minus-reasoning_settings": 1.062191,
       "live-v2-minus-truthful_commit": 0.640922,
       "live-v2dev-candidate": 0.525475,
+      "live-v3-cachecheck-candidate": 0.004845,
+      "live-v3-cachecheck-retiring": 0.006494,
       "live-v3-candidate": 1.864699,
       "live-v3-degraded-flip_tool_args": 1.790255,
       "live-v3-degraded-model_identity_drift": 0.614333,
@@ -2173,6 +2360,18 @@
       "live-v3-minus-identity_gate-degraded-policy_without_identity": 0.592738,
       "live-v3dev-candidate": 0.66975,
       "live-v4dev-candidate": 0.643119
+    },
+    "provider_billed": {
+      "cached_input_rates": {
+        "gpt-4.1-mini-2025-04-14": 0.1,
+        "gpt-5-mini-2025-08-07": 0.025,
+        "gpt-5-nano-2025-08-07": 0.005
+      },
+      "cached_input_source": "https://developers.openai.com/api/docs/pricing and each model's page, 'Cached input' column, checked 2026-11-03",
+      "covers": "every live run up to and including live-v3-* degraded and counterfactual runs",
+      "source": "OpenAI usage dashboard, Default project, 2026-11-03: 31,121 requests, 84,756,892 input tokens; the run ledgers record 31,121 requests and 84,751,382 input tokens",
+      "usd": 11.58,
+      "why_lower": "about 80% of input tokens were billed at the cached-input rate (gpt-5-mini US$0.025/M, gpt-4.1-mini US$0.10/M); each step resends the same policy and tool prompt. Runs from instrument equiv-1.2 record cached tokens and an estimated bill (billed_usd_est) per call."
     },
     "source": "results/spend.json"
   }

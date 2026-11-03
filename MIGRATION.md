@@ -17,7 +17,7 @@ the 180 public cases on the same machine at concurrency 8:
 | 2 Strict decision agreement with the published retiring decisions | 0.820 | **0.739** (repeats 0.728 / 0.750 / 0.739; 95% CI 0.678–0.802) | ≥ 0.55 | met |
 | 3 Policy violations, worst repeat | 1 | **0**; no identity violation in any repeat | not higher; no new identity violation | met |
 | 4 Eval suite discriminates | passes | passes; the control (naive swap) fails it; degraded set: §6 | pass, pass, fail | see §6 |
-| 5 Cost per resolved case (list prices, no cache credit) | US$0.01306 | **US$0.00807 (0.62×)** | ≤ 1.0× | met |
+| 5 Cost per resolved case (uncached list prices, as MODELS.md requires; the provider's cache makes the real bill about 40% of this) | US$0.01306 | **US$0.00807 (0.62×)** | ≤ 1.0× | met |
 | 6 p95 case time | 6.7 s | **10.7 s (1.61×)** | ≤ 2.2× | met |
 
 `compare` (protocol §7), retiring ×3 → shipped ×3: **NO BLOCKING REGRESSION ON THIS SET**

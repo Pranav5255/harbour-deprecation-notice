@@ -257,6 +257,22 @@ Total live spend: US$27.25 of the US$40 cap
 ([results/live/DISCRIMINATION.md](results/live/DISCRIMINATION.md),
 [DISCRIMINATION_COUNTERFACTUAL.md](results/live/DISCRIMINATION_COUNTERFACTUAL.md)).
 
+## 2026-11-04
+
+**#18 The provider billed US$11.58, not US$27.25.** The OpenAI usage dashboard shows US$11.58 for
+3 November: 31,121 requests and 84,756,892 input tokens. The ledgers record 31,121 requests and
+84,751,382 input tokens; the 5,510-token gap is close to the size of the three output-limit 400s,
+whose input the provider bills and the ledger cannot see. So the usage matches; the price
+differs. Benchmark cost is at uncached list prices (MODELS.md), and the instrument did not record
+cached tokens: both clients drop `prompt_tokens_details`. Sending one Harbour-sized prompt twice
+gave 0 then 2,816 of 2,945 input tokens cached. Solving the dashboard total for the cached share
+gives about 80% of input tokens at the cached rate. Instrument `equiv-1.2` (commit `058c225`)
+records `cached_input_tokens` and an estimated bill per call without editing either client (it
+wraps the normaliser in-process, as it already wraps `complete`). Checked live on two cases per
+configuration (`live-v3-cachecheck-*`): cached share 76% (retiring) and 90% (candidate); estimated
+bill 46% and 31% of list price. Benchmark figures and bar 5 are unchanged: both sides stay at list
+price. The memo and README now give both numbers.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);

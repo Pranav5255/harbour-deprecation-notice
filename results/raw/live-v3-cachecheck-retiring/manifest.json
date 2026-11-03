@@ -1,0 +1,68 @@
+{
+  "abort_reason": null,
+  "approved_models": [
+    "gpt-4.1-mini-2025-04-14"
+  ],
+  "case_ids": [
+    "c_0001",
+    "c_0136"
+  ],
+  "concurrency": 2,
+  "config": {
+    "agent": "starter",
+    "degrade": null,
+    "description": "The starter agent on the retiring snapshot. The reference.",
+    "levers": [],
+    "name": "retiring",
+    "params": {},
+    "provider": "openai",
+    "roles": {
+      "critic": null,
+      "fallback": null,
+      "generator": "gpt-4.1-mini-2025-04-14",
+      "planner": null,
+      "router": null,
+      "verifier": null
+    }
+  },
+  "created_at": "2026-11-03T19:01:53+00:00",
+  "elapsed_s": 4.6,
+  "endpoint": "https://api.openai.com/v1",
+  "finished_at": "2026-11-03T19:01:57+00:00",
+  "git": {
+    "commit": "058c2256b4a7ca647285784263723f64bd98e606",
+    "dirty": false
+  },
+  "inputs": {
+    "cases_sha256": "837d3421bcbc22c0c2becce3e645bd7196dbc8af8422abeeb6aac7c36f880ce9",
+    "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+    "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+  },
+  "instrument": "equiv-1.2",
+  "outputs_sha256": {
+    "audit_r1.sqlite": "586936222a1a3e1c227f61cc1aa2006e2887d3a874baa5170f9e4904036cb7f6",
+    "cases.jsonl": "b23e9ee892923e76bee19141f3aedc76e569b68c3fa40a13d477f9015bee0f28",
+    "decisions.jsonl": "a94b3a92ed76bd0b04ce5a714fa147373143310d369a5a8b022312f70dc69479",
+    "ledger.jsonl": "05a03ffb254ff0413c1b9f98524b845bf91fbf4585f6cf23f690eba7dae3b2db"
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "protocol_version": 2,
+  "python": "3.14.0",
+  "repeats": 1,
+  "run_id": "live-v3-cachecheck-retiring",
+  "spend_cap_usd": 40.0,
+  "status": "completed",
+  "totals": {
+    "billed_usd_est": 0.002961,
+    "cached_input_tokens": 11776,
+    "calls": 6,
+    "case_runs": 2,
+    "cost_usd": 0.006494,
+    "expected_case_runs": 2,
+    "failed_calls": 0,
+    "input_tokens": 15414,
+    "offline": false,
+    "output_tokens": 205,
+    "unpriced_calls": 0
+  }
+}

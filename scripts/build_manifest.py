@@ -99,6 +99,7 @@ def main() -> int:
             "degrade": m["config"].get("degrade"), "status": m["status"], "offline": totals.get("offline"),
             "repeats": m["repeats"], "cases": len(m["case_ids"]), "cost_usd": totals.get("cost_usd"),
             "input_tokens": totals.get("input_tokens"), "output_tokens": totals.get("output_tokens"),
+            "cached_input_tokens": totals.get("cached_input_tokens"), "billed_usd_est": totals.get("billed_usd_est"),
             "concurrency": m.get("concurrency"), "instrument": m.get("instrument"),
             "git_commit": (m.get("git") or {}).get("commit"), "input_sha256": m["inputs"]["cases_sha256"],
             "created_at": m["created_at"], "finished_at": m.get("finished_at"),
@@ -124,7 +125,19 @@ def main() -> int:
         "measurements": measurements, "runs": runs,
         "spend": {"api_usd_list_price": spend["spent_usd"] if spend else 0.0, "cap_usd": spend["cap_usd"] if spend else 40.0,
                   "per_run": spend["runs"] if spend else {}, "source": "results/spend.json",
-                  "outside_runner": "three one-token rate-limit checks and one model list, under US$0.0001"},
+                  "outside_runner": "three one-token rate-limit checks, one model list and two cache checks, "
+                                    "under US$0.01",
+                  "basis": "uncached list prices (MODELS.md: cache discounts are not credited to benchmark cost)",
+                  "provider_billed": {
+                      "usd": 11.58, "covers": "every live run up to and including live-v3-* degraded and counterfactual runs",
+                      "source": "OpenAI usage dashboard, Default project, 2026-11-03: 31,121 requests, 84,756,892 "
+                                "input tokens; the run ledgers record 31,121 requests and 84,751,382 input tokens",
+                      "why_lower": "about 80% of input tokens were billed at the cached-input rate (gpt-5-mini "
+                                   "US$0.025/M, gpt-4.1-mini US$0.10/M); each step resends the same policy and "
+                                   "tool prompt. Runs from instrument equiv-1.2 record cached tokens and an "
+                                   "estimated bill (billed_usd_est) per call.",
+                      "cached_input_rates": {m: r for m, r in prices.CACHED_INPUT.items()},
+                      "cached_input_source": prices.CACHED_INPUT_SOURCE}},
         "models": models, "provider": "OpenAI API, https://api.openai.com/v1 (development runs)",
         "hardware": "Apple silicon laptop (macOS 15.5, arm64); no GPU",
         "notes": "Offline runs (offline: true) use Harbour's canned replies or a scripted stand-in model; they test "

@@ -48,8 +48,11 @@ live-<tag>dev-candidate`) and log what you saw before paying for three. Then
 `python3 scripts/ablation_table.py --tag <tag> --base-tag <base>` and
 `python3 scripts/build_manifest.py`.
 
-Spend is recorded in `results/spend.json`. The cap (US$40 by default; `--cap-usd`) is checked
-before every call.
+Spend is recorded in `results/spend.json` at uncached list prices, the benchmark basis; the cap
+(US$40 by default; `--cap-usd`) is checked against it before every call, so it is conservative.
+The provider bills less, because repeated prompt prefixes are cached: each ledger row also has
+`cached_input_tokens` and `billed_usd_est`, and run manifests total them. Check the estimate
+against the provider's usage dashboard once per migration.
 
 ## 3. Decide
 

@@ -31,7 +31,13 @@ and only then did the agent change.
 | 6 p95 case time, same machine | 6.7 s | 10.7 s (1.61×) |
 
 Development measurements on the 180 public cases; the held-out 60 are not visible to us, and the
-changes were developed on the public cases (protocol deviation D-2). `results/manifest.json`
+changes were developed on the public cases (protocol deviation D-2).
+
+**Two spend figures.** The live runs of 3 November cost **US$27.25 at uncached list prices**, the
+benchmark basis the board requires (`results/spend.json`; two cache checks on 4 November add US$0.01). The provider actually billed **US$11.58** for the
+same 31,121 requests, because about 80% of input tokens were served from its prompt cache at a
+tenth (gpt-5-mini) or a quarter (gpt-4.1-mini) of the list rate. Bar 5 uses list prices on both
+sides. From instrument `equiv-1.2` each call also records its cached tokens and an estimated bill. `results/manifest.json`
 claims `decision_agreement: 0.7389` from `live-v3-candidate`.
 
 ## Running it

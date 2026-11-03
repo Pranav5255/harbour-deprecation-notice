@@ -34,7 +34,9 @@ behaves differently, case by case, and which side the policy supports
 
 ## What it costs and how long a case takes
 
-US$0.0081 per resolved case against US$0.0131 (list prices, no cache credit). Median case 6.2 s
+US$0.0081 per resolved case against US$0.0131 (list prices, no cache credit). The real bill is
+lower for both: the provider charges far less for the repeated policy prompt, and our whole
+measurement programme, 31,000 model calls, was billed US$11.58 against US$27.25 at list price. Median case 6.2 s
 against 4.0 s; p95 10.7 s against 6.7 s. Part of that is a deliberate extra check before any
 account change; without it a case is faster and cheaper, but the system takes five actions the
 policy forbids.

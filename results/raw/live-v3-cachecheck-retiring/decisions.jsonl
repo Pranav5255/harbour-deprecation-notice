@@ -1,0 +1,2 @@
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_017"}, "name": "waive_fee"}]}, "id": "c_0001", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "c_0136", "repeat": 1}
