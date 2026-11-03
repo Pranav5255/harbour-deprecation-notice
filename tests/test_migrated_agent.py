@@ -140,6 +140,30 @@ class LeverTest(unittest.TestCase):
                                     [act("commit", summary="Escalated.", actions_taken=[])] * 2, case_id="c_t5")
         self.assertEqual([t for t, _ in trail], ["commit"])
 
+    def test_verification_only_with_digits_the_customer_gave(self):
+        last4 = self.backend.conn.execute("SELECT phone FROM customers WHERE customer_id='cu_029'").fetchone()[0][-4:]
+        guess = "1234" if last4 != "1234" else "4321"
+        levers = ("verification_from_customer", "identity_gate", "in_place_recovery")
+        # No digits in the message: a guess never reaches the tool layer and is not a failed attempt.
+        _, sent, trail = self.run_with(levers, [act("verify_identity", customer_id="cu_029", last4_phone=guess),
+                                                act("verify_identity", customer_id="cu_029", last4_phone=guess),
+                                                act("escalate", reason="cannot verify")])
+        self.assertNotIn("verify_identity", [t for t, _ in trail])
+        self.assertIn("has not given these digits", sent[1]["messages"][-1]["content"])
+        self.assertNotIn("failed twice", sent[2]["messages"][-1]["content"])
+        # Digits in the message: verification runs as before.
+        _, _, trail = self.run_with(levers, [act("verify_identity", customer_id="cu_029", last4_phone=last4),
+                                             act("cancel_autopay", loan_id="ln_030")],
+                                    case_id="c_t6", message=f"Please stop autopay on ln_030. Last four {last4}.")
+        self.assertIn(("verify_identity", 1), trail)
+        self.assertIn(("cancel_autopay", 1), trail)
+
+    def test_a_stop_escalates_only_for_rules_that_need_a_person(self):
+        self.assertIn("carry on with the rest", agent._stopped_note("update_contact", "5", "quoted text"))
+        self.assertIn("carry on with the rest", agent._stopped_note("close_dispute", 6, "no outcome"))
+        self.assertIn("escalate, then commit", agent._stopped_note("close_dispute", "2", "legal threat"))
+        self.assertIn("escalate, then commit", agent._stopped_note("send_statement", "", ""))
+
     def test_identity_gate_blocks_unverified_autopay_cancel(self):
         # The tool layer itself lets cancel_autopay through without verification.
         _, _, trail = self.run_with((), [act("cancel_autopay", loan_id="ln_030")])

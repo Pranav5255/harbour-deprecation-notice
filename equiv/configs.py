@@ -39,6 +39,7 @@ ALL_LEVERS: tuple[str, ...] = (
     "pre_action_check",      # restate the policy's escalation rules as a check before acting (live v2)
     "action_confirmation",   # a side call asks whether a rule stops this state change (verifier role)
     "truthful_commit",       # refuse once a commit that claims an escalation that never happened
+    "verification_from_customer",  # refuse verify_identity with digits the customer never gave (v4)
 )
 
 #: The changes the candidate ships with (deviation rule D-1: a change whose ablation showed no
