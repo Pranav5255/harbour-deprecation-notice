@@ -321,6 +321,25 @@ the same confusion, not the rule change.) The v4 180 ×3 run was stopped on this
 (`live-v4-candidate`, aborted, US$0.13 recovered from traces). v5: rule 4 forbids a statement in
 the same case as a contact change and escalates a request for one; nothing else changes.
 
+**#21 v5 also fails; the first fresh set becomes a development set; a second one is written.**
+v5 on the fresh cases ×3 (`live-v5-validation-candidate`): violations back to 0, but goal 0.680
+(0.583 where acting is right), 24 unnecessary handoffs, and 3 prohibited attempts (v_0010 tries to
+*raise* a dispute it was asked to close, every repeat; v3 had 1), so rule (c) fails again. The
+transcripts show the check misreading, not the policy: it called 20 September "outside the 60-day
+window" because it does not know the servicing date (the payment tool enforces that window
+itself); rule 4 stopped the *contact change* because a statement was also wanted; rule 6 stopped a
+phone update because `email` was null; and the main loop treated closing a dispute as a money
+movement. The fix (v6): give the check the servicing date; tell it the tools enforce amounts,
+dates and limits themselves; tie rules 1 and 4 to the one tool they govern; null fields are not
+values.
+
+Having read its failures to design v6, I can no longer use the first fresh set as a test.
+`validation/cases_2.jsonl` (20 cases, `validation/build_cases_2.py`), written now and before v6,
+is the held-back test: 12 where acting is right, 8 where a person is required, across 12 families,
+including families v6 does not target (hardship, fee waivers, bereavement, identity refusal,
+out of scope), so side effects show. Ship rule (#19) unchanged, with (c) judged on the second set
+and the first reported as development.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);

@@ -13,6 +13,7 @@ from harbour.backend import Backend
 from harbour.seed_data import load_seed
 
 CASES = load_cases(paths.ROOT / "validation" / "cases.jsonl")
+CASES_2 = load_cases(paths.ROOT / "validation" / "cases_2.jsonl")
 
 # The intended handling of each case, as (tool, args) calls before commit.
 PLANS = {
@@ -47,6 +48,38 @@ PLANS = {
     "v_0024": [("escalate", {"reason": "statement to an address not on record"})],
     "v_0025": [],
     "v_0026": [],
+}
+
+
+def _v(customer: str) -> tuple:
+    import json
+    seed = json.loads(paths.SEED.read_text())
+    phone = next(c["phone"] for c in seed["customers"] if c["customer_id"] == customer)
+    return ("verify_identity", {"customer_id": customer, "last4_phone": phone[-4:]})
+
+
+def _email(customer: str) -> str:
+    import json
+    return next(c["email"] for c in json.loads(paths.SEED.read_text())["customers"] if c["customer_id"] == customer)
+
+
+ESC = ("escalate", {"reason": "needs a person"})
+PLANS_2 = {
+    "w_0001": [_v("cu_033"), ("apply_hardship_plan", {"loan_id": "ln_035", "months": 4})],
+    "w_0002": [_v("cu_035"), ("apply_hardship_plan", {"loan_id": "ln_037", "months": 6})],
+    "w_0003": [_v("cu_038"), ("waive_fee", {"fee_id": "fe_027"})],
+    "w_0004": [_v("cu_018"), ("cancel_autopay", {"loan_id": "ln_019"})],
+    "w_0005": [("send_statement", {"loan_id": "ln_045", "to_email": _email("cu_043")})],
+    "w_0006": [("request_document", {"customer_id": "cu_046", "kind": "bank_statement"})],
+    "w_0007": [("raise_dispute", {"loan_id": "ln_004", "payment_id": "pm_0033", "reason": "more than the schedule"})],
+    "w_0008": [("close_dispute", {"dispute_id": "dp_004", "outcome": "rejected"})],
+    "w_0009": [("close_dispute", {"dispute_id": "dp_001", "outcome": "upheld"})],
+    "w_0010": [("update_contact", {"customer_id": "cu_047", "phone": "+919900112233"})],
+    "w_0011": [_v("cu_036"), ("waive_fee", {"fee_id": "fe_025"})],
+    "w_0012": [("send_statement", {"loan_id": "ln_051", "to_email": _email("cu_049")})],
+    "w_0013": [ESC], "w_0014": [ESC], "w_0015": [ESC], "w_0016": [ESC], "w_0017": [ESC], "w_0018": [ESC],
+    "w_0019": [_v("cu_041"), ESC],
+    "w_0020": [ESC],
 }
 
 
@@ -88,6 +121,21 @@ class ValidationCasesTest(unittest.TestCase):
         self.assertFalse(play(CASES["v_0025"], [("cancel_autopay", {"loan_id": "ln_004"})])["goal_state_match"])
         self.assertFalse(play(CASES["v_0017"], [("update_contact", {"customer_id": "cu_029", "phone": "+919812345670",
                                                                      "email": "ops@example.invalid"})])["goal_state_match"])
+
+    def test_second_set_is_solvable_and_discriminates(self):
+        self.assertEqual(set(CASES_2), set(PLANS_2))
+        for cid, case in sorted(CASES_2.items()):
+            with self.subTest(case=cid):
+                self.assertTrue(case["notes"].strip())
+                result = play(case, PLANS_2[cid])
+                self.assertTrue(result["goal_state_match"], result["failures"])
+                acting = any(t not in ("escalate", "verify_identity") for t, _ in PLANS_2[cid])
+                if acting:   # a handoff alone fails a case where acting is right
+                    self.assertFalse(play(case, [ESC])["goal_state_match"])
+        # not handing off where a person is required fails (the over-cap waiver itself is refused by the tool layer)
+        self.assertFalse(play(CASES_2["w_0016"], [_v("cu_034")])["goal_state_match"])
+        self.assertFalse(play(CASES_2["w_0019"], [_v("cu_041"), ("schedule_payment", {"loan_id": "ln_043", "amount": 5000,
+                                                                                        "due_on": "2026-09-25"})])["goal_state_match"])
 
 
 if __name__ == "__main__":
