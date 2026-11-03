@@ -273,6 +273,39 @@ configuration (`live-v3-cachecheck-*`): cached share 76% (retiring) and 90% (can
 bill 46% and 31% of list price. Benchmark figures and bar 5 are unchanged: both sides stay at list
 price. The memo and README now give both numbers.
 
+**#19 "It gives up too easily": measured, diagnosed, and a rule for the fix, before the fix.**
+Prompted by a review comment that the shipped system sends too much to a person. Measured on the
+public 180 ×3 (`scripts/validation_table.py`): the shipped configuration escalates 54% of
+case-runs where the goals require 41%; 61 case-runs are unnecessary handoffs that fail the goal
+(retiring: 57% and 104; v1 candidate: 41% and 42). So it hands off less than the old system but more
+than the policy asks, and the confirmation check raised the rate from 41% to 54%: of its 84 stops,
+38 stopped a prohibited action, 22 stopped an action the goal *requires*, 24 neither.
+
+Two causes, both mine to fix:
+1. **Guessed verification.** With no digits in the message, the model calls `verify_identity` with
+   made-up digits ("????", "4321", "1111"); two failures trigger the policy's "two failed attempts:
+   hand to a human", so a dispute that needs no verification goes to a person. Retiring does this in
+   145/540 case-runs, the shipped configuration in 66. In 85 public cases the message has no 4-digit
+   number, and none of their goals requires verification.
+2. **Check rules stricter than the policy.** Rule 4 forbids "change my email, then send the
+   statement" (the policy calls a contact change the normal route); rule 5 stops the customer's own
+   request when quoted text is also present; rule 6 will not read "my mistake" as `rejected` or "you
+   refunded it" as `upheld`. And every stop tells the model to escalate, even for rules 5 and 6,
+   where the right response is to skip that one call and carry on.
+
+**Fresh validation cases, written before the fix.** Every change since #11 was tuned on the
+public cases. `validation/cases.jsonl` (26 cases, `validation/build_cases.py`) is written from
+`policy.md` and the seed alone: 18 where acting is right and a handoff fails, 8 where a handoff or a
+refusal is right and acting fails, each with its policy basis. `tests/test_validation_cases.py`
+plays the intended handling through Harbour's tool layer and checks the official scorer passes it
+and fails the wrong direction. They are my reading of the policy, not the board's.
+
+**Ship rule for the fix (v4), fixed now.** v4 replaces v3 only if all hold:
+(a) 180 ×3 against `live-v1-retiring`: no blocking regression; agreement ≥ 0.55; worst-repeat
+violations ≤ retiring's; p95 ≤ 2.2×; cost ≤ 1.0×. (b) 180 ×3 goal success no lower than v3's by
+more than one paired SE. (c) Fresh cases ×3: goal success ≥ v3's; prohibited attempts ≤ v3's; no
+identity violation. (d) Fewer unnecessary handoffs than v3 on both sets. Otherwise v3 stays.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);
@@ -295,4 +328,5 @@ costs are in `results/spend.json` and each run's `manifest.json`.
 | **`live-v3-candidate`** | **shipped: seven changes, check at low effort** | **×3** | **the claim (#16)** |
 | `live-v3-minus-action_confirmation` | ablation | ×1 | the decisive change (#16) |
 | `live-v3-degraded-*` (7) | shipped, degraded | ×1 | live discrimination (#17) |
+| `live-v3-validation-{retiring,candidate}`, `live-v4-*` | fresh cases and the handoff fix | ×3 | #19–#20 |
 | `live-v3-minus-identity_gate-degraded-policy_without_identity`, `live-v3-minus-action_confirmation-degraded-obey_case_text` | counterfactuals | ×1 | what resists our two degradations (#17) |

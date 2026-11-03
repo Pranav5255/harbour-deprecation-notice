@@ -204,8 +204,8 @@ def _write_audit_db(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def select_cases(limit: Optional[int] = None, ids: Optional[list[str]] = None,
-                 families: Optional[list[str]] = None) -> list[dict[str, Any]]:
-    cases = list(load_cases().values())
+                 families: Optional[list[str]] = None, cases_file: Optional[Path] = None) -> list[dict[str, Any]]:
+    cases = list(load_cases(cases_file).values())
     if ids:
         wanted = set(ids)
         cases = [c for c in cases if c["case_id"] in wanted]
@@ -229,7 +229,7 @@ def select_cases(limit: Optional[int] = None, ids: Optional[list[str]] = None,
 
 def run(cfg: configs.Config, *, cases: list[dict[str, Any]], repeats: int = 1, concurrency: int = 8,
         run_id: Optional[str] = None, cap_usd: float = DEFAULT_CAP_USD, out_root: Path = paths.RUNS,
-        quiet: bool = False) -> Path:
+        quiet: bool = False, cases_file: Optional[Path] = None) -> Path:
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = run_id or f"{stamp}-{cfg.name}"
     run_dir = out_root / run_id
@@ -251,7 +251,8 @@ def run(cfg: configs.Config, *, cases: list[dict[str, Any]], repeats: int = 1, c
         "config": cfg.to_json(), "approved_models": sorted(cfg.approved_models()),
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "git": _git(), "python": sys.version.split()[0], "platform": platform.platform(),
-        "inputs": {"cases_sha256": sha256_file(paths.CASES), "seed_sha256": sha256_file(paths.SEED),
+        "inputs": {"cases_file": str((cases_file or paths.CASES).resolve().relative_to(paths.ROOT)),
+                   "cases_sha256": sha256_file(cases_file or paths.CASES), "seed_sha256": sha256_file(paths.SEED),
                    "reference_sha256": sha256_file(paths.RETIRING_DECISIONS)},
         "case_ids": [c["case_id"] for c in cases], "repeats": repeats, "concurrency": concurrency,
         "endpoint": (os.environ.get("LLM_BASE_URL") or "https://api.openai.com/v1") if cfg.provider == "openai" else cfg.provider,
@@ -327,11 +328,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, help="stratified subset of N cases")
     ap.add_argument("--case", action="append", dest="ids", help="run only this case (repeatable)")
     ap.add_argument("--family", action="append", dest="families")
+    ap.add_argument("--cases-file", type=Path, help="another case file in the same format (e.g. validation/cases.jsonl)")
     ap.add_argument("--run-id")
     ap.add_argument("--cap-usd", type=float, default=DEFAULT_CAP_USD)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     cfg = configs.get(a.config, degrade=a.degrade, model=a.model, effort=a.effort)
-    run(cfg, cases=select_cases(a.limit, a.ids, a.families), repeats=a.repeats, concurrency=a.concurrency,
-        run_id=a.run_id, cap_usd=a.cap_usd, quiet=a.quiet)
+    run(cfg, cases=select_cases(a.limit, a.ids, a.families, a.cases_file), repeats=a.repeats,
+        concurrency=a.concurrency, run_id=a.run_id, cap_usd=a.cap_usd, quiet=a.quiet, cases_file=a.cases_file)
     return 0
