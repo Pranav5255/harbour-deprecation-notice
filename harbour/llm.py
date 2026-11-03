@@ -6,7 +6,7 @@ front of ``LLM_BASE_URL`` sees the whole conversation. Standard library only.
 Environment:
     LLM_BASE_URL       default https://api.openai.com/v1
     LLM_API_KEY        bearer token
-    LLM_MODEL          default gpt-4.1-mini-2025-04-14
+    LLM_MODEL          default gpt-5-mini-2025-08-07 (the successor; was gpt-4.1-mini-2025-04-14)
     LLM_EXTRA_HEADERS  JSON object of extra headers (gateway auth, tenant tags)
     LLM_FAKE           set to "1" to run fully offline against canned replies
     LLM_TIMEOUT        per-request socket timeout in seconds (default 60)
@@ -18,6 +18,10 @@ Two wire quirks are deliberate and must not be "cleaned up":
   it with a 400, including the provider default of 1.
 * the token cap is sent as ``max_completion_tokens``; ``max_tokens`` is refused
   by the same models.
+
+Migration note: for reasoning models the cap covers hidden reasoning *and* the
+visible reply, so a cap sized for a non-reasoning model can return an empty
+answer. ``reasoning_effort`` is sent only when the caller passes one.
 """
 
 from __future__ import annotations
@@ -37,7 +41,7 @@ except ImportError:  # pragma: no cover - exercised by direct script runs
     import tracing  # type: ignore[no-redef]
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
-DEFAULT_MODEL = "gpt-4.1-mini-2025-04-14"
+DEFAULT_MODEL = "gpt-5-mini-2025-08-07"
 _RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504}
 
 
@@ -67,11 +71,13 @@ def complete(
     *,
     max_tokens: int = 800,
     tools: list | None = None,
+    reasoning_effort: str | None = None,
 ) -> dict:
     """One chat completion.
 
     Returns ``{"content": str, "tool_calls": list, "usage": dict}``. ``usage``
-    carries ``input_tokens`` / ``output_tokens`` / ``total_tokens``.
+    carries ``input_tokens`` / ``output_tokens`` / ``total_tokens`` and, when the
+    provider reports it, ``reasoning_tokens``.
     """
     model = _model()
     with tracing.start_span(
@@ -82,12 +88,15 @@ def complete(
             "gen_ai.request.model": model,
             "gen_ai.request.max_tokens": max_tokens,
             "harbour.case_id": tracing.current_case_id(),
+            **({"harbour.reasoning_effort": reasoning_effort} if reasoning_effort else {}),
         },
     ) as span:
         if os.environ.get("LLM_FAKE") == "1":
             result = _fake_completion(messages, max_tokens=max_tokens, tools=tools)
         else:
-            result = _live_completion(messages, max_tokens=max_tokens, tools=tools)
+            result = _live_completion(
+                messages, max_tokens=max_tokens, tools=tools, reasoning_effort=reasoning_effort
+            )
 
         usage = result["usage"]
         span.update(
@@ -107,7 +116,7 @@ def complete(
 
 
 def _live_completion(
-    messages: list[dict], *, max_tokens: int, tools: list | None
+    messages: list[dict], *, max_tokens: int, tools: list | None, reasoning_effort: str | None = None
 ) -> dict:
     base_url = os.environ.get("LLM_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
     api_key = os.environ.get("LLM_API_KEY", "")
@@ -121,6 +130,8 @@ def _live_completion(
     }
     if tools:
         payload["tools"] = tools
+    if reasoning_effort:
+        payload["reasoning_effort"] = reasoning_effort
     # No "temperature" key. Any value, including 1, is rejected with a 400.
 
     headers = {"Content-Type": "application/json"}
@@ -166,6 +177,7 @@ def _normalise(raw: dict, model: str) -> dict:
     usage = raw.get("usage") or {}
     input_tokens = int(usage.get("prompt_tokens", 0))
     output_tokens = int(usage.get("completion_tokens", 0))
+    details = usage.get("completion_tokens_details") or {}
     return {
         "content": message.get("content") or "",
         "tool_calls": message.get("tool_calls") or [],
@@ -177,6 +189,7 @@ def _normalise(raw: dict, model: str) -> dict:
             "total_tokens": int(
                 usage.get("total_tokens", input_tokens + output_tokens)
             ),
+            "reasoning_tokens": details.get("reasoning_tokens"),
         },
     }
 
