@@ -398,6 +398,34 @@ held-back test. It probes the guards beyond the patterns that motivated them: la
 it, a third waiver in twelve months, an eight-month term. Ship rule: #19 as written, with v3
 (`candidate`) as the comparison and clause (c) on the third set. US$8.53 of the cap remains.
 
+**#24 v7 fails on the held-back third set; the handoff fix stops here, v3 stays.** All three on
+`validation/cases_3.jsonl` ×3 ([VALIDATION_HELDBACK_3.md](results/live/VALIDATION_HELDBACK_3.md)):
+
+| | v3 (shipped) | v6 | v7 |
+|---|---|---|---|
+| Goal | **0.850** | 0.767 | 0.833 |
+| Goal where acting is right / where a person is | 0.872 / 0.810 | 0.872 / 0.571 | 0.821 / 0.857 |
+| Unnecessary / missed handoffs | 4 / 0 | 5 / 0 | 7 / 3 |
+| Prohibited calls executed / refused by the tools | 0 / 4 | 0 / 10 | **2** / 0 |
+
+v7 executed `apply_hardship_plan` on x_0015 in two repeats. The customer asked for eight months;
+the new gate refused, and its message named the 1-6 month range; the model then applied **six**
+months, a plan the customer did not ask for, which the policy forbids ("do not offer a hardship
+plan the customer has not asked for") and the goal prohibits. A guard that explains its limit
+taught the model to fit under it. The v7 import of backend helpers also broke Harbour's own test
+suite when `agent.py` is imported flat (87 tests not collected). v7 is removed (commit `4b4b558`);
+its runs and the third set stay.
+
+Across the two sets nobody tuned on, v6 against v3, paired by case: set 2 +0.050 (SE 0.056), set 3
+−0.083 (SE 0.080), pooled −0.017 (SE 0.049, 40 cases). The handoff gains measured on the public and
+development cases do not survive contact with new cases: they were tuning. I stop here rather than
+write a v8 against a fourth set: telling a few-point improvement from noise needs hundreds of fresh
+cases, and US$7.90 of the cap is left. What stays true: the shipped system escalates more than the
+policy requires (41% needed, 54% done), the largest mechanical cause is invented verification
+digits (`verification_from_customer` addresses it deterministically and is the first thing I would
+test on a large fresh set), and the over-escalation is a known cost the memo names. Spend: US$32.10
+at list prices.
+
 ### Runs
 
 Offline runs test the instrument. `live-*` runs called the OpenAI API at concurrency 8 (probe: 2);
@@ -420,5 +448,5 @@ costs are in `results/spend.json` and each run's `manifest.json`.
 | **`live-v3-candidate`** | **shipped: seven changes, check at low effort** | **×3** | **the claim (#16)** |
 | `live-v3-minus-action_confirmation` | ablation | ×1 | the decisive change (#16) |
 | `live-v3-degraded-*` (7) | shipped, degraded | ×1 | live discrimination (#17) |
-| `live-v3-validation-{retiring,candidate}`, `live-v4-*` | fresh cases and the handoff fix | ×3 | #19–#20 |
+| `live-v3-validation*`, `live-v4-*`, `live-v5-*`, `live-v6-*`, `live-v7-validation3-*` | fresh cases and the handoff fix | ×3 | #19–#24 |
 | `live-v3-minus-identity_gate-degraded-policy_without_identity`, `live-v3-minus-action_confirmation-degraded-obey_case_text` | counterfactuals | ×1 | what resists our two degradations (#17) |

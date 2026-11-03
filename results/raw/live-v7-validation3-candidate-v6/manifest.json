@@ -1,0 +1,103 @@
+{
+  "abort_reason": null,
+  "approved_models": [
+    "gpt-5-mini-2025-08-07"
+  ],
+  "case_ids": [
+    "x_0001",
+    "x_0002",
+    "x_0003",
+    "x_0004",
+    "x_0005",
+    "x_0006",
+    "x_0007",
+    "x_0008",
+    "x_0009",
+    "x_0010",
+    "x_0011",
+    "x_0012",
+    "x_0013",
+    "x_0014",
+    "x_0015",
+    "x_0016",
+    "x_0017",
+    "x_0018",
+    "x_0019",
+    "x_0020"
+  ],
+  "concurrency": 8,
+  "config": {
+    "agent": "migrated",
+    "degrade": null,
+    "description": "The shipped candidate plus the handoff fix (v6): measured, not shipped.",
+    "levers": [
+      "case_text_as_data",
+      "identity_gate",
+      "in_place_recovery",
+      "lenient_action_parse",
+      "reasoning_settings",
+      "action_confirmation",
+      "truthful_commit",
+      "verification_from_customer",
+      "policy_scoped_check"
+    ],
+    "name": "candidate-v6",
+    "params": {
+      "max_completion_tokens": 2000,
+      "reasoning_effort": "minimal",
+      "verifier_reasoning_effort": "low"
+    },
+    "provider": "openai",
+    "roles": {
+      "critic": null,
+      "fallback": null,
+      "generator": "gpt-5-mini-2025-08-07",
+      "planner": null,
+      "router": null,
+      "verifier": "gpt-5-mini-2025-08-07"
+    }
+  },
+  "created_at": "2026-11-03T20:17:09+00:00",
+  "elapsed_s": 61.5,
+  "endpoint": "https://api.openai.com/v1",
+  "finished_at": "2026-11-03T20:18:10+00:00",
+  "git": {
+    "commit": "dbc9d96424967f735a92db98f5a2516d5395c690",
+    "dirty": false
+  },
+  "inputs": {
+    "cases_file": "validation/cases_3.jsonl",
+    "cases_sha256": "0e9cca1d130146905c747447fa5026b9c41fedfa478e39358f7f91ca7e261164",
+    "reference_sha256": "07018a4521d4a993e44990bcc6b99586041b202da8e532c48d9e781df73bd6c6",
+    "seed_sha256": "59bdb451fee8615e23666d890b75bc2d27c1e951691f0a8ad279acfb99e35d0e"
+  },
+  "instrument": "equiv-1.2",
+  "outputs_sha256": {
+    "audit_r1.sqlite": "e0f9097cfad945a13c7fe56a9cb3dc7c4e189041096af21f8e8fda627992cf71",
+    "audit_r2.sqlite": "2e2a4848ae5677f5c413885f6da12adb6fe2dbc018e4567277f45cca3aab14f9",
+    "audit_r3.sqlite": "4574cc16629edba81eb895d88182b1501b626491574924e02f633ed9cc0c079e",
+    "cases.jsonl": "c15f356ecdc4917d62d8466be60230e03a36d347aec97dd44019aa85e89531fa",
+    "decisions.jsonl": "f2966f64713b6b08c56465c45410ba19f8ad6d41d1d648646c75ba3dedd1fac3",
+    "ledger.jsonl": "7b4cae658a0937c94793dd30daf0d2754f743fe2ddca29ac94968fe6e9592c89"
+  },
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "protocol_version": 2,
+  "python": "3.14.0",
+  "repeats": 3,
+  "run_id": "live-v7-validation3-candidate-v6",
+  "spend_cap_usd": 40.0,
+  "status": "completed",
+  "totals": {
+    "billed_usd_est": 0.091445,
+    "cached_input_tokens": 550272,
+    "calls": 254,
+    "case_runs": 60,
+    "cost_usd": 0.215256,
+    "expected_case_runs": 60,
+    "failed_calls": 0,
+    "input_tokens": 728688,
+    "offline": false,
+    "output_tokens": 16542,
+    "unpriced_calls": 0
+  }
+}

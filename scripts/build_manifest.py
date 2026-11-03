@@ -29,7 +29,8 @@ RAW, CMP = ROOT / "results" / "raw", ROOT / "results" / "compare"
 #: Measured alternatives that did not ship are listed under `alternatives`, never claimed.
 SHIPPED_TAG = "v3"
 ALTERNATIVES = {"v6": "the handoff fix (config candidate-v6): measured, failed one clause of its ship rule "
-                      "(EXPERIMENT_LOG #22); runs live-v6-* were made at commit 24f16e9, where `candidate` was v6"}
+                      "(EXPERIMENT_LOG #22) and was no better than v3 on 40 held-back fresh cases (#24); "
+                      "runs live-v6-* were made at commit 24f16e9, where `candidate` was v6"}
 
 
 def _rel(p: Path) -> str:
@@ -130,8 +131,8 @@ def main() -> int:
     for alt, note in ALTERNATIVES.items():
         if alt != tag and (CMP / f"reference__vs__live-{alt}-candidate" / "compare.json").exists():
             alternatives[alt] = {"note": note, "measurements": _measurements(alt),
-                                 "fresh_validation": ["results/live/VALIDATION_HELDBACK.md", "results/live/VALIDATION_DEV.md",
-                                                      "results/live/HANDOFFS_PUBLIC.md"]}
+                                 "fresh_validation": ["results/live/VALIDATION_HELDBACK.md", "results/live/VALIDATION_HELDBACK_3.md",
+                                                      "results/live/VALIDATION_DEV.md", "results/live/HANDOFFS_PUBLIC.md"]}
     write_json(ROOT / "results" / "manifest.json", {
         "claimed": claimed, "claim_tag": tag, "instrument": INSTRUMENT_VERSION,
         "measurements": measurements, "alternatives": alternatives, "runs": runs,
@@ -142,9 +143,9 @@ def main() -> int:
                   "basis": "uncached list prices (MODELS.md: cache discounts are not credited to benchmark cost)",
                   "provider_billed": {
                       "usd": 11.58, "covers": "every live run of 2026-11-03 (up to the live-v3-* degraded and counterfactual runs)",
-                      "later_runs_estimated_usd": 1.72,
+                      "later_runs_estimated_usd": 1.97,
                       "later_runs_note": "runs of 2026-11-04 (instrument equiv-1.2) record billed_usd_est per call; their sum, "
-                                         "plus the aborted live-v4-candidate at its list-price share, is about US$1.72",
+                                         "plus the aborted live-v4-candidate at its list-price share, is about US$1.97",
                       "source": "OpenAI usage dashboard, Default project, 2026-11-03: 31,121 requests, 84,756,892 "
                                 "input tokens; the run ledgers record 31,121 requests and 84,751,382 input tokens",
                       "why_lower": "about 80% of input tokens were billed at the cached-input rate (gpt-5-mini "

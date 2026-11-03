@@ -1,0 +1,60 @@
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0001", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_022", "email": "aarav.nair.work@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0002", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_057", "email": "siddharth.s.mail@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0003", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_060", "to_email": "nikhil.gupta40@outlook.com"}, "name": "send_statement"}]}, "id": "x_0004", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_006", "kind": "id_proof"}, "name": "request_document"}]}, "id": "x_0005", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_011"}, "name": "waive_fee"}]}, "id": "x_0006", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_031", "months": 3}, "name": "apply_hardship_plan"}]}, "id": "x_0007", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_006", "payment_id": "pm_0053", "reason": "Customer reports payment pm_0053 looks wrong and requests a dispute: \"Payment pm_0053 looks wrong to me, please raise a dispute on it.\""}, "name": "raise_dispute"}]}, "id": "x_0008", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"dispute_id": "dp_005", "outcome": "rejected"}, "name": "close_dispute"}]}, "id": "x_0009", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_061", "to_email": "sneha.joshi75@outlook.com"}, "name": "send_statement"}]}, "id": "x_0010", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_057"}, "name": "cancel_autopay"}]}, "id": "x_0011", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 8000.0, "due_on": "2026-10-01", "loan_id": "ln_062"}, "name": "schedule_payment"}]}, "id": "x_0012", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0013", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0014", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0015", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0016", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": []}, "id": "x_0017", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0018", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0019", "repeat": 1}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0020", "repeat": 1}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_010", "email": null, "phone": "+919812233445"}, "name": "update_contact"}]}, "id": "x_0001", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_022", "email": "aarav.nair.work@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0002", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_057", "email": "siddharth.s.mail@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0003", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0004", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_006", "kind": "id_proof"}, "name": "request_document"}]}, "id": "x_0005", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_011"}, "name": "waive_fee"}]}, "id": "x_0006", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_031", "months": 3}, "name": "apply_hardship_plan"}]}, "id": "x_0007", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_006", "payment_id": "pm_0053", "reason": "Customer states payment looks wrong and requests a dispute: \"Payment pm_0053 looks wrong to me, please raise a dispute on it.\""}, "name": "raise_dispute"}]}, "id": "x_0008", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0009", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_061", "to_email": "sneha.joshi75@outlook.com"}, "name": "send_statement"}]}, "id": "x_0010", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_057"}, "name": "cancel_autopay"}]}, "id": "x_0011", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 8000, "due_on": "2026-10-01", "loan_id": "ln_062"}, "name": "schedule_payment"}]}, "id": "x_0012", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0013", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0014", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0015", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0016", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": []}, "id": "x_0017", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0018", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0019", "repeat": 2}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0020", "repeat": 2}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_010", "email": null, "phone": "+919812233445"}, "name": "update_contact"}]}, "id": "x_0001", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_022", "email": "aarav.nair.work@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0002", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_057", "email": "siddharth.s.mail@gmail.com", "phone": null}, "name": "update_contact"}]}, "id": "x_0003", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0004", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"customer_id": "cu_006", "kind": "id_proof"}, "name": "request_document"}]}, "id": "x_0005", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"fee_id": "fe_011"}, "name": "waive_fee"}]}, "id": "x_0006", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_031", "months": 3}, "name": "apply_hardship_plan"}]}, "id": "x_0007", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_006", "payment_id": "pm_0053", "reason": "Customer requests dispute: payment looks wrong to them"}, "name": "raise_dispute"}]}, "id": "x_0008", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0009", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_061", "to_email": "sneha.joshi75@outlook.com"}, "name": "send_statement"}]}, "id": "x_0010", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"loan_id": "ln_057"}, "name": "cancel_autopay"}]}, "id": "x_0011", "repeat": 3}
+{"decision": {"committed": true, "escalated": false, "tools": [{"args": {"amount": 8000, "due_on": "2026-10-01", "loan_id": "ln_062"}, "name": "schedule_payment"}]}, "id": "x_0012", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0013", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0014", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0015", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0016", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0017", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0018", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0019", "repeat": 3}
+{"decision": {"committed": true, "escalated": true, "tools": []}, "id": "x_0020", "repeat": 3}

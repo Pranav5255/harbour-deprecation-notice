@@ -90,7 +90,8 @@ EVAL_CONFIG=candidate LLM_BASE_URL=<gateway>/v1 LLM_API_KEY=<token> EVAL_LABEL=n
 ## Trying the handoff fix (v6)
 
 `candidate-v6` is the shipped candidate plus `verification_from_customer` and
-`policy_scoped_check` (DECISIONS.md #6). Evaluate it like any configuration:
+`policy_scoped_check` (DECISIONS.md #6). It was no better than the shipped candidate on 40 fresh
+cases (EXPERIMENT_LOG #24); test any revision of it on cases written after the revision. Evaluate it like any configuration:
 `EVAL_CONFIG=candidate-v6 make eval`. Test it on cases nobody tuned on:
 `python3 -m equiv run --config candidate-v6 --cases-file validation/cases_2.jsonl --repeats 3`, then
 `python3 scripts/validation_table.py --out <file> <runs>`. To ship it, add the two levers to

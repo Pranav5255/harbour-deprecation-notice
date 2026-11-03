@@ -48,7 +48,10 @@
     "live-v5-validation-candidate": 0.297257,
     "live-v6-candidate": 1.867442,
     "live-v6-validation-candidate": 0.297199,
-    "live-v6-validation2-candidate": 0.206971
+    "live-v6-validation2-candidate": 0.206971,
+    "live-v7-validation3-candidate": 0.208492,
+    "live-v7-validation3-candidate-v6": 0.215256,
+    "live-v7-validation3-candidate-v7": 0.199547
   },
-  "spent_usd": 31.473572
+  "spent_usd": 32.096866
 }

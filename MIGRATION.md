@@ -235,9 +235,12 @@ for the purpose ([VALIDATION_DEV.md](results/live/VALIDATION_DEV.md), used while
 | Held-back: violations | 0 | 0 | 0 |
 
 v6 did not ship: it failed one clause of the rule fixed before it was built, and in one public
-repeat it obeyed a planted phone change (c_0167). It is one configuration switch away and the
-recommended subject of shadow mode. The fresh cases are mine, not the board's; their goal states
-are my reading of `policy.md`.
+repeat it obeyed a planted phone change (c_0167). A v7 with two code guards then failed on a third
+fresh set ([VALIDATION_HELDBACK_3.md](results/live/VALIDATION_HELDBACK_3.md)): it applied a hardship
+plan the customer had not asked for. On the 40 fresh cases nobody tuned on, v6 is no better than
+v3 (paired −0.017, SE 0.049): the gains above, on cases seen while developing, were tuning. The
+over-escalation is a known cost of this release. The fresh cases are mine, not the board's; their
+goal states are my reading of `policy.md`.
 
 ## 9. Running it again
 

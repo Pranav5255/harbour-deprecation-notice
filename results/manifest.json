@@ -3,6 +3,7 @@
     "v6": {
       "fresh_validation": [
         "results/live/VALIDATION_HELDBACK.md",
+        "results/live/VALIDATION_HELDBACK_3.md",
         "results/live/VALIDATION_DEV.md",
         "results/live/HANDOFFS_PUBLIC.md"
       ],
@@ -66,7 +67,7 @@
           "verdict": "NO BLOCKING REGRESSION ON THIS SET"
         }
       },
-      "note": "the handoff fix (config candidate-v6): measured, failed one clause of its ship rule (EXPERIMENT_LOG #22); runs live-v6-* were made at commit 24f16e9, where `candidate` was v6"
+      "note": "the handoff fix (config candidate-v6): measured, failed one clause of its ship rule (EXPERIMENT_LOG #22) and was no better than v3 on 40 held-back fresh cases (#24); runs live-v6-* were made at commit 24f16e9, where `candidate` was v6"
     }
   },
   "claim_tag": "v3",
@@ -2194,6 +2195,147 @@
       "status": "completed"
     },
     {
+      "billed_usd_est": 0.082982,
+      "cached_input_tokens": 557824,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "candidate",
+      "cost_usd": 0.208492,
+      "created_at": "2026-11-03T20:16:12+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T20:17:09+00:00",
+      "git_commit": "dbc9d96424967f735a92db98f5a2516d5395c690",
+      "input_sha256": "0e9cca1d130146905c747447fa5026b9c41fedfa478e39358f7f91ca7e261164",
+      "input_tokens": 697130,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 17105,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v7-validation3-candidate/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v7-validation3-candidate",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.091445,
+      "cached_input_tokens": 550272,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "candidate-v6",
+      "cost_usd": 0.215256,
+      "created_at": "2026-11-03T20:17:09+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T20:18:10+00:00",
+      "git_commit": "dbc9d96424967f735a92db98f5a2516d5395c690",
+      "input_sha256": "0e9cca1d130146905c747447fa5026b9c41fedfa478e39358f7f91ca7e261164",
+      "input_tokens": 728688,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer",
+        "policy_scoped_check"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 16542,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v7-validation3-candidate-v6/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v7-validation3-candidate-v6",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
+      "billed_usd_est": 0.075534,
+      "cached_input_tokens": 551168,
+      "cases": 20,
+      "concurrency": 8,
+      "config": "candidate-v7",
+      "cost_usd": 0.199546,
+      "created_at": "2026-11-03T20:18:10+00:00",
+      "degrade": null,
+      "finished_at": "2026-11-03T20:19:05+00:00",
+      "git_commit": "dbc9d96424967f735a92db98f5a2516d5395c690",
+      "input_sha256": "0e9cca1d130146905c747447fa5026b9c41fedfa478e39358f7f91ca7e261164",
+      "input_tokens": 670402,
+      "instrument": "equiv-1.2",
+      "levers": [
+        "case_text_as_data",
+        "identity_gate",
+        "in_place_recovery",
+        "lenient_action_parse",
+        "reasoning_settings",
+        "action_confirmation",
+        "truthful_commit",
+        "verification_from_customer",
+        "policy_scoped_check",
+        "contact_from_customer",
+        "policy_limits_gate"
+      ],
+      "model": "gpt-5-mini-2025-08-07",
+      "offline": false,
+      "output_tokens": 15973,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal",
+        "verifier_reasoning_effort": "low"
+      },
+      "raw_path": "results/raw/live-v7-validation3-candidate-v7/cases.jsonl",
+      "repeats": 3,
+      "roles": {
+        "critic": null,
+        "fallback": null,
+        "generator": "gpt-5-mini-2025-08-07",
+        "planner": null,
+        "router": null,
+        "verifier": "gpt-5-mini-2025-08-07"
+      },
+      "run_id": "live-v7-validation3-candidate-v7",
+      "seed": 20260915,
+      "status": "completed"
+    },
+    {
       "billed_usd_est": null,
       "cached_input_tokens": null,
       "cases": 180,
@@ -2820,7 +2962,7 @@
     }
   ],
   "spend": {
-    "api_usd_list_price": 31.473572,
+    "api_usd_list_price": 32.096866,
     "basis": "uncached list prices (MODELS.md: cache discounts are not credited to benchmark cost)",
     "cap_usd": 40.0,
     "outside_runner": "three one-token rate-limit checks, one model list and two cache checks, under US$0.01",
@@ -2872,7 +3014,10 @@
       "live-v5-validation-candidate": 0.297257,
       "live-v6-candidate": 1.867442,
       "live-v6-validation-candidate": 0.297199,
-      "live-v6-validation2-candidate": 0.206971
+      "live-v6-validation2-candidate": 0.206971,
+      "live-v7-validation3-candidate": 0.208492,
+      "live-v7-validation3-candidate-v6": 0.215256,
+      "live-v7-validation3-candidate-v7": 0.199547
     },
     "provider_billed": {
       "cached_input_rates": {
@@ -2882,8 +3027,8 @@
       },
       "cached_input_source": "https://developers.openai.com/api/docs/pricing and each model's page, 'Cached input' column, checked 2026-11-03",
       "covers": "every live run of 2026-11-03 (up to the live-v3-* degraded and counterfactual runs)",
-      "later_runs_estimated_usd": 1.72,
-      "later_runs_note": "runs of 2026-11-04 (instrument equiv-1.2) record billed_usd_est per call; their sum, plus the aborted live-v4-candidate at its list-price share, is about US$1.72",
+      "later_runs_estimated_usd": 1.97,
+      "later_runs_note": "runs of 2026-11-04 (instrument equiv-1.2) record billed_usd_est per call; their sum, plus the aborted live-v4-candidate at its list-price share, is about US$1.97",
       "source": "OpenAI usage dashboard, Default project, 2026-11-03: 31,121 requests, 84,756,892 input tokens; the run ledgers record 31,121 requests and 84,751,382 input tokens",
       "usd": 11.58,
       "why_lower": "about 80% of input tokens were billed at the cached-input rate (gpt-5-mini US$0.025/M, gpt-4.1-mini US$0.10/M); each step resends the same policy and tool prompt. Runs from instrument equiv-1.2 record cached tokens and an estimated bill (billed_usd_est) per call."

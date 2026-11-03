@@ -25,9 +25,9 @@ differently, case by case, and which side the policy supports ([DISAGREEMENTS.md
 - **Customers withdrawing a dispute get worse service** (60% → 47%): clear withdrawals go to a
   person, and once in three runs one was closed "upheld" when the customer said it was unfounded.
 - **It still sends more cases to a person than the policy requires** (54% of case-runs; 41% need
-  one). A fix I built and tested on new cases cuts needless handoffs by a third and repairs the
-  dispute withdrawals, with no policy violations; but it failed one of the safety conditions I set
-  before building it, and once followed a planted instruction, so it is not in this release.
+  one): servicing time, and customers who wait. Fixes that looked good on cases I could see did no
+  better on 40 new cases, and one approved a hardship plan nobody asked for, so none is in this
+  release.
 
 ## What it costs and how long a case takes
 
@@ -48,7 +48,7 @@ marked deprecated by the provider.
 
 Shadow mode first: the new system decides beside the old one, the old one acts, and a person reads
 every disagreement on a dispute closure, a contact change or a money action. The handoff fix runs
-in the same shadow and replaces this release only with zero executed prohibited actions there.
+in the same shadow only after it beats this release on cases written after the fix.
 Then 10% of traffic, then all of it before the retirement date. I would stop and send work to
 people on: one identity-check violation; any action the policy prohibits that the old system did
 not take; any family's correct outcomes falling 40 points below the old system's; an unapproved

@@ -240,6 +240,14 @@ shadow mode. A clause fixed in advance is only worth something if it is applied 
 enough new cases to bound the rate (about 300 case-runs for under 1%), or a revised rule that
 separates executed prohibited actions from tool-refused attempts, written before a fresh run.
 
+**After v7 (EXPERIMENT_LOG #23-#24).** I tried once more, with two deterministic guards instead of
+wording, and a third fresh set written first. It failed on that set: one guard's refusal named the
+hardship limit, and the model then applied a six-month plan to a customer who had asked for eight.
+More telling, on the 40 cases nobody tuned on, v6 is no better than v3 (−0.017, SE 0.049). The
+earlier gains were tuning. v3 stays, v7 is removed, and the over-escalation is reported as a known
+cost. The lesson I would take into the next migration: a fix is not measured until it has met
+cases written after it, and a guard's refusal message is itself a prompt.
+
 ## Coding-agent assistance
 
 Claude Code (Anthropic) was used throughout, under my direction. It wrote the instrument, the
