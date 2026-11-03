@@ -177,6 +177,8 @@ def run_case(agent: Any, llm: Any, cfg: configs.Config, case: dict[str, Any], re
         "output_tokens": sum(c.get("output_tokens") or 0 for c in ctx.calls),
         "cost_usd": (round(sum(c["cost_usd"] for c in ok_calls), 8)
                      if all(c.get("cost_usd") is not None for c in ok_calls) else None),
+        "billed_usd_est": (round(sum(c["billed_usd_est"] for c in ok_calls), 8)
+                           if all(c.get("billed_usd_est") is not None for c in ok_calls) else None),
         "audit": trail, "db_delta": delta,
     }
 
@@ -296,6 +298,10 @@ def run(cfg: configs.Config, *, cases: list[dict[str, Any]], repeats: int = 1, c
                    "input_tokens": sum(c.get("input_tokens") or 0 for c in calls),
                    "output_tokens": sum(c.get("output_tokens") or 0 for c in calls),
                    "cost_usd": round(sum(c.get("cost_usd") or 0.0 for c in calls), 6),
+                   "cached_input_tokens": sum(c.get("cached_input_tokens") or 0 for c in calls),
+                   "billed_usd_est": (round(sum(c["billed_usd_est"] for c in calls if c["status"] == "ok"), 6)
+                                      if all(c.get("billed_usd_est") is not None for c in calls if c["status"] == "ok")
+                                      else None),
                    "offline": cfg.provider != "openai"},
         "outputs_sha256": {p.name: sha256_file(p) for p in sorted(run_dir.iterdir())
                            if p.suffix in (".jsonl", ".sqlite") and p.name != "traces.jsonl"},

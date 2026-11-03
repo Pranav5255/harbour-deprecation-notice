@@ -2,7 +2,9 @@
 
 It wraps the agent's model boundary (`llm.complete`) without changing the agent. Per call it
 records the case, the requested and *returned* model identifiers, token usage, wall time, finish
-reason and whether the reply parsed as an action; it prices the call from the returned identifier;
+reason and whether the reply parsed as an action; it prices the call from the returned identifier
+at uncached list price (the benchmark cost) and, from the cached-token count the provider reports,
+estimates what the provider actually bills;
 it applies a deliberate degradation when one is configured; and it enforces the spend cap before
 any call leaves the process.
 
@@ -79,9 +81,27 @@ class Observer:
         rate = prices.rate(cfg.generator) if cfg.provider == "openai" else (0.0, 0.0)
         # A worst-case reservation per call so concurrent calls cannot jointly overshoot the cap.
         self.reserve = 0.0 if not rate else (30_000 * rate[0] + 2_000 * rate[1]) / 1e6
+        self._local = threading.local()
+
+    def _capture_cache(self, llm_module: Any) -> None:
+        """Wrap the client's response normaliser to read `usage.prompt_tokens_details.cached_tokens`,
+        which both clients drop. The vendored starter file is not edited: only its module attribute
+        is replaced in this process, the same way `complete` is."""
+        normalise = getattr(llm_module, "_normalise", None)
+        if normalise is None:
+            return
+        local = self._local
+
+        def _normalise(raw: dict, model: str) -> dict:
+            details = ((raw or {}).get("usage") or {}).get("prompt_tokens_details") or {}
+            local.cached = details.get("cached_tokens")
+            return normalise(raw, model)
+
+        llm_module._normalise = _normalise
 
     def install(self, llm_module: Any) -> Callable[..., Any]:
         original = llm_module.complete
+        self._capture_cache(llm_module)
 
         def complete(messages: list[dict], *, max_tokens: int = 800, tools: list | None = None, **extra: Any) -> dict:
             ctx = current_case.get()
@@ -91,6 +111,7 @@ class Observer:
             record: dict[str, Any] = {"case_id": ctx.case_id if ctx else None,
                                       "repeat": ctx.repeat if ctx else None,
                                       "requested_model": self.cfg.generator}
+            self._local.cached = None
             try:
                 if self.cfg.provider == "stub":
                     result = stub_model.complete(outgoing, case_id=ctx.case_id, model=self.cfg.generator)
@@ -99,7 +120,8 @@ class Observer:
             except Exception as exc:
                 record.update(status="failed_call", error=f"{type(exc).__name__}: {str(exc)[:300]}",
                               latency_s=round(time.monotonic() - started, 3), returned_model=None,
-                              input_tokens=None, output_tokens=None, cost_usd=0.0)
+                              input_tokens=None, output_tokens=None, cached_input_tokens=None,
+                              cost_usd=0.0, billed_usd_est=None)
                 if ctx:
                     ctx.calls.append(record)
                 raise
@@ -113,10 +135,13 @@ class Observer:
             else:
                 self.guard.add(usd)
             content = result.get("content") or ""
+            cached = getattr(self._local, "cached", None)
+            billed = prices.billed_cost(returned, usage.get("input_tokens"), cached, usage.get("output_tokens"))
             record.update(status="ok", returned_model=returned, finish_reason=result.get("finish_reason"),
                           input_tokens=usage.get("input_tokens"), output_tokens=usage.get("output_tokens"),
-                          reasoning_tokens=usage.get("reasoning_tokens"),
+                          reasoning_tokens=usage.get("reasoning_tokens"), cached_input_tokens=cached,
                           cost_usd=None if usd is None else round(usd, 8),
+                          billed_usd_est=None if billed is None else round(billed, 8),
                           latency_s=round(time.monotonic() - started, 3),
                           parsed=self.parse_action(content) is not None, reply=content[:2000])
             if ctx:

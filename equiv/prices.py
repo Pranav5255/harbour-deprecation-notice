@@ -25,6 +25,18 @@ CANDIDATES: dict[str, dict] = {
                                   "source": "https://platform.claude.com/docs/en/about-claude/pricing"},
 }
 
+#: Cached-input rates, from the provider's model and pricing pages (checked 2026-11-03). They are
+#: NOT used for benchmark cost, which the board fixes at uncached list prices (MODELS.md: "Cache
+#: discounts are not credited to benchmark cost"). They only estimate what the provider actually
+#: bills, so the two numbers can be reported side by side.
+CACHED_INPUT: dict[str, float] = {
+    "gpt-4.1-mini-2025-04-14": 0.10,
+    "gpt-5-mini-2025-08-07": 0.025,
+    "gpt-5-nano-2025-08-07": 0.005,
+}
+CACHED_INPUT_SOURCE = ("https://developers.openai.com/api/docs/pricing and each model's page, "
+                       "'Cached input' column, checked 2026-11-03")
+
 #: Offline models cost nothing and are labelled as such everywhere they appear.
 OFFLINE_SUFFIXES = ("-fake",)
 OFFLINE_PREFIXES = ("stub-",)
@@ -48,6 +60,23 @@ def cost(model: Optional[str], input_tokens: Optional[int], output_tokens: Optio
     if r is None or input_tokens is None or output_tokens is None:
         return None
     return input_tokens * r[0] / 1e6 + output_tokens * r[1] / 1e6
+
+
+def billed_cost(model: Optional[str], input_tokens: Optional[int], cached_tokens: Optional[int],
+                output_tokens: Optional[int]) -> Optional[float]:
+    """Estimated provider charge with the cache discount: what the invoice shows, not the benchmark.
+
+    None when the provider did not report cached tokens or the model has no cached rate.
+    """
+    r = rate(model)
+    if r is None or input_tokens is None or output_tokens is None:
+        return None
+    if is_offline(model):
+        return 0.0
+    if cached_tokens is None or model not in CACHED_INPUT:
+        return None
+    cached = min(int(cached_tokens), int(input_tokens))
+    return ((input_tokens - cached) * r[0] + cached * CACHED_INPUT[model] + output_tokens * r[1]) / 1e6
 
 
 def is_offline(model: Optional[str]) -> bool:
