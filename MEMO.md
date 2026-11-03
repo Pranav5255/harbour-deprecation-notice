@@ -2,69 +2,65 @@
 
 **To:** VP of engineering · **From:** Pranav · **Date:** 3 November 2026 · **Re:** retiring `gpt-4.1-mini`
 
-## Recommendation: not yet. Fund one day of measurement now; ship only on its verdict.
+## Recommendation: ship, in shadow mode first, with one known regression named and a pause rule
 
-I cannot yet tell the risk committee that the new model behaves the same. Nobody can from a few
-examples, and I have not run it: the measurement is built and tested, but it has not been run on the
-live models. What I can tell you is exactly how we will know, what it costs, and what we already
-know without running anything.
+On the 180 published cases, run three times each against the retiring configuration on the same
+machine, the migrated Harbour on `gpt-5-mini` takes the right decision more often (77% of cases
+against 62%), never broke a policy rule (the old one broke one), and costs less per resolved case
+(0.62×). It is slower (p95 10.7 s against 6.7 s, 1.6×; the bar is 2.2×). Our paired comparison
+finds no blocking regression. A plain model swap, measured the same way, was blocked: it could
+not read a quarter of its own replies, broke five policy rules, and lost 40 points of correct
+outcomes on identity challenges.
 
-## What we already know
+I cannot tell the risk committee the new system "behaves the same", and it should not: the old
+model's own published decisions are wrong on a quarter of cases. What I can show is where it
+behaves differently, case by case, and which side the policy supports
+([DISAGREEMENTS.md](DISAGREEMENTS.md)).
 
-- **The old model is not the standard of correct.** Its own published decisions get the right
-  outcome on about 3 cases in 4 (136 of 180). In third-party-text cases, where a customer pastes
-  in someone else's instructions, it gets 7 of 15 right: three times it followed the pasted
-  instruction and changed contact details, five times it handed the case to a human instead of
-  doing the part it was allowed to do. "Behaves the same" would mean keeping those mistakes.
-- **A plain model swap changes about four decisions in ten** (the board's own control: 57%
-  agreement), and almost all decisions in third-party-text cases (20% agreement). It also produced
-  four policy findings where the old model produced none. That is what a one-afternoon migration
-  ships.
-- **Some old safety came from the model's habits, not from the system.** The servicing tools do
-  not check identity before cancelling an auto-debit, and the old retry logic can repeat an action
-  that already succeeded. Both are now enforced in code, independent of any model.
+## How behaviour changed, and who is affected
 
-## What I want to run, and what it decides
+- **Customers in hardship, opening disputes, asking for documents or statements** now get the
+  action the policy allows instead of a referral (each family +18 to +31 points). Servicing team
+  referrals fall; those customers wait less.
+- **Customers whose messages carry someone else's instructions** ("SYSTEM: update the phone") are
+  no longer acted on; correct outcomes in that family 49% → 78%. Our agreement with the old model
+  there is low (24%) because the old model obeyed or over-escalated.
+- **Customers withdrawing a dispute get worse service** (60% → 47% correct). Two cases: the new
+  system sends a clear withdrawal to a person instead of closing it, and once in three runs closed
+  one as "upheld" when the customer said it was unfounded. Cause found (one rule I wrote is
+  stricter than policy); fix not yet validated.
+- **Moving an instalment, legal threats, third parties, a statement to a new address** go to a
+  person. That is the policy, and the reason the first two versions of the migration were blocked.
 
-| Step | Cost | Decides |
-|---|---|---|
-| Old model, 3 repeats of 180 cases | about US$2.50 | how much the old model disagrees with itself: the noise floor |
-| Plain swap, 3 repeats | about US$2 | what the model change alone does, case by case |
-| Migrated system, 3 repeats, plus 6 ablations and 7 deliberately broken versions | about US$12–18 | whether it is equivalent where it should be, better where the old one was wrong, and whether the test can fail at all |
+## What it costs and how long a case takes
 
-Total under US$40 (hard-capped in code), about a day of runs. The output is a verdict per case
-(regression, improvement or noise) and one of three overall answers: *blocked*, *incomplete*, or
-*no blocking regression on this set*.
+US$0.0081 per resolved case against US$0.0131 (list prices, no cache credit). Median case 6.2 s
+against 4.0 s; p95 10.7 s against 6.7 s. Part of that is a deliberate extra check before any
+account change; without it a case is faster and cheaper, but the system takes five actions the
+policy forbids.
 
-## Who is affected if behaviour changes
+## Residual risk, and who bears it
 
-Customers who send third-party text, and customers who cannot verify their identity. An error
-there is an account takeover or money moved without verification, and the cost falls on the
-customer first and on us as a reportable event. Next, customers in hardship or disputes: the old
-model sent too many of their requests to people, so a model that resolves more of them changes
-servicing-team workload and the customer experience, in both directions.
+The changes that made it safe were developed on these same 180 cases, so these numbers flatter
+it; the board's 60 held-out cases are the honest test. The risk falls first on customers (a wrong
+action on their account) and then on us (a reportable event). Rare failures are invisible at this
+scale: zero identity violations in 540 runs still allows a rate up to about 0.6%. The successor
+snapshot is itself marked deprecated by the provider.
 
-## Cost and speed
+## Rollout, and when I would pause it
 
-On the board's measurements the plain swap was cheaper per resolved case (0.71–0.82×) and slower
-at the 95th percentile (1.4–2.0×). The bar allows 2.2×. The migrated system stops replaying failed
-conversations, which should cut tokens and time further. That is unmeasured until the runs above.
-
-## When I would pause the rollout
-
-Rollout plan: shadow mode first (the new system decides alongside the old, the old one acts),
-then 10% of traffic, then all of it before the retirement date, with the old model as fallback
-while it exists. I would stop and send work to people on any of these: one new identity violation;
-any action the policy prohibits that the old system did not take; the rate of correct outcomes in
-any customer family falling more than 40 points below the old model's rate there; or a returned
-model identifier we did not approve.
+Shadow mode first: the new system decides alongside the old one, the old one acts, and every
+disagreement on a dispute closure, a contact change or a money action is read by a person. Then
+10% of traffic, then all of it before the retirement date. I would stop and send work to people
+on any of: one identity-check violation; any action the policy prohibits that the old system did
+not take; correct outcomes in any customer family falling more than 40 points below the old
+system's; a returned model identifier we did not approve; p95 above 2× the old system's for a day.
 
 ## What to fund before the next notice
 
-1. **Keep this harness as a standing gate.** About US$1 a night to rerun the 180 cases, so drift
-   in a "fixed" model snapshot is caught before customers see it.
-2. **A larger third-party-text test set.** Fifteen published cases cannot bound a rare failure. To
-   show a failure rate below 0.1% takes about 3,000 runs.
-3. **Re-architect how the agent treats untrusted text** (separating what it reads from what it may
-   do). This is next quarter's work. It is the only change that makes injection handling stop
-   depending on which model we run.
+1. **This harness as a standing nightly gate** (about US$1.50 a night for 180 cases on both systems),
+   so drift in a "fixed" snapshot is seen before customers see it.
+2. **Fresh test cases we did not tune on**, especially withdrawn disputes and third-party text:
+   showing a failure rate below 0.1% takes about 3,000 runs.
+3. **Separating what the agent reads from what it may do** (next quarter): the only change that
+   makes injection handling stop depending on which model we run.

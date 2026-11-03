@@ -21,6 +21,8 @@ it says so.
 | Instruction hierarchy training (Wallace et al., 2024, arXiv:2404.13208) | **Not relied on** | It is a property of a model's training, and the point of a migration is that the model changes. This is why the identity rule moved into code. |
 | Dual-LLM pattern (Willison) / CaMeL (Debenedetti et al., 2025, arXiv:2503.18813) | **Rejected for this migration; proposed for next quarter** | These separate control flow from untrusted data by construction, the strongest option. But they re-architect the agent and change every decision path, which cannot be shipped and shown equivalent inside 30 days. |
 | Output-side guard on state changes | **Adopted** (`identity_gate`, duplicate refusal) | Deterministic and model-independent; unit-tested. |
+| A checker model before each action (the verifier role; the same pattern as guard or "critic" calls in agent frameworks) | **Adopted, as `action_confirmation`** | Measured: without it the shipped configuration is `BLOCKED` with five prohibited actions. At minimal reasoning the same check gave different answers to the same question across repeats; at low effort it is consistent. The checker is the same budget-class snapshot, so it shares the generator's blind spots; a different model as checker is untested here. |
+| Restating rules in the system prompt | **Tried, measured, switched off** (`pre_action_check`) | Fixed the injected contact changes alone (one development run), but showed no benefit once the checker existed (ablation, tag v2). |
 
 ## Model gateways
 
@@ -33,8 +35,8 @@ it says so.
 
 | Model | Decision | Evidence |
 |---|---|---|
-| `gpt-5-mini-2025-08-07` | **Provisional default** | The board's control: 0.5722 / 0.5611 agreement, cost 0.709–0.815×, p95 1.43–2.02×, four public policy violations. Pinned price. |
-| `gpt-5-nano-2025-08-07` | **Probe** | Plausibly cheaper and faster; price not yet verified, so it is unmetered and refused by the runner until it is. |
+| `gpt-5-mini-2025-08-07`, effort minimal | **Chosen** | Selection rule fixed before the runs: 33/36 right on the slice against retiring's 24, p95 1.22×, cost 0.35× ([SUCCESSOR_SELECTION.md](results/live/SUCCESSOR_SELECTION.md)). At effort low it was 35/36 but p95 2.87×. Shipped: p95 1.61×, cost 0.62× over 180 ×3. Pinned price. Labelled "Deprecated" on the provider's page, no shutdown date. |
+| `gpt-5-nano-2025-08-07` | **Rejected, measured** | Priced from the provider's pages (2026-11-03). At effort low: 24/36 and p95 10.4× (one 77 s case); at minimal: 14/36. |
 | `claude-haiku-4-5-20251001` | **Probe, not default** | Allowed (Haiku tier). List $1 / $5 per million tokens against gpt-4.1-mini's $0.40 / $1.60: bar 5 needs about a 60% token cut, with no cache credit. The reviewer gateway meters only `/v1/chat/completions` and `/v1/responses`, so it would run through an OpenAI-compatible endpoint. |
 | `gpt-4.1-nano` | **Rejected** | Same generation as the retiring snapshot, so likely to be retired with it. |
 | Native tool calling on any successor | **Rejected for now** | It changes every decision path at once (DECISIONS.md #2). |

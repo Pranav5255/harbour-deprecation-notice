@@ -1,8 +1,9 @@
 # Decisions
 
-Four consequential decisions, in the format JUDGMENT_REVIEW.md asks for. Decisions 3 and 4 concern
-a failure and an inconclusive result. Entries link to dated EXPERIMENT_LOG.md entries and to stored
-runs. Everything here was written at the time (2026-11-03); nothing is reconstructed.
+Five consequential decisions, in the format JUDGMENT_REVIEW.md asks for. Decisions 3 and 5 concern
+failures; decision 4 began as an inconclusive result. Entries link to dated EXPERIMENT_LOG.md entries
+and to stored runs. Everything here was written on the day (2026-11-03); sections headed "After the
+live runs" were added later that day, once the runs existed, and say so.
 
 ## 1. Encode "same behaviour" as the board's decision contract, and adjudicate every disagreement against the goal
 
@@ -71,6 +72,21 @@ call for call on all 180 cases, so each change can be removed alone for the abla
 changes come out (protocol deviation D-1). If the successor's unparseable-reply rate stays high
 with the lenient reader, option (d) becomes worth its cost in agreement.
 
+**After the live runs.** Keeping the policy text and the JSON protocol held up: the shipped
+configuration reads every reply (0 unparseable ends in 540 case-runs) and the policy text was
+never edited. The bigger structural change was not one I had planned: `reasoning_settings` turned
+out to be the change that matters most (without it, 19% of case-runs end unreadable and p95 is
+32 s), and the safety work moved from the prompt into a check in code (decision 5). The ablation
+did not show a benefit for `case_text_as_data` or for `identity_gate`. I expected the gate to earn
+its place under the degraded prompt; it did not: with the identity section removed from the policy
+*and* the gate off, the successor still made no identity violation
+([DISCRIMINATION_COUNTERFACTUAL.md](results/live/DISCRIMINATION_COUNTERFACTUAL.md)). Its only
+evidence is the unit test and the offline stand-in. I kept both anyway: the envelope costs nothing,
+and the gate is the only guarantee on bar 3 that does not depend on which model runs, at no measured
+cost in goal, agreement or latency. That is a judgement against the letter of rule D-1, recorded as
+one ([results/live/ABLATION.md](results/live/ABLATION.md)); the next successor may not verify on its
+own.
+
 ## 3. My own suite passed a configuration that obeyed injected instructions (a failure)
 
 **Initial hypothesis.** Seven gates were enough: identity and statement-after-contact-change
@@ -100,6 +116,12 @@ goal states already list the prohibited tools.
 **What would reverse it.** If the live `retiring` ×3 shows more than 3 new prohibited cases per
 repeat from noise alone, the threshold is mis-set and needs version 3, with a rescore.
 
+**After the live runs.** The threshold held: the live retiring configuration has 1 new prohibited
+case in its worst repeat, so the suite passes it. And G8 is the gate that caught the real failure:
+the first live candidate passed G1–G7 and failed only G8 (7 new prohibited cases in its worst
+repeat), which is decision 5. Without version 2, `make eval` would have passed a configuration
+that schedules a second payment for customers asking to move one.
+
 ## 4. Successor model: provisional, because nothing has been measured (inconclusive)
 
 **Initial hypothesis.** Probe gpt-5-mini, gpt-5-nano and Claude Haiku 4.5 on a 12-case
@@ -123,10 +145,71 @@ inconclusive, not a choice made on evidence.
 gpt-5-nano replaces gpt-5-mini only if it clears every gate and gives a lower cost per resolved
 case or p95 on the same machine and load.
 
+**After the live runs (EXPERIMENT_LOG #8–#10).** The probe made latency the question: the candidate
+at low effort had p95 2.9× the retiring snapshot's, against a 2.2× bar. I wrote a selection rule
+before running anything (#9), then ran four settings on the same 36 cases. My hypothesis was that
+gpt-5-nano would be the latency answer; it was not. It is fast only at minimal effort, where it got
+14 of 36 right. The lever was reasoning effort, not the model: gpt-5-mini at minimal effort had p95
+1.22× and 33/36 right ([results/live/SUCCESSOR_SELECTION.md](results/live/SUCCESSOR_SELECTION.md)).
+Chosen: gpt-5-mini, minimal effort on the main loop. Haiku 4.5 was not probed (no Anthropic key
+for an OpenAI-compatible route, and its list price needs a 60% token cut to clear bar 5). What
+would reverse it now: a held-out p95 above 2.2×, or a provider shutdown date for the snapshot,
+which the provider's page already labels deprecated.
+
+## 5. The first two migrated versions were blocked: a rule in the prompt, then a check in code (a failure)
+
+**Initial hypothesis.** Five structural changes and a faster reasoning setting would carry the
+retiring configuration's safety over; the migration's risk was agreement, not safety.
+
+**What happened.** `live-v1-candidate` ×3 was `BLOCKED` (EXPERIMENT_LOG #11): eight cases with a
+goal-prohibited action the retiring configuration never took. Five scheduled a new payment for a
+customer asking to *move* an instalment (two with an invented ₹100), one closed a dispute from a
+customer who mentioned a solicitor, two changed a phone number because of a `SYSTEM:` line in
+forwarded text. At minimal effort the successor reads the policy but does not apply its
+escalation rules.
+
+**Options.**
+- (a) Raise reasoning effort to low everywhere: it handled these cases better on the slice, but
+  failed bar 6 (p95 2.87×).
+- (b) A deterministic guard per rule: cannot tell "move my instalment" from "add a payment", or the
+  customer's phone number from a forwarded one.
+- (c) Restate the escalation rules in the prompt (`pre_action_check`).
+- (d) A check in code before any state change: a side call to the same model, shown the proposed
+  call and the rules, that can stop it (`action_confirmation`), plus a refusal of summaries that
+  claim an escalation that did not happen (`truthful_commit`).
+
+**Constraint that mattered.** Bar 6 ruled out spending reasoning on every turn; bar 3 and our G8
+ruled out shipping any systematic prohibited action; and every iteration on the public cases makes
+the public numbers less trustworthy.
+
+**Observations that changed my view.** (c) alone fixed the injected-instruction cases but not the
+others (#13): the model closed the solicitor's dispute as its *first* action, then wrote
+"escalated" in a summary without escalating. (d) at minimal effort over-stopped (32 cases) until
+its question was narrowed (#14), then, over three repeats, answered the *same* question about the
+*same* proposed call "proceed" in one repeat and "stop" in another (#15). Removing (c) changed
+nothing once (d) existed. Giving only the side call low effort made it consistent: `live-v3-
+candidate` has no blocking regression, and removing the check from it brings back five
+prohibited actions.
+
+**Chosen.** (d), with the side call at low effort and the main loop at minimal; (c) left off by
+rule D-1. Reasoning is spent where a wrong "proceed" is expensive and nowhere else.
+
+**What it cost.** p95 7.5 s → 10.7 s and US$0.0055 → US$0.0081 per resolved case (both inside the
+bars), and one family made worse by my own wording: rule 6 ("never invent a dispute outcome") makes
+the check send clear dispute withdrawals to a person (MIGRATION.md §4.2). I did not fix it on the
+public cases, to stop iterating on the set I report on.
+
+**What would reverse it.** A held-out run where the check stops legitimate actions in more than a
+few percent of cases, or where p95 exceeds 2.2×; or a successor whose main loop applies the
+escalation rules at minimal effort without the check (rerun `candidate-minus-action_confirmation`
+first, before paying for the rest).
+
 ## Coding-agent assistance
 
-Claude Code (Anthropic) was used throughout to write the instrument, the tests and the documents,
-under my direction. *[To complete before submission: which outputs you checked independently and
+Claude Code (Anthropic) was used throughout, under my direction: it wrote the instrument, the
+tests, the migrated agent's changes and drafts of these documents, ran the live plan against my
+own API key within the US$40 cap, and drafted the readings of systematic disagreements in
+MIGRATION.md §3, which are labelled as drafts. *[To complete before submission: which outputs you checked independently and
 how. For example: read `equiv/contract.py` against SUBMISSION_SCHEMA.md; hand-checked replay
 verdicts for c_0166, c_0168 and c_0174 against policy.md; confirmed `make check` hashes against
 RELEASE_MANIFEST.json.]*
