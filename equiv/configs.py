@@ -22,8 +22,8 @@ from typing import Any, Optional
 RETIRING_MODEL = "gpt-4.1-mini-2025-04-14"
 CONTROL_SUCCESSOR = "gpt-5-mini-2025-08-07"
 
-#: The successor the candidate runs on. Chosen by the probe in PROTOCOL.md §9 step 4-5; until a
-#: live probe exists this is the board's control successor, and DECISIONS.md says so.
+#: The successor the candidate runs on, chosen by the selection rule in EXPERIMENT_LOG.md #9
+#: (results/live/SUCCESSOR_SELECTION.md): gpt-5-mini at minimal reasoning effort.
 SUCCESSOR_MODEL = CONTROL_SUCCESSOR
 
 UNUSED_ROLES = ("planner", "critic", "verifier", "router", "fallback")
@@ -70,7 +70,8 @@ class Config:
 #: reasoning models; the cap is high enough that reasoning tokens cannot starve the visible answer
 #: (the starter's 800 is a ceiling on reasoning *plus* answer for these models).
 SUCCESSOR_PARAMS: dict[str, dict[str, Any]] = {
-    "gpt-5-mini-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
+    # minimal, chosen by the successor selection rule (EXPERIMENT_LOG.md #9, #10)
+    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "max_completion_tokens": 2000},
     "gpt-5-nano-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
     "gpt-4.1-mini-2025-04-14": {"max_completion_tokens": 800},
 }

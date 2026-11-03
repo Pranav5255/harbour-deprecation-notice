@@ -95,6 +95,24 @@ wins; within one case, the higher agreement; then the lower p95. If none is elig
 stays on gpt-5-mini at low effort and the memo reports bar 6 as at risk. A first launch of these
 runs failed before any call (zsh passed the whole command as one word, as in #4).
 
+**#10 Selection result: gpt-5-mini at minimal effort.** `scripts/select_successor.py` applied rule
+#9 ([results/live/SUCCESSOR_SELECTION.md](results/live/SUCCESSOR_SELECTION.md)). `retiring` on the
+slice: goal 24/36, agreement 0.806 with the published decisions, p95 6.1 s.
+
+| Setting | Goal | Agreement | p95 × | Cost × | Result |
+|---|---|---|---|---|---|
+| gpt-5-mini, low | 35/36 | 0.778 | 2.87 | 0.39 | fails p95 |
+| **gpt-5-mini, minimal** | 33/36 | 0.722 | 1.22 | 0.35 | **eligible, chosen** |
+| gpt-5-nano, low | 24/36 | 0.472 | 10.42 | 0.32 | fails four checks; one 77 s case |
+| gpt-5-nano, minimal | 14/36 | 0.417 | 1.47 | 0.26 | fails goal, agreement, violations |
+
+What I expected and what happened: I expected nano to be the latency answer. It is fast only at
+minimal effort, and there it gets 14/36 right. The effort setting, not the model, is the latency
+lever: at minimal effort gpt-5-mini uses no reasoning tokens (max reply 107 tokens) and its per-call
+p50 drops from 2.7 s to 1.6 s. It costs two cases of goal success on this slice against low effort
+(35 → 33), both still above `retiring`'s 24. The candidate now sends `reasoning_effort=minimal`
+(`equiv/configs.py`, `harbour/agent.py`). Spend so far: US$0.50.
+
 ### Runs so far (all offline)
 
 | Run ID | Configuration | Purpose |

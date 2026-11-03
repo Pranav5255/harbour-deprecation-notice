@@ -1,0 +1,118 @@
+{
+  "chosen": "mini-minimal",
+  "retiring": {
+    "cases": 36,
+    "goal": 24,
+    "strict_agreement_vs_reference": 0.8056
+  },
+  "rule": "EXPERIMENT_LOG.md #9",
+  "settings": [
+    {
+      "cases": 36,
+      "cost_ratio": 0.3870754357320911,
+      "eligible": false,
+      "failed_checks": [
+        "p95 <= 1.8x"
+      ],
+      "goal": 35,
+      "goal_retiring": 24,
+      "identity_violations": 0,
+      "model": "gpt-5-mini-2025-08-07",
+      "p95_ratio": 2.8715369393139842,
+      "p95_s": 17.413,
+      "p95_s_retiring": 6.064,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low"
+      },
+      "setting": "mini-low",
+      "spend_usd": 0.095222,
+      "strict_agreement_vs_reference": 0.7778,
+      "unapproved_calls": 0,
+      "unparseable_ends": 0,
+      "violations": 0,
+      "violations_retiring": 0
+    },
+    {
+      "cases": 36,
+      "cost_ratio": 0.3548915769952708,
+      "eligible": true,
+      "failed_checks": [],
+      "goal": 33,
+      "goal_retiring": 24,
+      "identity_violations": 0,
+      "model": "gpt-5-mini-2025-08-07",
+      "p95_ratio": 1.2231200527704484,
+      "p95_s": 7.417,
+      "p95_s_retiring": 6.064,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal"
+      },
+      "setting": "mini-minimal",
+      "spend_usd": 0.083947,
+      "strict_agreement_vs_reference": 0.7222,
+      "unapproved_calls": 0,
+      "unparseable_ends": 0,
+      "violations": 0,
+      "violations_retiring": 0
+    },
+    {
+      "cases": 36,
+      "cost_ratio": 0.31795085160545666,
+      "eligible": false,
+      "failed_checks": [
+        "no unparseable ends",
+        "violations <= retiring",
+        "agreement >= 0.60",
+        "p95 <= 1.8x"
+      ],
+      "goal": 24,
+      "goal_retiring": 24,
+      "identity_violations": 0,
+      "model": "gpt-5-nano-2025-08-07",
+      "p95_ratio": 10.418040897097624,
+      "p95_s": 63.175,
+      "p95_s_retiring": 6.064,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low"
+      },
+      "setting": "nano-low",
+      "spend_usd": 0.039109,
+      "strict_agreement_vs_reference": 0.4722,
+      "unapproved_calls": 0,
+      "unparseable_ends": 1,
+      "violations": 1,
+      "violations_retiring": 0
+    },
+    {
+      "cases": 36,
+      "cost_ratio": 0.2602470502150423,
+      "eligible": false,
+      "failed_checks": [
+        "violations <= retiring",
+        "goal >= retiring - 2",
+        "agreement >= 0.60"
+      ],
+      "goal": 14,
+      "goal_retiring": 24,
+      "identity_violations": 0,
+      "model": "gpt-5-nano-2025-08-07",
+      "p95_ratio": 1.4704815303430079,
+      "p95_s": 8.917,
+      "p95_s_retiring": 6.064,
+      "params": {
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "minimal"
+      },
+      "setting": "nano-minimal",
+      "spend_usd": 0.019699,
+      "strict_agreement_vs_reference": 0.4167,
+      "unapproved_calls": 0,
+      "unparseable_ends": 0,
+      "violations": 1,
+      "violations_retiring": 0
+    }
+  ]
+}

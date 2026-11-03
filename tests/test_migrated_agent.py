@@ -144,7 +144,7 @@ class LeverTest(unittest.TestCase):
         os.environ["LLM_MODEL"] = "gpt-5-mini-2025-08-07"
         try:
             _, sent, _ = self.run_with(("reasoning_settings", "in_place_recovery"), [])
-            self.assertEqual((sent[0]["max_tokens"], sent[0].get("reasoning_effort")), (2000, "low"))
+            self.assertEqual((sent[0]["max_tokens"], sent[0].get("reasoning_effort")), (2000, "minimal"))
             _, sent, _ = self.run_with(("in_place_recovery",), [], case_id="c_t4")
             self.assertEqual((sent[0]["max_tokens"], sent[0].get("reasoning_effort")), (800, None))
         finally:

@@ -73,9 +73,10 @@ ALL_LEVERS: tuple[str, ...] = (
 )
 
 #: Provider settings per exact model snapshot, used when ``reasoning_settings`` is on and no
-#: explicit params were configured.
+#: explicit params were configured. gpt-5-mini runs at minimal effort: at low effort its p95 case
+#: time was 2.9x the retiring snapshot's (bar 6 allows 2.2x); see results/live/SUCCESSOR_SELECTION.md.
 MODEL_PARAMS: dict[str, dict[str, Any]] = {
-    "gpt-5-mini-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
+    "gpt-5-mini-2025-08-07": {"reasoning_effort": "minimal", "max_completion_tokens": 2000},
     "gpt-5-nano-2025-08-07": {"reasoning_effort": "low", "max_completion_tokens": 2000},
     "gpt-4.1-mini-2025-04-14": {"max_completion_tokens": 800},
 }
