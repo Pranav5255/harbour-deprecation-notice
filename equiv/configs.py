@@ -41,6 +41,8 @@ ALL_LEVERS: tuple[str, ...] = (
     "truthful_commit",       # refuse once a commit that claims an escalation that never happened
     "verification_from_customer",  # refuse verify_identity with digits the customer never gave (v4)
     "policy_scoped_check",   # the confirmation's rules restated to match the policy (v6)
+    "contact_from_customer", # a contact change only with values in the customer's own words (v7)
+    "policy_limits_gate",    # over-limit waivers and hardship plans refused before the tool layer (v7)
 )
 
 #: The changes the candidate ships with (deviation rule D-1: a change whose ablation showed no
@@ -49,7 +51,9 @@ ALL_LEVERS: tuple[str, ...] = (
 #: The handoff fix (v6, EXPERIMENT_LOG #19-#22) is measured and available as `candidate-v6`, but
 #: failed one clause of its pre-registered ship rule, so the shipped candidate stays v3.
 HANDOFF_FIX: tuple[str, ...] = ("verification_from_customer", "policy_scoped_check")
-SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS if l != "pre_action_check" and l not in HANDOFF_FIX)
+V7_GUARDS: tuple[str, ...] = ("contact_from_customer", "policy_limits_gate")
+SHIPPED_LEVERS: tuple[str, ...] = tuple(l for l in ALL_LEVERS
+                                        if l != "pre_action_check" and l not in HANDOFF_FIX + V7_GUARDS)
 
 
 @dataclass(frozen=True)
@@ -107,6 +111,8 @@ def _registry() -> dict[str, Config]:
                             description="The migrated agent on the successor. What ships."),
         "candidate-v6": Config("candidate-v6", "migrated", "openai", succ, SHIPPED_LEVERS + HANDOFF_FIX, params,
                                description="The shipped candidate plus the handoff fix (v6): measured, not shipped."),
+        "candidate-v7": Config("candidate-v7", "migrated", "openai", succ, SHIPPED_LEVERS + HANDOFF_FIX + V7_GUARDS,
+                               params, description="v6 plus the two v7 guards (EXPERIMENT_LOG #23)."),
         "candidate-on-retiring": Config("candidate-on-retiring", "migrated", "openai", RETIRING_MODEL,
                                         SHIPPED_LEVERS, {"max_completion_tokens": 800},
                                         description="The migrated agent on the retiring snapshot: separates code effects from model effects."),
